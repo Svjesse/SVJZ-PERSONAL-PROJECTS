@@ -1,0 +1,44 @@
+name: YieldMind AI — Automated 2-Hour FRED + CoinGlass + ML Update
+
+on:
+  schedule:
+    # Runs automatically every 2 hours, 24/7 ($0 on GitHub Actions public repo)
+    - cron: "0 */2 * * *"
+  workflow_dispatch: # Allows manual 1-click run anytime from GitHub Actions tab
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update-macro-ml-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python ML & Data dependencies
+        run: |
+          pip install --upgrade pip
+          pip install numpy pandas scikit-learn scipy requests
+
+      - name: Fetch Live FRED Bonds + CoinGlass Spot BTC & Retrain ML Models
+        run: |
+          python engine/ml_pipeline.py
+
+      - name: Commit updated predictions & data snapshot
+        run: |
+          git config user.name "YieldMind-AI-Bot"
+          git config user.email "bot@yieldmind-ai.local"
+          git add data/latest_predictions.json web/data/latest_predictions.json
+          git diff --staged --quiet || git commit -m "chore(ml): auto-update FRED yields, CoinGlass Spot BTC & Daily Bias [skip ci]"
+          git push

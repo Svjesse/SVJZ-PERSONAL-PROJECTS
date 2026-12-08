@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YieldMind AI — Institutional Bond, Real-Yield & ML Daily Bias Terminal</title>
+  <style>
+    :root {
+      --bg-base: #070b12;
+      --bg-surface: #0d131f;
+      --bg-card: #111928;
+      --bg-card-hover: #162135;
+      --bg-elevated: #19253b;
+      --border: #1e2d45;
+      --border-bright: #2c4368;
+      --text-main: #edf2f9;
+      --text-secondary: #98abc4;
+      --text-muted: #617694;
+      --accent-cyan: #22d3ee;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --bull: #10b981;
+      --bull-soft: rgba(16, 185, 129, 0.14);
+      --bear: #f43f5e;
+      --bear-soft: rgba(244, 63, 94, 0.14);
+      --neutral: #f59e0b;
+      --neutral-soft: rgba(245, 158, 11, 0.14);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.07), transparent 36%),
+                  radial-gradient(circle at 85% 5%, rgba(59, 130, 246, 0.08), transparent 38%),
+                  var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(59, 130, 246, 0.3));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-ai {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.18), rgba(139, 92, 246, 0.24));
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: var(--accent-cyan);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bull);
+      box-shadow: 0 0 10px var(--bull);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    .btn-refresh {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-refresh:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Macro Regime Strip */
+    .regime-banner {
+      background: linear-gradient(90deg, rgba(17, 25, 40, 0.96), rgba(22, 33, 53, 0.96));
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .regime-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .regime-headline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent-cyan);
+    }
+
+    .source-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .source-tag {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: rgba(7, 11, 18, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .kpi-delta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Filter Tabs */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-surface);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-bright);
+    }
+
+    /* Daily Bias Asset Cards Grid */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
+    }
+
+    .asset-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .asset-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-bright);
+      transform: translateY(-2px);
+    }
+
+    .asset-card.selected {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sym-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sym-group-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+
+    .sym-name {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .price-block {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .live-price {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .price-chg {
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .bias-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bias-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-family: var(--font-mono);
+    }
+
+    .bias-BULLISH {
+      background: var(--bull-soft);
+      color: var(--bull);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .bias-BEARISH {
+      background: var(--bear-soft);
+      color: var(--bear);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+
+    .bias-NEUTRAL {
+      background: var(--neutral-soft);
+      color: var(--neutral);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .conf-label {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .prob-bar-track {
+      height: 7px;
+      width: 100%;
+      background: rgba(244, 63, 94, 0.28);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .prob-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #22d3ee);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .prob-bar-center {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .card-driver {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: rgba(7, 11, 18, 0.52);
+      border: 1px solid rgba(30, 45, 69, 0.8);
+      border-radius: 6px;
+      padding: 6px 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      border-top: 1px solid rgba(30, 45, 69, 0.65);
+      padding-top: 8px;
+    }
+
+    /* Deep Dive Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 1100px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .ai-verdict-box {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(139, 92, 246, 0.08));
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.58;
+    }
+
+    .submodels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .submodel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .submodel-name {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .submodel-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* SVG Chart Box */
+    .chart-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+
+    /* Drivers & Feature Weights */
+    .two-col-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .two-col-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .driver-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .driver-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .driver-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* AI Macro Assistant Chat */
+    .chat-log {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-msg {
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .chat-msg.ai {
+      background: rgba(34, 211, 238, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      color: var(--text-main);
+    }
+
+    .chat-msg.user {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .prompt-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* CoinGlass & Bond Matrix Bottom Panels */
+    .coinglass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .cg-stat {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+
+    .cg-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .cg-value {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .cg-sub {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    /* Bond Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(30, 45, 69, 0.55);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .pos { color: var(--bull); }
+    .neg { color: var(--bear); }
+    .neu { color: var(--text-secondary); }
+
+    .sov-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .sov-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          YieldMind AI
+          <span class="badge-ai">ML Daily Bias Engine</span>
+        </div>
+        <div class="brand-sub">Automated FRED Bonds & Real Yields + CoinGlass Spot BTCUSD Intelligence</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span id="lastUpdatedText">Syncing live FRED & CoinGlass...</span>
+      </div>
+      <a href="api/download-project" download="YieldMind_AI_GitHub_Upload.zip" class="btn-refresh" style="text-decoration:none; background:linear-gradient(135deg,#10b981,#059669); box-shadow:0 4px 14px rgba(16,185,129,0.32);">
+        ⬇ Download GitHub ZIP
+      </a>
+      <button id="refreshBtn" class="btn-refresh" onclick="triggerLiveRefresh()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2v6h-6"></path>
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+          <path d="M3 22v-6h6"></path>
+          <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+        </svg>
+        <span id="refreshBtnLabel">Refresh Live Data & Retrain ML</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Global Bond & Real-Yield Regime Strip -->
+    <section class="regime-banner">
+      <div class="regime-top">
+        <div class="regime-headline">
+          <span>⚡ GLOBAL BOND & REAL-YIELD REGIME:</span>
+          <span id="regimeHeadline">LOADING...</span>
+        </div>
+        <div class="source-tags">
+          <span class="source-tag">🏛️ FRED St. Louis Fed (20 Bond/Macro Series)</span>
+          <span class="source-tag">₿ CoinGlass Spot & ETF Flows</span>
+          <span class="source-tag">🤖 3-Model Walk-Forward ML Ensemble</span>
+        </div>
+      </div>
+      <div class="kpi-strip" id="macroKpiStrip"></div>
+    </section>
+
+    <!-- Daily Bias Command Grid -->
+    <section>
+      <div class="section-header" style="margin-bottom: 12px;">
+        <div class="section-title">
+          🎯 Institutional Next-1D Daily Bias Matrix (Click Any Market to Inspect Bonds & ML Model)
+        </div>
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="setGroupFilter('ALL', this)">All 9 Markets</button>
+          <button class="tab-btn" onclick="setGroupFilter('XAU_BTC', this)">XAUUSD & Spot BTC</button>
+          <button class="tab-btn" onclick="setGroupFilter('FOREX', this)">7 USD Forex Majors</button>
+          <button class="tab-btn" onclick="setGroupFilter('HIGH_CONV', this)">Active Bull/Bear Signals</button>
+        </div>
+      </div>
+      <div class="asset-grid" id="assetGrid"></div>
+    </section>
+
+    <!-- Deep-Dive Inspector + AI Macro Analyst Assistant -->
+    <section class="workspace-grid">
+      <!-- Left: Selected Market ML & Bond Inspector -->
+      <div class="panel" id="inspectorPanel">
+        <div class="panel-head">
+          <div>
+            <div class="section-title" id="inspTitle">XAUUSD — Gold Spot / USD</div>
+            <div class="brand-sub" id="inspSubtitle">Walk-Forward Ensemble Attribution & 90-Day Yield-Driven ML Signal</div>
+          </div>
+          <div id="inspBiasBadge"></div>
+        </div>
+
+        <div class="ai-verdict-box" id="inspNarrative"></div>
+
+        <div class="submodels-grid" id="inspSubmodels"></div>
+
+        <!-- Dual SVG Chart: Price + ML Bullish Probability + Walk-Forward Cumulative Edge -->
+        <div class="chart-box">
+          <div class="chart-header">
+            <span id="chartTitle">90-Day Price Action vs. Walk-Forward ML Bullish Probability</span>
+            <div class="chart-legend">
+              <span style="color:#38bdf8;">● Close Price</span>
+              <span style="color:#10b981;">▬ Walk-Forward Cumulative ML Edge (%)</span>
+            </div>
+          </div>
+          <div id="svgChartContainer" style="width:100%; height:225px;"></div>
+        </div>
+
+        <div class="two-col-inner">
+          <div>
+            <div class="section-title" style="font-size:13px; margin-bottom:9px;">🏛️ Live Bond & Yield Impact Drivers</div>
+            <div class="list-stack" id="inspDrivers"></div>
+          </div>
+          <div>
+            <div class="section-title" style="font-size:13px; margin-bottom:9px;">🧠 Top Trained ML Feature Weights</div>
+            <div class="list-stack" id="inspWeights"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: AI Macro Analyst Interactive Assistant + CoinGlass Live Panel -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="section-title">🤖 YieldMind AI Macro Analyst</div>
+              <div class="brand-sub">Ask anything about today's Real Yields, Curve, Forex Majors, XAUUSD, or Spot BTC</div>
+            </div>
+          </div>
+
+          <div class="prompt-chips">
+            <button class="chip-btn" onclick="askQuick('Scan the highest-conviction Daily Bias setups today')">🔥 Top Setups Today</button>
+            <button class="chip-btn" onclick="askQuick('Explain XAUUSD Gold bias and 10Y Real Yields')">🥇 XAUUSD & Real Yields</button>
+            <button class="chip-btn" onclick="askQuick('Analyze Spot BTCUSD CoinGlass ETF & volume flows')">₿ Spot BTC & CoinGlass</button>
+            <button class="chip-btn" onclick="askQuick('Break down the US 2Y, 10Y & 2s10s Yield Curve')">📈 Treasury Yield Curve</button>
+            <button class="chip-btn" onclick="askQuick('Explain USDJPY & Sovereign 10Y Yield Spreads')">💴 USDJPY Spread</button>
+          </div>
+
+          <div class="chat-log" id="chatLog"></div>
+
+          <form class="chat-form" onsubmit="submitChat(event)">
+            <input id="chatInput" class="chat-input" type="text" placeholder="Ask e.g. Why is USDJPY bullish or how are TIPS real yields affecting Gold?" />
+            <button type="submit" class="btn-refresh">Ask AI</button>
+          </form>
+        </div>
+
+        <!-- CoinGlass Spot BTCUSD Live Intelligence Box -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="section-title">₿ CoinGlass Live Spot BTCUSD Flow Monitor</div>
+              <div class="brand-sub" id="cgSourceSub">Direct zero-key live extraction from coinglass.com/currencies/BTC</div>
+            </div>
+          </div>
+          <div class="coinglass-grid" id="coinglassGrid"></div>
+          <div class="card-driver" id="cgFlowBrief" style="white-space:normal; line-height:1.45;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sovereign 10Y Yield Differentials for the 7 Forex Majors -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="section-title">🌍 G10 Sovereign 10-Year Yield Differentials (US 10Y Treasury vs. Foreign 10Y Benchmarks)</div>
+          <div class="brand-sub">Positive spread (+ bps) = USD carries higher sovereign yield than counterpart currency</div>
+        </div>
+      </div>
+      <div class="sov-strip" id="sovSpreadsGrid"></div>
+    </section>
+
+    <!-- Full FRED Bond, Real-Yield & Credit Spread Monitor Table -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="section-title">🏛️ FRED Treasury Bonds, TIPS Real Yields & Macro Liquidity Monitor</div>
+          <div class="brand-sub">Live daily series from the Federal Reserve Bank of St. Louis driving the Machine Learning models</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>FRED ID</th>
+              <th>Bond / Yield Instrument</th>
+              <th>Category</th>
+              <th>Latest Level</th>
+              <th>1D Change</th>
+              <th>5D Change</th>
+              <th>20D Change</th>
+              <th>20D Z-Score</th>
+              <th>90D Trend</th>
+              <th>Fundamental Market Role</th>
+            </tr>
+          </thead>
+          <tbody id="bondTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      YieldMind AI • 100% Free Automated Quantitative Pipeline (FRED CSV + CoinGlass Spot + Walk-Forward Scikit-Learn Ensemble) • For Quantitative Research & Educational Use
+    </div>
+  </main>
+
+  <script>
+    let STATE = null;
+    let SELECTED_SYMBOL = 'XAUUSD';
+    let GROUP_FILTER = 'ALL';
+
+    function fmtSigned(val, suffix = '', decimals = 1) {
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      const n = Number(val);
+      const s = n >= 0 ? '+' : '';
+      return `${s}${n.toFixed(decimals)}${suffix}`;
+    }
+
+    function clsSigned(val, invert = false) {
+      const n = Number(val);
+      if (!n || Math.abs(n) < 0.001) return 'neu';
+      if (invert) return n > 0 ? 'neg' : 'pos';
+      return n > 0 ? 'pos' : 'neg';
+    }
+
+    function formatMarkdownBold(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#edf2f9;">$1</strong>')
+        .replace(/`(.*?)`/g, '<code style="font-family:var(--font-mono); color:#22d3ee; background:rgba(34,211,238,0.1); padding:1px 5px; border-radius:4px;">$1</code>');
+    }
+
+    async function loadPredictions() {
+      try {
+        let resp = await fetch('api/predictions');
+        if (!resp.ok) {
+          resp = await fetch('data/latest_predictions.json');
+        }
+        STATE = await resp.json();
+        renderAll();
+      } catch (err) {
+        console.error('Failed loading predictions:', err);
+        document.getElementById('lastUpdatedText').textContent = 'Offline / Check data JSON';
+      }
+    }
+
+    async function triggerLiveRefresh() {
+      const btn = document.getElementById('refreshBtn');
+      const lbl = document.getElementById('refreshBtnLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Fetching FRED & CoinGlass + Retraining ML...';
+      try {
+        const resp = await fetch('api/refresh', { method: 'POST' });
+        if (resp.ok) {
+          const updated = await resp.json();
+          if (updated && updated.assets) {
+            STATE = updated;
+            renderAll();
+          }
+        }
+      } catch (e) {
+        console.warn('Static mode refresh fallback:', e);
+      } finally {
+        btn.disabled = false;
+        lbl.textContent = 'Refresh Live Data & Retrain ML';
+      }
+    }
+
+    function renderAll() {
+      if (!STATE) return;
+      document.getElementById('lastUpdatedText').textContent = `Updated: ${STATE.generated_at_utc}`;
+      document.getElementById('regimeHeadline').textContent = STATE.macro_regime.headline;
+
+      renderMacroKPIs();
+      renderAssetGrid();
+      renderInspector(SELECTED_SYMBOL);
+      renderCoinGlass();
+      renderSovereignSpreads();
+      renderBondTable();
+
+      const chatLog = document.getElementById('chatLog');
+      if (chatLog.children.length === 0) {
+        const xau = STATE.assets.XAUUSD;
+        const btc = STATE.assets.BTCUSD;
+        appendChat('ai',
+          `**YieldMind AI Online.** Live FRED bond curves and CoinGlass Spot BTC flows are synced.\n\n` +
+          `• **US 10Y Real Yield (\`DFII10\`):** \`${STATE.macro_regime.us_10y_real_yield_pct}%\` | **US 2Y Policy (\`DGS2\`):** \`${STATE.macro_regime.us_2y_policy_yield_pct}%\`\n` +
+          `• **XAUUSD Daily Bias:** **${xau.daily_bias}** (\`${xau.directional_confidence_pct}%\`)\n` +
+          `• **Spot BTCUSD Daily Bias:** **${btc.daily_bias}** (\`${btc.directional_confidence_pct}%\`)\n\n` +
+          `Click any prompt chip above or ask me about any market or bond spread.`
+        );
+      }
+    }
+
+    function renderMacroKPIs() {
+      const s = STATE.bond_monitor.series;
+      const items = [
+        { id: 'DFII10', label: 'US 10Y TIPS Real Yield', suffix: '%', dSuffix: ' bps' },
+        { id: 'DGS2', label: 'US 2Y Fed Policy Yield', suffix: '%', dSuffix: ' bps' },
+        { id: 'DGS10', label: 'US 10Y Nominal Yield', suffix: '%', dSuffix: ' bps' },
+        { id: 'T10Y2Y', label: 'US 2s10s Yield Curve', suffix: '%', dSuffix: ' bps' },
+        { id: 'T10YIE', label: '10Y Breakeven Inflation', suffix: '%', dSuffix: ' bps' },
+        { id: 'BAMLH0A0HYM2', label: 'US High-Yield Credit OAS', suffix: '%', dSuffix: ' bps' },
+      ];
+      const html = items.map(it => {
+        const b = s[it.id];
+        if (!b) return '';
+        return `
+          <div class="kpi-box">
+            <div class="kpi-label">${it.label} (${it.id})</div>
+            <div class="kpi-val-row">
+              <span class="kpi-val">${b.value}${it.suffix}</span>
+              <span class="kpi-delta ${clsSigned(b.chg_1d_bps)}">${fmtSigned(b.chg_1d_bps, it.dSuffix, 1)} 1D</span>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:3px; font-family:var(--font-mono);">
+              5D: <span class="${clsSigned(b.chg_5d_bps)}">${fmtSigned(b.chg_5d_bps, it.dSuffix, 1)}</span> · Z: ${fmtSigned(b.zscore_20d, 'σ', 2)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('macroKpiStrip').innerHTML = html;
+    }
+
+    function setGroupFilter(filter, btnEl) {
+      GROUP_FILTER = filter;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderAssetGrid();
+    }
+
+    function selectSymbol(sym) {
+      SELECTED_SYMBOL = sym;
+      renderAssetGrid();
+      renderInspector(sym);
+    }
+
+    function renderAssetGrid() {
+      const order = ['XAUUSD', 'BTCUSD', 'EURUSD', 'GBPUSD', 'USDJPY', 'USDCHF', 'AUDUSD', 'USDCAD', 'NZDUSD'];
+      const filtered = order.filter(sym => {
+        const a = STATE.assets[sym];
+        if (!a) return false;
+        if (GROUP_FILTER === 'XAU_BTC') return sym === 'XAUUSD' || sym === 'BTCUSD';
+        if (GROUP_FILTER === 'FOREX') return sym !== 'XAUUSD' && sym !== 'BTCUSD';
+        if (GROUP_FILTER === 'HIGH_CONV') return a.daily_bias !== 'NEUTRAL';
+        return true;
+      });
+
+      const html = filtered.map(sym => {
+        const a = STATE.assets[sym];
+        const q = a.quote;
+        const bt = a.backtest;
+        const topDriver = a.drivers && a.drivers[0] ? `${a.drivers[0].factor}: ${a.drivers[0].reading}` : 'Macro Yields Balanced';
+        const isSel = sym === SELECTED_SYMBOL ? 'selected' : '';
+        return `
+          <div class="asset-card ${isSel}" onclick="selectSymbol('${sym}')">
+            <div class="card-head">
+              <div>
+                <div class="sym-title">
+                  <span>${sym}</span>
+                  <span class="sym-group-tag">${q.group}</span>
+                </div>
+                <div class="sym-name">${q.name}</div>
+              </div>
+              <div class="price-block">
+                <div class="live-price">${Number(q.price).toLocaleString(undefined, { minimumFractionDigits: q.decimals, maximumFractionDigits: q.decimals })}</div>
+                <div class="price-chg ${clsSigned(q.change_1d_pct)}">${fmtSigned(q.change_1d_pct, '%', 2)}</div>
+              </div>
+            </div>
+
+            <div class="bias-row">
+              <span class="bias-pill bias-${a.daily_bias}">${a.daily_bias}</span>
+              <span class="conf-label">ML Prob: <strong style="color:var(--text-main);">${a.directional_confidence_pct}%</strong></span>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-muted); font-family:var(--font-mono); margin-bottom:4px;">
+                <span>Bull ${a.bullish_prob_pct}%</span>
+                <span>Bear ${a.bearish_prob_pct}%</span>
+              </div>
+              <div class="prob-bar-track">
+                <div class="prob-bar-fill" style="width:${a.bullish_prob_pct}%"></div>
+                <div class="prob-bar-center"></div>
+              </div>
+            </div>
+
+            <div class="card-driver" title="${topDriver}">
+              ⚡ ${topDriver}
+            </div>
+
+            <div class="card-footer">
+              <span>OOS Win: <strong style="color:var(--accent-cyan);">${bt.high_conviction_winrate_pct}%</strong></span>
+              <span>AUC: ${bt.roc_auc}</span>
+              <span>Sharpe: ${fmtSigned(bt.annualized_sharpe, '', 2)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('assetGrid').innerHTML = html;
+    }
+
+    function renderInspector(sym) {
+      const a = STATE.assets[sym];
+      if (!a) return;
+      const q = a.quote;
+      const bt = a.backtest;
+      const sub = a.submodels;
+
+      document.getElementById('inspTitle').textContent = `${sym} — ${q.name} (Live: ${q.price})`;
+      document.getElementById('inspSubtitle').textContent =
+        `Trained on ${bt.train_samples.toLocaleString()} Trading Days • Walk-Forward OOS Accuracy: ${bt.oos_accuracy_pct}% • High-Conviction Win Rate: ${bt.high_conviction_winrate_pct}%`;
+
+      document.getElementById('inspBiasBadge').innerHTML =
+        `<span class="bias-pill bias-${a.daily_bias}" style="font-size:13px; padding:6px 14px;">${a.daily_bias} · ${a.directional_confidence_pct}%</span>`;
+
+      document.getElementById('inspNarrative').innerHTML =
+        `<strong>🧠 AI Institutional Daily Briefing:</strong> ${a.ai_narrative}`;
+
+      const subItems = [
+        { name: 'Logistic Yield Model', val: `${sub.logistic_macro_pct}% Bull` },
+        { name: 'Gradient Boosting ML', val: `${sub.gradient_boosting_pct}% Bull` },
+        { name: 'Random Forest ML', val: `${sub.random_forest_pct}% Bull` },
+        { name: 'Bond Pressure Score', val: fmtSigned(sub.bond_pressure_index, '', 1) },
+        { name: 'High-Conv Win Rate', val: `${bt.high_conviction_winrate_pct}%` },
+      ];
+      if (sub.coinglass_spot_index !== null && sub.coinglass_spot_index !== undefined) {
+        subItems.push({ name: 'CoinGlass Flow Score', val: fmtSigned(sub.coinglass_spot_index, '', 1) });
+      }
+
+      document.getElementById('inspSubmodels').innerHTML = subItems.map(item => `
+        <div class="submodel-box">
+          <div class="submodel-name">${item.name}</div>
+          <div class="submodel-val">${item.val}</div>
+        </div>
+      `).join('');
+
+      // Render Drivers
+      document.getElementById('inspDrivers').innerHTML = (a.drivers || []).map(d => `
+        <div class="driver-item">
+          <div class="driver-top">
+            <span>${d.factor}</span>
+            <span class="mono ${clsSigned(d.impact)}">${fmtSigned(d.impact, ' pts', 1)}</span>
+          </div>
+          <div class="driver-sub">${d.reading}</div>
+        </div>
+      `).join('');
+
+      // Render ML Feature Weights
+      document.getElementById('inspWeights').innerHTML = (a.ml_feature_weights || []).map(w => `
+        <div class="driver-item">
+          <div class="driver-top">
+            <span>${w.label}</span>
+            <span class="mono" style="color:var(--accent-cyan);">${w.weight_pct}% wt</span>
+          </div>
+          <div class="driver-sub">Live Feature Value: ${w.live_value}</div>
+        </div>
+      `).join('');
+
+      renderDualSvgChart(sym, a.recent_history || []);
+    }
+
+    function renderDualSvgChart(sym, history) {
+      const container = document.getElementById('svgChartContainer');
+      if (!history.length) {
+        container.innerHTML = '<div style="color:var(--text-muted); padding:20px;">No history available</div>';
+        return;
+      }
+      document.getElementById('chartTitle').textContent = `${sym} — 90-Day Price vs. Walk-Forward ML Strategy Cumulative Edge`;
+
+      const W = 760, H = 215, padL = 52, padR = 48, padT = 16, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const closes = history.map(d => d.close);
+      const edges = history.map(d => d.cum_edge_pct);
+      const minC = Math.min(...closes), maxC = Math.max(...closes);
+      const minE = Math.min(0, ...edges), maxE = Math.max(0.5, ...edges);
+
+      const xAt = i => padL + (i / Math.max(1, history.length - 1)) * plotW;
+      const yClose = v => padT + plotH - ((v - minC) / ((maxC - minC) || 1)) * plotH;
+      const yEdge = v => padT + plotH - ((v - minE) / ((maxE - minE) || 1)) * plotH;
+
+      const closePts = history.map((d, i) => `${xAt(i).toFixed(1)},${yClose(d.close).toFixed(1)}`).join(' ');
+      const edgePts = history.map((d, i) => `${xAt(i).toFixed(1)},${yEdge(d.cum_edge_pct).toFixed(1)}`).join(' ');
+      const areaPts = `${xAt(0).toFixed(1)},${(padT + plotH).toFixed(1)} ${closePts} ${xAt(history.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+      const firstDate = history[0].date;
+      const midDate = history[Math.floor(history.length / 2)].date;
+      const lastDate = history[history.length - 1].date;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="priceGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#1e2d45" stroke-dasharray="3 3"/>
+          <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="#1e2d45" stroke-dasharray="3 3"/>
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#1e2d45"/>
+
+          <polygon points="${areaPts}" fill="url(#priceGrad)" />
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="${closePts}" />
+          <polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3" points="${edgePts}" />
+
+          <text x="6" y="${padT + 10}" fill="#98abc4" font-size="10" font-family="monospace">${maxC.toFixed(sym.includes('USD') && maxC < 10 ? 4 : 1)}</text>
+          <text x="6" y="${padT + plotH}" fill="#98abc4" font-size="10" font-family="monospace">${minC.toFixed(sym.includes('USD') && minC < 10 ? 4 : 1)}</text>
+
+          <text x="${W - padR + 5}" y="${padT + 10}" fill="#10b981" font-size="10" font-family="monospace">${fmtSigned(maxE, '%', 1)}</text>
+          <text x="${W - padR + 5}" y="${padT + plotH}" fill="#10b981" font-size="10" font-family="monospace">${fmtSigned(minE, '%', 1)}</text>
+
+          <text x="${padL}" y="${H - 6}" fill="#617694" font-size="10" font-family="monospace">${firstDate}</text>
+          <text x="${padL + plotW / 2 - 28}" y="${H - 6}" fill="#617694" font-size="10" font-family="monospace">${midDate}</text>
+          <text x="${W - padR - 62}" y="${H - 6}" fill="#617694" font-size="10" font-family="monospace">${lastDate}</text>
+        </svg>
+      `;
+    }
+
+    function renderCoinGlass() {
+      const cg = STATE.coinglass_spot_btc || {};
+      const cards = [
+        {
+          label: 'Spot BTC Live Price',
+          val: cg.price_usd ? `$${Number(cg.price_usd).toLocaleString()}` : '—',
+          sub: fmtSigned(cg.change_24h_pct, '% 24h', 2),
+          cls: clsSigned(cg.change_24h_pct),
+        },
+        {
+          label: '24h Spot Volume',
+          val: cg.spot_volume_24h_str || '—',
+          sub: `${fmtSigned(cg.spot_volume_change_pct, '% 24h', 1)} · Share ${cg.spot_vs_futures_ratio_pct || '—'}%`,
+          cls: clsSigned(cg.spot_volume_change_pct),
+        },
+        {
+          label: 'Spot BTC ETF Net Inflow',
+          val: cg.etf_net_inflow_str || '—',
+          sub: `Date: ${cg.etf_net_inflow_date || 'Latest'}`,
+          cls: clsSigned(cg.etf_net_inflow_usd),
+        },
+        {
+          label: 'Open Interest (Futures)',
+          val: cg.open_interest_str || '—',
+          sub: `${fmtSigned(cg.open_interest_change_pct, '% 24h', 2)}`,
+          cls: clsSigned(cg.open_interest_change_pct),
+        },
+        {
+          label: '24h Liquidations',
+          val: cg.liquidations_24h_str || '—',
+          sub: `Longs ${cg.long_liquidation_share_pct || 0}% / Shorts ${100 - (cg.long_liquidation_share_pct || 0)}%`,
+          cls: 'neg',
+        },
+        {
+          label: 'Funding & Fear/Greed',
+          val: `${cg.fear_greed_value ?? '—'} (${cg.fear_greed_label || 'N/A'})`,
+          sub: `Funding: ${cg.funding_rate_pct ?? '—'}% (${cg.funding_annualized_pct ?? '—'}% ann.)`,
+          cls: 'neu',
+        },
+      ];
+
+      document.getElementById('coinglassGrid').innerHTML = cards.map(c => `
+        <div class="cg-stat">
+          <div class="cg-label">${c.label}</div>
+          <div class="cg-value">${c.val}</div>
+          <div class="cg-sub ${c.cls}">${c.sub}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('cgFlowBrief').textContent =
+        cg.flow_brief ? `📡 CoinGlass Live Flow Tape: ${cg.flow_brief}` : '📡 CoinGlass Spot & ETF feed synchronized.';
+    }
+
+    function renderSovereignSpreads() {
+      const sov = (STATE.bond_monitor && STATE.bond_monitor.sovereign_spreads) || {};
+      const html = Object.values(sov).map(s => `
+        <div class="sov-card" onclick="selectSymbol('${s.pair}')" style="cursor:pointer;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13.5px;">${s.pair}</strong>
+            <span class="mono ${clsSigned(s.spread_bps)}" style="font-weight:700; font-size:13px;">${fmtSigned(s.spread_bps, ' bps', 0)}</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-secondary);">${s.benchmark}</div>
+          <div class="mono" style="font-size:11px; color:var(--text-muted);">
+            US 10Y: ${s.us_10y}% vs Foreign: ${s.foreign_10y}%
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('sovSpreadsGrid').innerHTML = html;
+    }
+
+    function buildSparkline(points) {
+      if (!points || points.length < 3) return '';
+      const vals = points.map(p => p.value);
+      const min = Math.min(...vals), max = Math.max(...vals);
+      const w = 96, h = 26;
+      const pts = vals.map((v, i) => {
+        const x = (i / (vals.length - 1)) * w;
+        const y = h - 3 - ((v - min) / ((max - min) || 1)) * (h - 6);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const up = vals[vals.length - 1] >= vals[0];
+      const stroke = up ? '#22d3ee' : '#f43f5e';
+      return `<svg width="${w}" height="${h}"><polyline fill="none" stroke="${stroke}" stroke-width="1.8" points="${pts}"/></svg>`;
+    }
+
+    function renderBondTable() {
+      const seriesObj = (STATE.bond_monitor && STATE.bond_monitor.series) || {};
+      const order = ['DFII10', 'DFII5', 'DGS2', 'DGS10', 'DGS30', 'DTB3', 'T10Y2Y', 'T10YIE', 'BAMLH0A0HYM2', 'EFFR', 'DTWEXBGS', 'VIXCLS'];
+      const html = order.map(id => {
+        const b = seriesObj[id];
+        if (!b) return '';
+        const unitSuffix = b.unit === '%' ? '%' : '';
+        const dUnit = b.unit === '%' ? ' bps' : '';
+        return `
+          <tr>
+            <td class="mono" style="font-weight:700; color:var(--accent-cyan);">${b.id}</td>
+            <td style="font-weight:600;">${b.name}</td>
+            <td><span class="sym-group-tag">${b.category}</span></td>
+            <td class="mono" style="font-weight:700;">${b.value}${unitSuffix}</td>
+            <td class="mono ${clsSigned(b.chg_1d_bps)}">${fmtSigned(b.chg_1d_bps, dUnit, 1)}</td>
+            <td class="mono ${clsSigned(b.chg_5d_bps)}">${fmtSigned(b.chg_5d_bps, dUnit, 1)}</td>
+            <td class="mono ${clsSigned(b.chg_20d_bps)}">${fmtSigned(b.chg_20d_bps, dUnit, 1)}</td>
+            <td class="mono">${fmtSigned(b.zscore_20d, 'σ', 2)}</td>
+            <td>${buildSparkline(b.history_90d)}</td>
+            <td style="color:var(--text-secondary); font-size:12px;">${b.role}</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('bondTableBody').innerHTML = html;
+    }
+
+    function appendChat(role, text) {
+      const chatLog = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = `chat-msg ${role}`;
+      div.innerHTML = role === 'ai' ? formatMarkdownBold(text) : text.replace(/</g, '&lt;');
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    async function askQuick(questionText) {
+      document.getElementById('chatInput').value = questionText;
+      await sendQuestion(questionText);
+      document.getElementById('chatInput').value = '';
+    }
+
+    async function submitChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      await sendQuestion(q);
+    }
+
+    async function sendQuestion(question) {
+      appendChat('user', question);
+      try {
+        const resp = await fetch('api/ask-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question, selected_symbol: SELECTED_SYMBOL }),
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          appendChat('ai', data.answer);
+          return;
+        }
+      } catch (_) {}
+
+      // Smart Client-Side AI Macro Analyst (works 100% free on GitHub Pages / Vercel / Cloudflare Pages with zero paid backend)
+      appendChat('ai', answerMacroQuestionClientSide(question));
+    }
+
+    function answerMacroQuestionClientSide(question) {
+      const q = (question || '').toLowerCase();
+      const assets = STATE.assets || {};
+      const bonds = (STATE.bond_monitor && STATE.bond_monitor.series) || {};
+      const sov = (STATE.bond_monitor && STATE.bond_monitor.sovereign_spreads) || {};
+      const cg = STATE.coinglass_spot_btc || {};
+      const regime = STATE.macro_regime || {};
+
+      let sym = SELECTED_SYMBOL;
+      const aliases = {
+        gold: 'XAUUSD', xau: 'XAUUSD', xauusd: 'XAUUSD',
+        btc: 'BTCUSD', bitcoin: 'BTCUSD', btcusd: 'BTCUSD', coinglass: 'BTCUSD',
+        eur: 'EURUSD', eurusd: 'EURUSD', euro: 'EURUSD',
+        gbp: 'GBPUSD', gbpusd: 'GBPUSD', cable: 'GBPUSD',
+        jpy: 'USDJPY', usdjpy: 'USDJPY', yen: 'USDJPY',
+        chf: 'USDCHF', usdchf: 'USDCHF', franc: 'USDCHF',
+        aud: 'AUDUSD', audusd: 'AUDUSD', aussie: 'AUDUSD',
+        cad: 'USDCAD', usdcad: 'USDCAD', loonie: 'USDCAD',
+        nzd: 'NZDUSD', nzdusd: 'NZDUSD', kiwi: 'NZDUSD'
+      };
+      for (const [k, v] of Object.entries(aliases)) {
+        if (q.includes(k)) { sym = v; break; }
+      }
+
+      const dfii10 = bonds.DFII10 || {};
+      const dgs2 = bonds.DGS2 || {};
+      const dgs10 = bonds.DGS10 || {};
+      const hy = bonds.BAMLH0A0HYM2 || {};
+      const t10yie = bonds.T10YIE || {};
+
+      if (['best', 'strongest', 'top', 'trade', 'highest', 'scan', 'summary', 'setup'].some(w => q.includes(w))) {
+        const ranked = Object.values(assets).sort((a, b) => b.directional_confidence_pct - a.directional_confidence_pct).slice(0, 3);
+        let out = `**Global Bond Regime:** ${regime.headline} — US 10Y Real Yield (\`DFII10\`) at **${dfii10.value}%** (${fmtSigned(dfii10.chg_5d_bps, ' bps 5D')}), US 2Y (\`DGS2\`) at **${dgs2.value}%**, 2s10s Curve at **${fmtSigned(regime.us_2s10s_curve_bps, ' bps', 0)}**.\n\n**Highest-Conviction ML Daily Biases Today:**\n`;
+        ranked.forEach((it, idx) => {
+          const d0 = (it.drivers && it.drivers[0]) || { factor: 'Yields', reading: '' };
+          out += `${idx + 1}. **${it.symbol}** — **${it.daily_bias}** (${it.directional_confidence_pct}% ML prob | High-Conv OOS Win: ${it.backtest.high_conviction_winrate_pct}%). Catalyst: *${d0.factor} (${d0.reading})*.\n`;
+        });
+        return out;
+      }
+
+      if (['curve', 'real yield', 'tips', 'bond', 'yields', 'fed', 'inflation', 'breakeven'].some(w => q.includes(w))) {
+        return (
+          `**Live FRED Treasury & Real-Yield Breakdown:**\n` +
+          `• **US 10Y TIPS Real Yield (\`DFII10\`):** **${dfii10.value}%** (${fmtSigned(dfii10.chg_1d_bps, ' bps 1D')} / ${fmtSigned(dfii10.chg_5d_bps, ' bps 5D')})\n` +
+          `• **US 2Y Fed Policy Yield (\`DGS2\`):** **${dgs2.value}%** (${fmtSigned(dgs2.chg_1d_bps, ' bps 1D')} / ${fmtSigned(dgs2.chg_5d_bps, ' bps 5D')})\n` +
+          `• **US 10Y Nominal (\`DGS10\`) & 2s10s Curve:** **${dgs10.value}%** | Curve **${fmtSigned(regime.us_2s10s_curve_bps, ' bps', 0)}** | Breakeven **${t10yie.value}%**\n` +
+          `• **High-Yield Credit Spread (\`BAMLH0A0HYM2\`):** **${hy.value}%** (${fmtSigned(hy.chg_5d_bps, ' bps 5D')})`
+        );
+      }
+
+      const a = assets[sym] || assets.XAUUSD;
+      const driversTxt = (a.drivers || []).slice(0, 4).map(d => `• **${d.factor}:** \`${d.reading}\` (Impact: \`${fmtSigned(d.impact, '', 1)}\`)`).join('\n');
+      let extra = '';
+      if (sym === 'BTCUSD') {
+        extra = `\n\n**CoinGlass Live Spot BTC:** Spot Vol \`${cg.spot_volume_24h_str}\` (${fmtSigned(cg.spot_volume_change_pct, '%', 1)}) · Spot ETF Net Flow \`${cg.etf_net_inflow_str}\` · Fear & Greed \`${cg.fear_greed_value} (${cg.fear_greed_label})\``;
+      } else if (sov[sym]) {
+        extra = `\n\n**Sovereign 10Y Spread (${sym}):** US 10Y (\`${sov[sym].us_10y}%\`) vs ${sov[sym].benchmark} (\`${sov[sym].foreign_10y}%\`) = **\`${fmtSigned(sov[sym].spread_bps, ' bps', 0)}\`**`;
+      }
+      return (
+        `**${sym} (${a.quote.name}) — Live: \`${a.quote.price}\` (${fmtSigned(a.quote.change_1d_pct, '%', 2)})**\n` +
+        `• **ML Next-1D Daily Bias:** **${a.daily_bias}** (\`${a.directional_confidence_pct}%\` | \`${a.conviction}\`)\n` +
+        `• **Walk-Forward High-Conviction Win Rate:** \`${a.backtest.high_conviction_winrate_pct}%\` (Sharpe \`${fmtSigned(a.backtest.annualized_sharpe, '', 2)}\`)\n\n` +
+        `**Primary Fundamental & Bond Drivers:**\n${driversTxt}${extra}`
+      );
+    }
+
+    loadPredictions();
+  </script>
+</body>
+</html>
