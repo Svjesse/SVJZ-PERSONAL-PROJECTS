@@ -1011,7 +1011,7 @@
       try {
         let resp = await fetch('api/predictions');
         if (!resp.ok) {
-          resp = await fetch('data/latest_predictions.json');
+          resp = await fetch('latest_predictions.json');
         }
         STATE = await resp.json();
         renderAll();
