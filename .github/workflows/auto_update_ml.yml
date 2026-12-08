@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   update-macro-ml-and-deploy:
@@ -23,7 +21,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Install Python ML & Data dependencies
         run: |
@@ -32,12 +29,12 @@ jobs:
 
       - name: Fetch Live FRED Bonds + CoinGlass Spot BTC & Retrain ML Models
         run: |
-          python engine/ml_pipeline.py
+          python ml_pipeline.py
 
       - name: Commit updated predictions & data snapshot
         run: |
           git config user.name "YieldMind-AI-Bot"
           git config user.email "bot@yieldmind-ai.local"
-          git add data/latest_predictions.json web/data/latest_predictions.json
+          git add latest_predictions.json coinglass_btc_live.json
           git diff --staged --quiet || git commit -m "chore(ml): auto-update FRED yields, CoinGlass Spot BTC & Daily Bias [skip ci]"
           git push
