@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10 07:44:00 UTC",
+  "generated_at_utc": "2026-12-10 09:57:50 UTC",
   "sources": {
     "bonds_and_real_yields": "FRED (Federal Reserve Bank of St. Louis \u2014 Direct CSV)",
     "spot_btcusd_flows": "CoinGlass Live Spot & ETF Analytics + FRED CBBTCUSD",
@@ -4572,58 +4572,58 @@
   },
   "coinglass_spot_btc": {
     "source": "CoinGlass Live (coinglass.com/currencies/BTC)",
-    "fetched_at_utc": "2026-12-10T07:43:19.643700+00:00",
+    "fetched_at_utc": "2026-12-10T09:57:17.130738+00:00",
     "status": "ok",
-    "price_usd": 48454.6,
-    "change_24h_pct": 0.55,
-    "low_24h": 47968.5,
+    "price_usd": 47788.0,
+    "change_24h_pct": -0.74,
+    "low_24h": 47481.2,
     "high_24h": 51104.4,
-    "market_cap_str": "$976.38B",
-    "market_cap_usd": 976380000000.0,
-    "spot_volume_24h_str": "$7.98B",
-    "spot_volume_24h_usd": 7980000000.0,
-    "spot_volume_change_pct": 48.22,
-    "futures_volume_24h_str": "$89.28B",
-    "futures_volume_24h_usd": 89280000000.0,
-    "futures_volume_change_pct": 44.35,
-    "open_interest_str": "$36.94B",
-    "open_interest_usd": 36940000000.0,
-    "open_interest_change_pct": 2.25,
-    "funding_rate_pct": 0.0014,
-    "funding_annualized_pct": 1.5,
+    "market_cap_str": "$963.49B",
+    "market_cap_usd": 963490000000.0,
+    "spot_volume_24h_str": "$8.24B",
+    "spot_volume_24h_usd": 8240000000.0,
+    "spot_volume_change_pct": 55.28,
+    "futures_volume_24h_str": "$91.93B",
+    "futures_volume_24h_usd": 91930000000.0,
+    "futures_volume_change_pct": 47.77,
+    "open_interest_str": "$36.35B",
+    "open_interest_usd": 36350000000.0,
+    "open_interest_change_pct": -0.56,
+    "funding_rate_pct": -0.0002,
+    "funding_annualized_pct": -0.3,
     "etf_net_inflow_str": "+$177.1M",
     "etf_net_inflow_usd": 177100000.0,
     "etf_net_inflow_date": "2026-12-09",
     "fear_greed_value": 4,
     "fear_greed_label": "Extreme Fear",
-    "spot_turnover_pct": 0.82,
-    "flow_brief": "BTC is up 0.55% over the past 24 hours at $48,454.6. Over the same period: Short liquidations $214.67M (62%); US spot ETFs saw net inflows of $177.10M on 2026-12-09.",
-    "spot_vs_futures_ratio_pct": 8.2
+    "spot_turnover_pct": 0.86,
+    "flow_brief": "BTC is down 0.74% over the past 24 hours at $47,788.0. All tracked metrics changed little. Also, US spot ETFs saw net inflows of $177.10M on 2026-12-09.",
+    "spot_vs_futures_ratio_pct": 8.23
   },
   "assets": {
     "XAUUSD": {
       "symbol": "XAUUSD",
       "daily_bias": "BULLISH",
-      "conviction": "MODERATE CONVICTION",
-      "bullish_prob_pct": 54.0,
-      "bearish_prob_pct": 46.0,
-      "directional_confidence_pct": 54.0,
+      "conviction": "NEUTRAL / RANGE",
+      "bullish_prob_pct": 53.3,
+      "bearish_prob_pct": 46.7,
+      "directional_confidence_pct": 53.3,
       "submodels": {
         "logistic_macro_pct": 51.5,
-        "gradient_boosting_pct": 55.3,
-        "random_forest_pct": 55.5,
-        "bond_pressure_index": 11.6,
+        "gradient_boosting_pct": 53.0,
+        "random_forest_pct": 53.9,
+        "bond_pressure_index": 11.9,
         "coinglass_spot_index": null
       },
       "backtest": {
         "train_samples": 1999,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 53.8,
+        "oos_accuracy_pct": 53.6,
         "high_conviction_winrate_pct": 59.4,
         "high_conviction_signals": 256,
         "roc_auc": 0.556,
-        "walk_forward_cum_return_pct": 40.71,
-        "annualized_sharpe": 0.91
+        "walk_forward_cum_return_pct": 40.36,
+        "annualized_sharpe": 0.9
       },
       "drivers": [
         {
@@ -4637,14 +4637,14 @@
           "impact": 13.3
         },
         {
+          "factor": "Bond-vs-Price 5D Valuation Gap",
+          "reading": "+0.27 \u03c3 divergence",
+          "impact": 7.1
+        },
+        {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
           "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
           "impact": 5.9
-        },
-        {
-          "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+0.17 \u03c3 divergence",
-          "impact": 4.5
         },
         {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
@@ -4656,38 +4656,38 @@
         {
           "feature_key": "ASSET_ret_20d",
           "label": "Asset 20D Trend Regime",
-          "weight_pct": 6.2,
-          "live_value": -4.94
+          "weight_pct": 6.1,
+          "live_value": -5.27
         },
         {
           "feature_key": "YIELD_PRICE_DIV_5d",
           "label": "5D Bond-Yield vs Price Divergence",
           "weight_pct": 5.4,
-          "live_value": 0.17
+          "live_value": 0.27
         },
         {
           "feature_key": "VIX_chg_1d",
           "label": "VIX Volatility 1D \u0394",
-          "weight_pct": 5.1,
+          "weight_pct": 5.0,
           "live_value": 0.0
         },
         {
           "feature_key": "ASSET_sma50_dist",
           "label": "Price vs 50D Institutional Trend %",
-          "weight_pct": 4.7,
-          "live_value": -3.74
+          "weight_pct": 4.8,
+          "live_value": -4.06
         },
         {
           "feature_key": "ASSET_ret_1d",
           "label": "Asset 1D Price Momentum",
-          "weight_pct": 4.3,
-          "live_value": 0.02
+          "weight_pct": 4.4,
+          "live_value": -0.32
         },
         {
-          "feature_key": "VIX_z20",
-          "label": "VIX Volatility 20D Z-Score",
+          "feature_key": "DFII5_chg_1d_bps",
+          "label": "US 5Y Real Yield (TIPS) 1D \u0394",
           "weight_pct": 4.0,
-          "live_value": -0.37
+          "live_value": 0.0
         }
       ],
       "recent_history": [
@@ -5229,7 +5229,7 @@
           "date": "2026-12-09",
           "close": 3801.8,
           "bull_prob": 53.7,
-          "cum_edge_pct": 3.63
+          "cum_edge_pct": 3.28
         }
       ],
       "quote": {
@@ -5237,26 +5237,26 @@
         "name": "Gold Spot / USD",
         "group": "Commodities",
         "decimals": 2,
-        "price": 3802.7,
+        "price": 3789.7,
         "prev_close": 3801.8,
-        "change_1d_pct": 0.024,
+        "change_1d_pct": -0.318,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI Macro Verdict: BULLISH (54.0% ML probability). US 10Y TIPS Real Yield (DFII10) sits at 2.88% (-1.0 bps 1D) against a 10Y Nominal Treasury yield of 5.01%. Primary catalyst is US 10Y Real Yield (DFII10) (+0.0 bps (1D) / -7.0 bps (5D)), setting Gold's institutional real-rate valuation anchor."
+      "ai_narrative": "AI Macro Verdict: BULLISH (53.3% ML probability). US 10Y TIPS Real Yield (DFII10) sits at 2.88% (-1.0 bps 1D) against a 10Y Nominal Treasury yield of 5.01%. Primary catalyst is US 10Y Real Yield (DFII10) (+0.0 bps (1D) / -7.0 bps (5D)), setting Gold's institutional real-rate valuation anchor."
     },
     "BTCUSD": {
       "symbol": "BTCUSD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 52.6,
-      "bearish_prob_pct": 47.4,
-      "directional_confidence_pct": 52.6,
+      "bullish_prob_pct": 51.0,
+      "bearish_prob_pct": 49.0,
+      "directional_confidence_pct": 51.0,
       "submodels": {
-        "logistic_macro_pct": 45.9,
-        "gradient_boosting_pct": 47.0,
-        "random_forest_pct": 50.0,
-        "bond_pressure_index": 6.9,
-        "coinglass_spot_index": 47.1
+        "logistic_macro_pct": 46.2,
+        "gradient_boosting_pct": 48.4,
+        "random_forest_pct": 51.6,
+        "bond_pressure_index": 7.4,
+        "coinglass_spot_index": 15.4
       },
       "backtest": {
         "train_samples": 2071,
@@ -5265,14 +5265,14 @@
         "high_conviction_winrate_pct": 55.2,
         "high_conviction_signals": 134,
         "roc_auc": 0.478,
-        "walk_forward_cum_return_pct": 43.76,
-        "annualized_sharpe": 0.58
+        "walk_forward_cum_return_pct": 42.41,
+        "annualized_sharpe": 0.56
       },
       "drivers": [
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+1.41 \u03c3 divergence",
-          "impact": 36.6
+          "reading": "+1.57 \u03c3 divergence",
+          "impact": 40.9
         },
         {
           "factor": "US High-Yield Credit Spread (OAS)",
@@ -5291,13 +5291,13 @@
         },
         {
           "factor": "CoinGlass 24h Spot Volume Impulse",
-          "reading": "$7.98B (+48.2% 24h)",
-          "impact": 13.5
+          "reading": "$8.24B (+55.3% 24h)",
+          "impact": -13.7
         },
         {
           "factor": "CoinGlass OI & Liquidation Flush",
-          "reading": "OI $36.94B (+2.2%) | Long Liq 50%",
-          "impact": 5.6
+          "reading": "OI $36.35B (-0.6%) | Long Liq 50%",
+          "impact": 1.0
         }
       ],
       "ml_feature_weights": [
@@ -5305,19 +5305,19 @@
           "feature_key": "ASSET_ret_5d",
           "label": "Asset 5D Price Momentum",
           "weight_pct": 15.2,
-          "live_value": -8.49
+          "live_value": -9.75
         },
         {
           "feature_key": "YIELD_PRICE_DIV_5d",
           "label": "5D Bond-Yield vs Price Divergence",
           "weight_pct": 11.7,
-          "live_value": 1.41
+          "live_value": 1.57
         },
         {
           "feature_key": "ASSET_sma50_dist",
           "label": "Price vs 50D Institutional Trend %",
           "weight_pct": 10.8,
-          "live_value": -31.84
+          "live_value": -32.77
         },
         {
           "feature_key": "VIX_chg_1d",
@@ -5329,7 +5329,7 @@
           "feature_key": "ASSET_rsi14",
           "label": "14D Price Regime Oscillator",
           "weight_pct": 7.6,
-          "live_value": -20.66
+          "live_value": -21.27
         },
         {
           "feature_key": "VIX_z20",
@@ -5877,7 +5877,7 @@
           "date": "2026-12-09",
           "close": 49704.0,
           "bull_prob": 51.6,
-          "cum_edge_pct": 52.84
+          "cum_edge_pct": 51.5
         }
       ],
       "quote": {
@@ -5885,33 +5885,33 @@
         "name": "Spot Bitcoin / US Dollar",
         "group": "Spot Crypto",
         "decimals": 1,
-        "price": 48454.6,
+        "price": 47788.0,
         "prev_close": 49704.0,
-        "change_1d_pct": 0.55,
+        "change_1d_pct": -0.74,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI Spot & Macro Verdict: NEUTRAL (52.6% ML probability). Macro liquidity tracks US 10Y Real Yield at 2.88% and High-Yield Credit Spreads at 3.60%, while live CoinGlass Spot data shows 24h Spot Volume at $7.98B, Spot BTC ETF Net Flow at +$177.1M, and Sentiment at 4 (Extreme Fear)."
+      "ai_narrative": "AI Spot & Macro Verdict: NEUTRAL (51.0% ML probability). Macro liquidity tracks US 10Y Real Yield at 2.88% and High-Yield Credit Spreads at 3.60%, while live CoinGlass Spot data shows 24h Spot Volume at $8.24B, Spot BTC ETF Net Flow at +$177.1M, and Sentiment at 4 (Extreme Fear)."
     },
     "EURUSD": {
       "symbol": "EURUSD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 48.5,
-      "bearish_prob_pct": 51.5,
-      "directional_confidence_pct": 51.5,
+      "bullish_prob_pct": 49.1,
+      "bearish_prob_pct": 50.9,
+      "directional_confidence_pct": 50.9,
       "submodels": {
-        "logistic_macro_pct": 51.8,
+        "logistic_macro_pct": 53.7,
         "gradient_boosting_pct": 42.3,
         "random_forest_pct": 47.0,
-        "bond_pressure_index": 2.6,
+        "bond_pressure_index": 3.0,
         "coinglass_spot_index": null
       },
       "backtest": {
         "train_samples": 2066,
         "oos_test_days": 500,
         "oos_accuracy_pct": 58.2,
-        "high_conviction_winrate_pct": 58.9,
-        "high_conviction_signals": 297,
+        "high_conviction_winrate_pct": 58.7,
+        "high_conviction_signals": 298,
         "roc_auc": 0.588,
         "walk_forward_cum_return_pct": 34.5,
         "annualized_sharpe": 2.69
@@ -5923,14 +5923,14 @@
           "impact": -19.0
         },
         {
-          "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "-0.62 \u03c3 divergence",
-          "impact": -16.1
-        },
-        {
           "factor": "US 10Y Real Yield (DFII10)",
           "reading": "+0.0 bps (1D) / -7.0 bps (5D)",
           "impact": 15.5
+        },
+        {
+          "factor": "Bond-vs-Price 5D Valuation Gap",
+          "reading": "-0.48 \u03c3 divergence",
+          "impact": -12.5
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
@@ -5954,7 +5954,7 @@
           "feature_key": "ASSET_rsi14",
           "label": "14D Price Regime Oscillator",
           "weight_pct": 5.7,
-          "live_value": -14.3
+          "live_value": -15.99
         },
         {
           "feature_key": "CURVE_10Y3M_bps",
@@ -5972,7 +5972,7 @@
           "feature_key": "ASSET_vol_ratio",
           "label": "Short/Long Realized Volatility Ratio",
           "weight_pct": 3.9,
-          "live_value": 0.99
+          "live_value": 1.0
         },
         {
           "feature_key": "T10Y2Y_level_bps",
@@ -6528,25 +6528,25 @@
         "name": "Euro / US Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 1.0878,
+        "price": 1.0868,
         "prev_close": 1.0866,
-        "change_1d_pct": 0.11,
+        "change_1d_pct": 0.018,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (51.5% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (50.9% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
     },
     "GBPUSD": {
       "symbol": "GBPUSD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 52.3,
-      "bearish_prob_pct": 47.7,
-      "directional_confidence_pct": 52.3,
+      "bullish_prob_pct": 52.4,
+      "bearish_prob_pct": 47.6,
+      "directional_confidence_pct": 52.4,
       "submodels": {
-        "logistic_macro_pct": 58.6,
+        "logistic_macro_pct": 59.0,
         "gradient_boosting_pct": 48.1,
         "random_forest_pct": 49.3,
-        "bond_pressure_index": 4.3,
+        "bond_pressure_index": 4.4,
         "coinglass_spot_index": null
       },
       "backtest": {
@@ -6556,8 +6556,8 @@
         "high_conviction_winrate_pct": 59.6,
         "high_conviction_signals": 287,
         "roc_auc": 0.606,
-        "walk_forward_cum_return_pct": 32.04,
-        "annualized_sharpe": 2.5
+        "walk_forward_cum_return_pct": 32.01,
+        "annualized_sharpe": 2.49
       },
       "drivers": [
         {
@@ -6577,8 +6577,8 @@
         },
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+0.17 \u03c3 divergence",
-          "impact": 4.4
+          "reading": "+0.21 \u03c3 divergence",
+          "impact": 5.4
         },
         {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
@@ -6615,7 +6615,7 @@
           "feature_key": "ASSET_rsi14",
           "label": "14D Price Regime Oscillator",
           "weight_pct": 4.9,
-          "live_value": -11.43
+          "live_value": -12.01
         },
         {
           "feature_key": "USD_BROAD_ret_5d",
@@ -7163,7 +7163,7 @@
           "date": "2026-12-09",
           "close": 1.3016,
           "bull_prob": 52.0,
-          "cum_edge_pct": 7.88
+          "cum_edge_pct": 7.84
         }
       ],
       "quote": {
@@ -7171,25 +7171,25 @@
         "name": "British Pound / US Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 1.3034,
+        "price": 1.303,
         "prev_close": 1.3016,
-        "change_1d_pct": 0.135,
+        "change_1d_pct": 0.104,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.3% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.4% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
     },
     "USDJPY": {
       "symbol": "USDJPY",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 52.3,
-      "bearish_prob_pct": 47.7,
-      "directional_confidence_pct": 52.3,
+      "bullish_prob_pct": 52.1,
+      "bearish_prob_pct": 47.9,
+      "directional_confidence_pct": 52.1,
       "submodels": {
-        "logistic_macro_pct": 53.1,
+        "logistic_macro_pct": 52.6,
         "gradient_boosting_pct": 56.4,
-        "random_forest_pct": 61.3,
-        "bond_pressure_index": -14.3,
+        "random_forest_pct": 61.0,
+        "bond_pressure_index": -14.4,
         "coinglass_spot_index": null
       },
       "backtest": {
@@ -7199,8 +7199,8 @@
         "high_conviction_winrate_pct": 60.5,
         "high_conviction_signals": 344,
         "roc_auc": 0.607,
-        "walk_forward_cum_return_pct": 23.18,
-        "annualized_sharpe": 1.4
+        "walk_forward_cum_return_pct": 23.21,
+        "annualized_sharpe": 1.41
       },
       "drivers": [
         {
@@ -7215,8 +7215,8 @@
         },
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "-0.67 \u03c3 divergence",
-          "impact": -17.5
+          "reading": "-0.72 \u03c3 divergence",
+          "impact": -18.8
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
@@ -7806,7 +7806,7 @@
           "date": "2026-12-09",
           "close": 160.734,
           "bull_prob": 53.2,
-          "cum_edge_pct": 1.43
+          "cum_edge_pct": 1.46
         }
       ],
       "quote": {
@@ -7814,31 +7814,31 @@
         "name": "US Dollar / Japanese Yen",
         "group": "Forex Majors",
         "decimals": 3,
-        "price": 161.014,
+        "price": 161.066,
         "prev_close": 160.734,
-        "change_1d_pct": 0.174,
+        "change_1d_pct": 0.207,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.3% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.1% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
     },
     "USDCHF": {
       "symbol": "USDCHF",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 51.6,
-      "bearish_prob_pct": 48.4,
-      "directional_confidence_pct": 51.6,
+      "bullish_prob_pct": 49.3,
+      "bearish_prob_pct": 50.7,
+      "directional_confidence_pct": 50.7,
       "submodels": {
-        "logistic_macro_pct": 55.5,
-        "gradient_boosting_pct": 56.5,
-        "random_forest_pct": 52.3,
-        "bond_pressure_index": -13.4,
+        "logistic_macro_pct": 47.8,
+        "gradient_boosting_pct": 55.3,
+        "random_forest_pct": 54.2,
+        "bond_pressure_index": -15.5,
         "coinglass_spot_index": null
       },
       "backtest": {
         "train_samples": 2066,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 57.8,
+        "oos_accuracy_pct": 57.6,
         "high_conviction_winrate_pct": 63.5,
         "high_conviction_signals": 301,
         "roc_auc": 0.609,
@@ -7848,8 +7848,8 @@
       "drivers": [
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "-0.85 \u03c3 divergence",
-          "impact": -22.0
+          "reading": "-1.52 \u03c3 divergence",
+          "impact": -39.5
         },
         {
           "factor": "US 10Y Real Yield (DFII10)",
@@ -7880,34 +7880,34 @@
           "live_value": 0.0
         },
         {
-          "feature_key": "DFII10_chg_1d_bps",
-          "label": "US 10Y Real Yield (TIPS) 1D \u0394",
-          "weight_pct": 5.2,
-          "live_value": 0.0
-        },
-        {
           "feature_key": "DFII10_z20",
           "label": "US 10Y Real Yield 20D Z-Score",
-          "weight_pct": 5.1,
+          "weight_pct": 5.2,
           "live_value": 0.43
-        },
-        {
-          "feature_key": "USD_BROAD_ret_5d",
-          "label": "Broad USD Index (DTWEXBGS) 5D %",
-          "weight_pct": 4.8,
-          "live_value": -0.02
-        },
-        {
-          "feature_key": "ASSET_ret_1d",
-          "label": "Asset 1D Price Momentum",
-          "weight_pct": 4.8,
-          "live_value": -0.42
         },
         {
           "feature_key": "DGS10_chg_1d_bps",
           "label": "US 10Y Nominal Yield 1D \u0394",
-          "weight_pct": 4.7,
+          "weight_pct": 5.0,
           "live_value": 0.0
+        },
+        {
+          "feature_key": "ASSET_ret_1d",
+          "label": "Asset 1D Price Momentum",
+          "weight_pct": 4.9,
+          "live_value": 0.29
+        },
+        {
+          "feature_key": "DFII10_chg_1d_bps",
+          "label": "US 10Y Real Yield (TIPS) 1D \u0394",
+          "weight_pct": 4.9,
+          "live_value": 0.0
+        },
+        {
+          "feature_key": "USD_BROAD_ret_5d",
+          "label": "Broad USD Index (DTWEXBGS) 5D %",
+          "weight_pct": 4.7,
+          "live_value": -0.02
         }
       ],
       "recent_history": [
@@ -8457,25 +8457,25 @@
         "name": "US Dollar / Swiss Franc",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 0.8522,
+        "price": 0.8583,
         "prev_close": 0.8558,
-        "change_1d_pct": -0.422,
+        "change_1d_pct": 0.291,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (51.6% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (-0.85 \u03c3 divergence)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (50.7% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (-1.52 \u03c3 divergence)."
     },
     "AUDUSD": {
       "symbol": "AUDUSD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 52.3,
-      "bearish_prob_pct": 47.7,
-      "directional_confidence_pct": 52.3,
+      "bullish_prob_pct": 52.1,
+      "bearish_prob_pct": 47.9,
+      "directional_confidence_pct": 52.1,
       "submodels": {
-        "logistic_macro_pct": 57.7,
+        "logistic_macro_pct": 57.3,
         "gradient_boosting_pct": 48.0,
-        "random_forest_pct": 50.8,
-        "bond_pressure_index": 4.7,
+        "random_forest_pct": 50.2,
+        "bond_pressure_index": 4.6,
         "coinglass_spot_index": null
       },
       "backtest": {
@@ -8485,7 +8485,7 @@
         "high_conviction_winrate_pct": 64.0,
         "high_conviction_signals": 297,
         "roc_auc": 0.619,
-        "walk_forward_cum_return_pct": 49.98,
+        "walk_forward_cum_return_pct": 50.01,
         "annualized_sharpe": 3.19
       },
       "drivers": [
@@ -8496,8 +8496,8 @@
         },
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+0.94 \u03c3 divergence",
-          "impact": 24.5
+          "reading": "+0.92 \u03c3 divergence",
+          "impact": 23.8
         },
         {
           "factor": "US 10Y Real Yield (DFII10)",
@@ -8538,7 +8538,7 @@
           "feature_key": "ASSET_ret_1d",
           "label": "Asset 1D Price Momentum",
           "weight_pct": 5.5,
-          "live_value": 0.06
+          "live_value": 0.08
         },
         {
           "feature_key": "CURVE_10Y3M_bps",
@@ -8550,7 +8550,7 @@
           "feature_key": "ASSET_rsi14",
           "label": "14D Price Regime Oscillator",
           "weight_pct": 4.8,
-          "live_value": -25.5
+          "live_value": -25.02
         }
       ],
       "recent_history": [
@@ -9092,7 +9092,7 @@
           "date": "2026-12-09",
           "close": 0.6577,
           "bull_prob": 53.1,
-          "cum_edge_pct": 15.27
+          "cum_edge_pct": 15.3
         }
       ],
       "quote": {
@@ -9100,25 +9100,25 @@
         "name": "Australian Dollar / US Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 0.6581,
+        "price": 0.6582,
         "prev_close": 0.6577,
-        "change_1d_pct": 0.061,
+        "change_1d_pct": 0.076,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.3% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.1% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
     },
     "USDCAD": {
       "symbol": "USDCAD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 49.1,
-      "bearish_prob_pct": 50.9,
-      "directional_confidence_pct": 50.9,
+      "bullish_prob_pct": 48.6,
+      "bearish_prob_pct": 51.4,
+      "directional_confidence_pct": 51.4,
       "submodels": {
-        "logistic_macro_pct": 47.3,
+        "logistic_macro_pct": 45.8,
         "gradient_boosting_pct": 49.2,
-        "random_forest_pct": 54.5,
-        "bond_pressure_index": -6.1,
+        "random_forest_pct": 54.7,
+        "bond_pressure_index": -6.6,
         "coinglass_spot_index": null
       },
       "backtest": {
@@ -9128,14 +9128,14 @@
         "high_conviction_winrate_pct": 59.2,
         "high_conviction_signals": 272,
         "roc_auc": 0.59,
-        "walk_forward_cum_return_pct": 17.82,
-        "annualized_sharpe": 1.9
+        "walk_forward_cum_return_pct": 17.93,
+        "annualized_sharpe": 1.91
       },
       "drivers": [
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "-1.12 \u03c3 divergence",
-          "impact": -29.1
+          "reading": "-1.26 \u03c3 divergence",
+          "impact": -32.8
         },
         {
           "factor": "US High-Yield Credit Spread (OAS)",
@@ -9735,7 +9735,7 @@
           "date": "2026-12-09",
           "close": 1.4247,
           "bull_prob": 53.7,
-          "cum_edge_pct": 1.25
+          "cum_edge_pct": 1.36
         }
       ],
       "quote": {
@@ -9743,35 +9743,35 @@
         "name": "US Dollar / Canadian Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 1.4303,
+        "price": 1.4319,
         "prev_close": 1.4247,
-        "change_1d_pct": 0.391,
+        "change_1d_pct": 0.503,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (50.9% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (-1.12 \u03c3 divergence)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (51.4% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (-1.26 \u03c3 divergence)."
     },
     "NZDUSD": {
       "symbol": "NZDUSD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 48.7,
-      "bearish_prob_pct": 51.3,
-      "directional_confidence_pct": 51.3,
+      "bullish_prob_pct": 49.6,
+      "bearish_prob_pct": 50.4,
+      "directional_confidence_pct": 50.4,
       "submodels": {
-        "logistic_macro_pct": 50.1,
-        "gradient_boosting_pct": 45.3,
-        "random_forest_pct": 46.2,
+        "logistic_macro_pct": 50.9,
+        "gradient_boosting_pct": 46.5,
+        "random_forest_pct": 48.4,
         "bond_pressure_index": 3.3,
         "coinglass_spot_index": null
       },
       "backtest": {
         "train_samples": 2066,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 58.0,
+        "oos_accuracy_pct": 57.8,
         "high_conviction_winrate_pct": 62.2,
         "high_conviction_signals": 262,
-        "roc_auc": 0.62,
-        "walk_forward_cum_return_pct": 37.51,
+        "roc_auc": 0.618,
+        "walk_forward_cum_return_pct": 37.49,
         "annualized_sharpe": 2.21
       },
       "drivers": [
@@ -9787,8 +9787,8 @@
         },
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+0.49 \u03c3 divergence",
-          "impact": 12.8
+          "reading": "+0.47 \u03c3 divergence",
+          "impact": 12.3
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
@@ -9805,25 +9805,25 @@
         {
           "feature_key": "USD_BROAD_ret_1d",
           "label": "Broad USD Index (DTWEXBGS) 1D %",
-          "weight_pct": 14.8,
-          "live_value": 0.0
-        },
-        {
-          "feature_key": "VIX_chg_1d",
-          "label": "VIX Volatility 1D \u0394",
-          "weight_pct": 7.1,
+          "weight_pct": 14.7,
           "live_value": 0.0
         },
         {
           "feature_key": "CURVE_10Y3M_bps",
           "label": "US 10Y-3M Recession Spread",
-          "weight_pct": 6.9,
+          "weight_pct": 7.0,
           "live_value": 75.0
+        },
+        {
+          "feature_key": "VIX_chg_1d",
+          "label": "VIX Volatility 1D \u0394",
+          "weight_pct": 6.9,
+          "live_value": 0.0
         },
         {
           "feature_key": "T10Y2Y_level_bps",
           "label": "US 2s10s Yield Curve Level",
-          "weight_pct": 5.2,
+          "weight_pct": 5.1,
           "live_value": 14.0
         },
         {
@@ -9835,8 +9835,8 @@
         {
           "feature_key": "ASSET_ret_20d",
           "label": "Asset 20D Trend Regime",
-          "weight_pct": 4.1,
-          "live_value": -2.72
+          "weight_pct": 3.9,
+          "live_value": -2.7
         }
       ],
       "recent_history": [
@@ -10378,7 +10378,7 @@
           "date": "2026-12-09",
           "close": 0.5413,
           "bull_prob": 46.5,
-          "cum_edge_pct": 10.43
+          "cum_edge_pct": 10.41
         }
       ],
       "quote": {
@@ -10386,12 +10386,12 @@
         "name": "New Zealand Dollar / US Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 0.5412,
+        "price": 0.5413,
         "prev_close": 0.5413,
-        "change_1d_pct": -0.023,
+        "change_1d_pct": -0.004,
         "last_date": "2026-12-10"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (51.3% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (50.4% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.83% (+4.0 bps 1D) with the 2s10s Treasury curve at +14 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+0.22)."
     }
   }
 }
