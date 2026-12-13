@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13 01:28:33 UTC",
+  "generated_at_utc": "2026-12-13 03:39:22 UTC",
   "sources": {
     "bonds_and_real_yields": "FRED (Federal Reserve Bank of St. Louis \u2014 Direct CSV)",
     "spot_btcusd_flows": "CoinGlass Live Spot & ETF Analytics + FRED CBBTCUSD",
@@ -4572,33 +4572,33 @@
   },
   "coinglass_spot_btc": {
     "source": "CoinGlass Live (coinglass.com/currencies/BTC)",
-    "fetched_at_utc": "2026-12-13T01:27:53.120799+00:00",
+    "fetched_at_utc": "2026-12-13T03:38:42.676684+00:00",
     "status": "ok",
-    "price_usd": 47747.0,
-    "change_24h_pct": 0.84,
-    "low_24h": 47290.6,
+    "price_usd": 48088.4,
+    "change_24h_pct": 1.28,
+    "low_24h": 47364.6,
     "high_24h": 48293.0,
-    "market_cap_str": "$960.28B",
-    "market_cap_usd": 960280000000.0,
-    "spot_volume_24h_str": "$2.86B",
-    "spot_volume_24h_usd": 2860000000.0,
-    "spot_volume_change_pct": -40.36,
-    "futures_volume_24h_str": "$36.71B",
-    "futures_volume_24h_usd": 36710000000.0,
-    "futures_volume_change_pct": -37.11,
-    "open_interest_str": "$35.82B",
-    "open_interest_usd": 35820000000.0,
-    "open_interest_change_pct": 1.55,
-    "funding_rate_pct": 0.0004,
-    "funding_annualized_pct": 0.4,
+    "market_cap_str": "$967.24B",
+    "market_cap_usd": 967240000000.0,
+    "spot_volume_24h_str": "$2.73B",
+    "spot_volume_24h_usd": 2730000000.0,
+    "spot_volume_change_pct": -40.07,
+    "futures_volume_24h_str": "$35.86B",
+    "futures_volume_24h_usd": 35860000000.0,
+    "futures_volume_change_pct": -36.48,
+    "open_interest_str": "$36.08B",
+    "open_interest_usd": 36080000000.0,
+    "open_interest_change_pct": 2.02,
+    "funding_rate_pct": 0.0013,
+    "funding_annualized_pct": 2.1,
     "etf_net_inflow_str": "-$197.2M",
     "etf_net_inflow_usd": -197200000.0,
     "etf_net_inflow_date": "2026-12-11",
     "fear_greed_value": 6,
     "fear_greed_label": "Extreme Fear",
-    "spot_turnover_pct": 0.3,
-    "flow_brief": "BTC is up 0.84% over the past 24 hours at $47,747.0. Over the same period: Short liquidations $47.85M (79%); Open interest up 0.70%, mostly new longs. Also, US spot ETFs saw net outflows of $197.20M on 2026-12-11.",
-    "spot_vs_futures_ratio_pct": 7.23
+    "spot_turnover_pct": 0.28,
+    "flow_brief": "BTC is up 1.28% over the past 24 hours at $48,088.4. Over the same period: Short liquidations $31.43M (72%); Open interest up 0.73%, mostly new longs. Also, US spot ETFs saw net outflows of $197.20M on 2026-12-11.",
+    "spot_vs_futures_ratio_pct": 7.07
   },
   "assets": {
     "XAUUSD": {
@@ -5256,7 +5256,7 @@
         "gradient_boosting_pct": 54.8,
         "random_forest_pct": 50.9,
         "bond_pressure_index": -2.5,
-        "coinglass_spot_index": -27.7
+        "coinglass_spot_index": -26.9
       },
       "backtest": {
         "train_samples": 2072,
@@ -5291,13 +5291,13 @@
         },
         {
           "factor": "CoinGlass 24h Spot Volume Impulse",
-          "reading": "$2.86B (-40.4% 24h)",
-          "impact": -9.6
+          "reading": "$2.73B (-40.1% 24h)",
+          "impact": -9.5
         },
         {
           "factor": "CoinGlass OI & Liquidation Flush",
-          "reading": "OI $35.82B (+1.6%) | Long Liq 50%",
-          "impact": 4.5
+          "reading": "OI $36.08B (+2.0%) | Long Liq 50%",
+          "impact": 5.2
         }
       ],
       "ml_feature_weights": [
@@ -5885,12 +5885,12 @@
         "name": "Spot Bitcoin / US Dollar",
         "group": "Spot Crypto",
         "decimals": 1,
-        "price": 47747.0,
+        "price": 48088.4,
         "prev_close": 47710.8,
-        "change_1d_pct": 0.84,
+        "change_1d_pct": 1.28,
         "last_date": "2026-12-13"
       },
-      "ai_narrative": "AI Spot & Macro Verdict: BEARISH (53.8% ML probability). Macro liquidity tracks US 10Y Real Yield at 2.80% and High-Yield Credit Spreads at 3.76%, while live CoinGlass Spot data shows 24h Spot Volume at $2.86B, Spot BTC ETF Net Flow at -$197.2M, and Sentiment at 6 (Extreme Fear)."
+      "ai_narrative": "AI Spot & Macro Verdict: BEARISH (53.8% ML probability). Macro liquidity tracks US 10Y Real Yield at 2.80% and High-Yield Credit Spreads at 3.76%, while live CoinGlass Spot data shows 24h Spot Volume at $2.73B, Spot BTC ETF Net Flow at -$197.2M, and Sentiment at 6 (Extreme Fear)."
     },
     "EURUSD": {
       "symbol": "EURUSD",
