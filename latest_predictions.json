@@ -1,17 +1,17 @@
 {
-  "generated_at_utc": "2026-12-17 16:35:31 UTC",
+  "generated_at_utc": "2026-12-18 00:42:59 UTC",
   "sources": {
     "bonds_and_real_yields": "FRED (Federal Reserve Bank of St. Louis \u2014 Direct CSV)",
     "spot_btcusd_flows": "CoinGlass Live Spot & ETF Analytics + FRED CBBTCUSD",
     "fx_and_gold_prices": "Yahoo Finance Daily/Live Feed"
   },
   "macro_regime": {
-    "headline": "REAL YIELD COMPRESSION (GOLD & NON-USD TAILWIND)",
-    "us_10y_real_yield_pct": 2.77,
-    "us_10y_nominal_yield_pct": 4.84,
-    "us_2y_policy_yield_pct": 4.67,
-    "us_2s10s_curve_bps": 19.0,
-    "us_10y_breakeven_pct": 2.09,
+    "headline": "REAL YIELD CONSOLIDATION (SELECTIVE RATE DIFFERENTIALS)",
+    "us_10y_real_yield_pct": 2.81,
+    "us_10y_nominal_yield_pct": 4.9,
+    "us_2y_policy_yield_pct": 4.71,
+    "us_2s10s_curve_bps": 18.0,
+    "us_10y_breakeven_pct": 2.13,
     "hy_credit_spread_pct": 3.89,
     "vix": 23.77
   },
@@ -23,17 +23,13 @@
         "category": "Real Yields",
         "unit": "%",
         "role": "Primary inverse valuation driver for XAUUSD & Spot BTCUSD",
-        "value": 2.77,
-        "last_date": "2026-12-15",
-        "chg_1d_bps": -1.0,
-        "chg_5d_bps": -11.0,
-        "chg_20d_bps": -15.0,
-        "zscore_20d": -1.02,
+        "value": 2.81,
+        "last_date": "2026-12-16",
+        "chg_1d_bps": 4.0,
+        "chg_5d_bps": 0.0,
+        "chg_20d_bps": -8.0,
+        "zscore_20d": -0.31,
         "history_90d": [
-          {
-            "date": "2026-08-06",
-            "value": 2.43
-          },
           {
             "date": "2026-08-07",
             "value": 2.4
@@ -389,6 +385,10 @@
           {
             "date": "2026-12-15",
             "value": 2.77
+          },
+          {
+            "date": "2026-12-16",
+            "value": 2.81
           }
         ]
       },
@@ -398,17 +398,13 @@
         "category": "Real Yields",
         "unit": "%",
         "role": "Medium-term real rate tightening & 5s10s real slope",
-        "value": 2.63,
-        "last_date": "2026-12-15",
-        "chg_1d_bps": 0.0,
-        "chg_5d_bps": -9.0,
-        "chg_20d_bps": -5.0,
-        "zscore_20d": -0.2,
+        "value": 2.66,
+        "last_date": "2026-12-16",
+        "chg_1d_bps": 3.0,
+        "chg_5d_bps": 2.0,
+        "chg_20d_bps": 2.0,
+        "zscore_20d": 0.23,
         "history_90d": [
-          {
-            "date": "2026-08-06",
-            "value": 2.17
-          },
           {
             "date": "2026-08-07",
             "value": 2.13
@@ -764,6 +760,10 @@
           {
             "date": "2026-12-15",
             "value": 2.63
+          },
+          {
+            "date": "2026-12-16",
+            "value": 2.66
           }
         ]
       },
@@ -773,17 +773,13 @@
         "category": "Nominal Yields",
         "unit": "%",
         "role": "Federal Reserve policy expectations; #1 short-term USD Forex driver",
-        "value": 4.67,
-        "last_date": "2026-12-15",
-        "chg_1d_bps": -5.0,
-        "chg_5d_bps": -16.0,
-        "chg_20d_bps": -16.0,
-        "zscore_20d": -0.96,
+        "value": 4.71,
+        "last_date": "2026-12-16",
+        "chg_1d_bps": 4.0,
+        "chg_5d_bps": -7.0,
+        "chg_20d_bps": -9.0,
+        "zscore_20d": -0.41,
         "history_90d": [
-          {
-            "date": "2026-08-06",
-            "value": 4.25
-          },
           {
             "date": "2026-08-07",
             "value": 4.19
@@ -1139,6 +1135,10 @@
           {
             "date": "2026-12-15",
             "value": 4.67
+          },
+          {
+            "date": "2026-12-16",
+            "value": 4.71
           }
         ]
       },
@@ -1148,17 +1148,13 @@
         "category": "Nominal Yields",
         "unit": "%",
         "role": "Global sovereign benchmark yield across G10 FX & Gold",
-        "value": 4.84,
-        "last_date": "2026-12-15",
-        "chg_1d_bps": -2.0,
-        "chg_5d_bps": -17.0,
-        "chg_20d_bps": -28.0,
-        "zscore_20d": -1.52,
+        "value": 4.9,
+        "last_date": "2026-12-16",
+        "chg_1d_bps": 6.0,
+        "chg_5d_bps": -2.0,
+        "chg_20d_bps": -20.0,
+        "zscore_20d": -0.73,
         "history_90d": [
-          {
-            "date": "2026-08-06",
-            "value": 4.69
-          },
           {
             "date": "2026-08-07",
             "value": 4.65
@@ -1514,6 +1510,10 @@
           {
             "date": "2026-12-15",
             "value": 4.84
+          },
+          {
+            "date": "2026-12-16",
+            "value": 4.9
           }
         ]
       },
@@ -1523,17 +1523,13 @@
         "category": "Nominal Yields",
         "unit": "%",
         "role": "Long-end fiscal & term-premium anchor",
-        "value": 5.24,
-        "last_date": "2026-12-15",
-        "chg_1d_bps": 0.0,
-        "chg_5d_bps": -14.0,
-        "chg_20d_bps": -22.0,
-        "zscore_20d": -1.44,
+        "value": 5.3,
+        "last_date": "2026-12-16",
+        "chg_1d_bps": 6.0,
+        "chg_5d_bps": -1.0,
+        "chg_20d_bps": -16.0,
+        "zscore_20d": -0.49,
         "history_90d": [
-          {
-            "date": "2026-08-06",
-            "value": 5.22
-          },
           {
             "date": "2026-08-07",
             "value": 5.19
@@ -1889,6 +1885,10 @@
           {
             "date": "2026-12-15",
             "value": 5.24
+          },
+          {
+            "date": "2026-12-16",
+            "value": 5.3
           }
         ]
       },
@@ -1899,16 +1899,12 @@
         "unit": "%",
         "role": "Front-end cash carry benchmark (10Y-3M recession curve)",
         "value": 4.28,
-        "last_date": "2026-12-15",
+        "last_date": "2026-12-16",
         "chg_1d_bps": 0.0,
         "chg_5d_bps": 2.0,
-        "chg_20d_bps": 12.0,
-        "zscore_20d": 1.43,
+        "chg_20d_bps": 13.0,
+        "zscore_20d": 1.29,
         "history_90d": [
-          {
-            "date": "2026-08-06",
-            "value": 3.74
-          },
           {
             "date": "2026-08-07",
             "value": 3.72
@@ -2264,6 +2260,10 @@
           {
             "date": "2026-12-15",
             "value": 4.28
+          },
+          {
+            "date": "2026-12-16",
+            "value": 4.28
           }
         ]
       },
@@ -2273,17 +2273,13 @@
         "category": "Yield Curve",
         "unit": "%",
         "role": "Curve steepening vs inversion regime for cyclical vs safe-haven FX",
-        "value": 0.19,
-        "last_date": "2026-12-16",
-        "chg_1d_bps": 2.0,
-        "chg_5d_bps": 5.0,
-        "chg_20d_bps": -11.0,
-        "zscore_20d": -0.48,
+        "value": 0.18,
+        "last_date": "2026-12-17",
+        "chg_1d_bps": -1.0,
+        "chg_5d_bps": 3.0,
+        "chg_20d_bps": -9.0,
+        "zscore_20d": -0.6,
         "history_90d": [
-          {
-            "date": "2026-08-07",
-            "value": 0.46
-          },
           {
             "date": "2026-08-10",
             "value": 0.47
@@ -2639,6 +2635,10 @@
           {
             "date": "2026-12-16",
             "value": 0.19
+          },
+          {
+            "date": "2026-12-17",
+            "value": 0.18
           }
         ]
       },
@@ -2648,17 +2648,13 @@
         "category": "Inflation Expectations",
         "unit": "%",
         "role": "Market-implied inflation expectations (DGS10 minus DFII10)",
-        "value": 2.09,
-        "last_date": "2026-12-16",
-        "chg_1d_bps": 2.0,
-        "chg_5d_bps": -2.0,
-        "chg_20d_bps": -12.0,
-        "zscore_20d": -1.2,
+        "value": 2.13,
+        "last_date": "2026-12-17",
+        "chg_1d_bps": 4.0,
+        "chg_5d_bps": 0.0,
+        "chg_20d_bps": -6.0,
+        "zscore_20d": 0.16,
         "history_90d": [
-          {
-            "date": "2026-08-07",
-            "value": 2.25
-          },
           {
             "date": "2026-08-10",
             "value": 2.29
@@ -3014,6 +3010,10 @@
           {
             "date": "2026-12-16",
             "value": 2.09
+          },
+          {
+            "date": "2026-12-17",
+            "value": 2.13
           }
         ]
       },
@@ -4522,90 +4522,97 @@
       "EURUSD": {
         "pair": "EURUSD",
         "benchmark": "Germany 10Y Bund",
-        "us_10y": 4.84,
+        "us_10y": 4.9,
         "foreign_10y": 3.3,
-        "spread_bps": 154.0
+        "spread_bps": 160.0
       },
       "GBPUSD": {
         "pair": "GBPUSD",
         "benchmark": "UK 10Y Gilt",
-        "us_10y": 4.84,
+        "us_10y": 4.9,
         "foreign_10y": 5.2,
-        "spread_bps": -36.0
+        "spread_bps": -30.0
       },
       "USDJPY": {
         "pair": "USDJPY",
         "benchmark": "Japan 10Y JGB",
-        "us_10y": 4.84,
+        "us_10y": 4.9,
         "foreign_10y": 2.64,
-        "spread_bps": 220.0
+        "spread_bps": 226.0
       },
       "USDCHF": {
         "pair": "USDCHF",
         "benchmark": "Swiss 10Y Bond",
-        "us_10y": 4.84,
+        "us_10y": 4.9,
         "foreign_10y": 0.58,
-        "spread_bps": 426.0
+        "spread_bps": 432.0
+      },
+      "AUDUSD": {
+        "pair": "AUDUSD",
+        "benchmark": "Australia 10Y Bond",
+        "us_10y": 4.9,
+        "foreign_10y": 4.99,
+        "spread_bps": -9.0
       },
       "USDCAD": {
         "pair": "USDCAD",
         "benchmark": "Canada 10Y Bond",
-        "us_10y": 4.84,
+        "us_10y": 4.9,
         "foreign_10y": 3.72,
-        "spread_bps": 112.0
+        "spread_bps": 118.0
       },
       "NZDUSD": {
         "pair": "NZDUSD",
         "benchmark": "New Zealand 10Y Bond",
-        "us_10y": 4.84,
+        "us_10y": 4.9,
         "foreign_10y": 4.78,
-        "spread_bps": 6.0
+        "spread_bps": 12.0
       }
     }
   },
   "coinglass_spot_btc": {
     "source": "CoinGlass Live (coinglass.com/currencies/BTC)",
-    "fetched_at_utc": "2026-12-17T16:34:49.332482+00:00",
+    "fetched_at_utc": "2026-12-18T00:42:32.240631+00:00",
     "status": "ok",
-    "price_usd": 45609.4,
-    "change_24h_pct": 7.04,
-    "low_24h": 42488.8,
-    "high_24h": 46293.6,
-    "market_cap_str": "$916.84B",
-    "market_cap_usd": 916840000000.0,
-    "spot_volume_24h_str": "$6.23B",
-    "spot_volume_24h_usd": 6230000000.0,
-    "spot_volume_change_pct": -0.09,
-    "futures_volume_24h_str": "$74.50B",
-    "futures_volume_24h_usd": 74500000000.0,
-    "futures_volume_change_pct": 7.56,
-    "open_interest_str": "$36.34B",
-    "open_interest_usd": 36340000000.0,
-    "open_interest_change_pct": 6.0,
-    "funding_rate_pct": 0.0042,
-    "funding_annualized_pct": 4.6,
-    "etf_net_inflow_str": "-$281.6M",
-    "etf_net_inflow_usd": -281600000.0,
-    "etf_net_inflow_date": "2026-12-16",
-    "fear_greed_value": 9,
+    "price_usd": 45337.9,
+    "change_24h_pct": 1.88,
+    "low_24h": 44280.1,
+    "high_24h": 46483.2,
+    "market_cap_str": "$910.96B",
+    "market_cap_usd": 910960000000.0,
+    "spot_volume_24h_str": "$5.75B",
+    "spot_volume_24h_usd": 5750000000.0,
+    "spot_volume_change_pct": -12.2,
+    "futures_volume_24h_str": "$71.87B",
+    "futures_volume_24h_usd": 71870000000.0,
+    "futures_volume_change_pct": -4.83,
+    "open_interest_str": "$35.72B",
+    "open_interest_usd": 35720000000.0,
+    "open_interest_change_pct": -0.08,
+    "funding_rate_pct": 0.0055,
+    "funding_annualized_pct": 6.0,
+    "etf_net_inflow_str": "-$22.6M",
+    "etf_net_inflow_usd": -22600000.0,
+    "etf_net_inflow_date": "2026-12-17",
+    "fear_greed_value": 7,
     "fear_greed_label": "Extreme Fear",
-    "spot_turnover_pct": 0.68,
-    "flow_brief": "BTC is up 7.04% over the past 24 hours at $45,609.4. Over the same period: Short liquidations $178.46M (84%); Open interest down 0.97%, mostly shorts closing. Also, US spot ETFs saw net outflows of $281.60M on 2026-12-16.",
-    "spot_vs_futures_ratio_pct": 7.72
+    "spot_turnover_pct": 0.63,
+    "flow_brief": "BTC is up 1.88% over the past 24 hours at $45,337.9. Over the same period: Short liquidations $165.36M (70%); Open interest down 1.92%, mostly shorts closing.",
+    "spot_vs_futures_ratio_pct": 7.41
   },
   "assets": {
     "XAUUSD": {
       "symbol": "XAUUSD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 52.2,
-      "bearish_prob_pct": 47.8,
-      "directional_confidence_pct": 52.2,
+      "bullish_prob_pct": 52.1,
+      "bearish_prob_pct": 47.9,
+      "directional_confidence_pct": 52.1,
       "submodels": {
-        "logistic_macro_pct": 48.0,
-        "gradient_boosting_pct": 52.4,
-        "random_forest_pct": 53.4,
-        "bond_pressure_index": 12.6,
+        "logistic_macro_pct": 47.3,
+        "gradient_boosting_pct": 57.0,
+        "random_forest_pct": 53.1,
+        "bond_pressure_index": 5.2,
         "coinglass_spot_index": null
       },
       "backtest": {
@@ -4614,73 +4621,73 @@
         "oos_accuracy_pct": 54.0,
         "high_conviction_winrate_pct": 58.9,
         "high_conviction_signals": 248,
-        "roc_auc": 0.561,
-        "walk_forward_cum_return_pct": 46.7,
-        "annualized_sharpe": 1.02
+        "roc_auc": 0.56,
+        "walk_forward_cum_return_pct": 47.04,
+        "annualized_sharpe": 1.03
       },
       "drivers": [
-        {
-          "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": 21.0
-        },
         {
           "factor": "US High-Yield Credit Spread (OAS)",
           "reading": "+0.0 bps (1D) | Z=+1.46",
           "impact": 14.3
         },
         {
-          "factor": "US 10Y Real Yield (DFII10)",
-          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
-          "impact": 9.6
+          "factor": "US 2Y Fed Policy Yield (DGS2)",
+          "reading": "+0.0 bps (1D) / -7.0 bps (5D)",
+          "impact": 13.6
         },
         {
-          "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+0.31 \u03c3 divergence",
-          "impact": 8.1
+          "factor": "US 10Y Real Yield (DFII10)",
+          "reading": "+0.0 bps (1D) / +1.0 bps (5D)",
+          "impact": -3.2
         },
         {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
           "reading": "+0.00% (1D) / -0.03% (5D)",
           "impact": 3.1
+        },
+        {
+          "factor": "Bond-vs-Price 5D Valuation Gap",
+          "reading": "-0.09 \u03c3 divergence",
+          "impact": -2.4
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "ASSET_ret_20d",
           "label": "Asset 20D Trend Regime",
-          "weight_pct": 6.5,
-          "live_value": -1.24
+          "weight_pct": 6.6,
+          "live_value": -0.91
         },
         {
           "feature_key": "VIX_chg_1d",
           "label": "VIX Volatility 1D \u0394",
-          "weight_pct": 5.1,
+          "weight_pct": 5.0,
           "live_value": 0.0
         },
         {
           "feature_key": "ASSET_ret_1d",
           "label": "Asset 1D Price Momentum",
           "weight_pct": 4.9,
-          "live_value": 1.56
+          "live_value": 1.9
+        },
+        {
+          "feature_key": "YIELD_PRICE_DIV_5d",
+          "label": "5D Bond-Yield vs Price Divergence",
+          "weight_pct": 4.8,
+          "live_value": -0.09
         },
         {
           "feature_key": "ASSET_sma50_dist",
           "label": "Price vs 50D Institutional Trend %",
           "weight_pct": 4.8,
-          "live_value": -5.3
+          "live_value": -4.99
         },
         {
-          "feature_key": "YIELD_PRICE_DIV_5d",
-          "label": "5D Bond-Yield vs Price Divergence",
-          "weight_pct": 4.7,
-          "live_value": 0.31
-        },
-        {
-          "feature_key": "T10Y2Y_level_bps",
-          "label": "US 2s10s Yield Curve Level",
+          "feature_key": "DFII5_chg_1d_bps",
+          "label": "US 5Y Real Yield (TIPS) 1D \u0394",
           "weight_pct": 4.2,
-          "live_value": 19.0
+          "live_value": 0.0
         }
       ],
       "recent_history": [
@@ -5221,8 +5228,8 @@
         {
           "date": "2026-12-16",
           "close": 3638.8,
-          "bull_prob": 62.2,
-          "cum_edge_pct": 1.59
+          "bull_prob": 58.6,
+          "cum_edge_pct": 1.93
         }
       ],
       "quote": {
@@ -5230,26 +5237,26 @@
         "name": "Gold Spot / USD",
         "group": "Commodities",
         "decimals": 2,
-        "price": 3695.6,
+        "price": 3708.0,
         "prev_close": 3638.8,
-        "change_1d_pct": 1.561,
-        "last_date": "2026-12-17"
+        "change_1d_pct": 1.902,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI Macro Verdict: NEUTRAL (52.2% ML probability). US 10Y TIPS Real Yield (DFII10) sits at 2.77% (-1.0 bps 1D) against a 10Y Nominal Treasury yield of 4.84%. Primary catalyst is US 2Y Fed Policy Yield (DGS2) (+0.0 bps (1D) / -11.0 bps (5D)), setting Gold's institutional real-rate valuation anchor."
+      "ai_narrative": "AI Macro Verdict: NEUTRAL (52.1% ML probability). US 10Y TIPS Real Yield (DFII10) sits at 2.81% (+4.0 bps 1D) against a 10Y Nominal Treasury yield of 4.90%. Primary catalyst is US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+1.46), setting Gold's institutional real-rate valuation anchor."
     },
     "BTCUSD": {
       "symbol": "BTCUSD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 48.2,
-      "bearish_prob_pct": 51.8,
-      "directional_confidence_pct": 51.8,
+      "bullish_prob_pct": 49.4,
+      "bearish_prob_pct": 50.6,
+      "directional_confidence_pct": 50.6,
       "submodels": {
-        "logistic_macro_pct": 47.1,
-        "gradient_boosting_pct": 47.8,
-        "random_forest_pct": 50.0,
-        "bond_pressure_index": 3.3,
-        "coinglass_spot_index": -15.4
+        "logistic_macro_pct": 47.0,
+        "gradient_boosting_pct": 51.0,
+        "random_forest_pct": 51.0,
+        "bond_pressure_index": -3.1,
+        "coinglass_spot_index": 1.2
       },
       "backtest": {
         "train_samples": 2076,
@@ -5257,9 +5264,9 @@
         "oos_accuracy_pct": 46.8,
         "high_conviction_winrate_pct": 51.6,
         "high_conviction_signals": 161,
-        "roc_auc": 0.486,
-        "walk_forward_cum_return_pct": 46.46,
-        "annualized_sharpe": 0.61
+        "roc_auc": 0.485,
+        "walk_forward_cum_return_pct": 44.79,
+        "annualized_sharpe": 0.59
       },
       "drivers": [
         {
@@ -5269,66 +5276,66 @@
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": 22.5
+          "reading": "+0.0 bps (1D) / -7.0 bps (5D)",
+          "impact": 14.6
         },
         {
-          "factor": "US 10Y Real Yield (DFII10)",
-          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
-          "impact": 8.2
+          "factor": "Bond-vs-Price 5D Valuation Gap",
+          "reading": "-0.24 \u03c3 divergence",
+          "impact": -6.3
         },
         {
           "factor": "CoinGlass Spot BTC ETF Net Inflow",
-          "reading": "-$281.6M (2026-12-16)",
-          "impact": -32.4
+          "reading": "-$22.6M (2026-12-17)",
+          "impact": -3.6
         },
         {
           "factor": "CoinGlass 24h Spot Volume Impulse",
-          "reading": "$6.23B (-0.1% 24h)",
-          "impact": 3.6
+          "reading": "$5.75B (-12.2% 24h)",
+          "impact": -0.8
         },
         {
           "factor": "CoinGlass OI & Liquidation Flush",
-          "reading": "OI $36.34B (+6.0%) | Long Liq 50%",
-          "impact": 9.6
+          "reading": "OI $35.72B (-0.1%) | Long Liq 50%",
+          "impact": 1.8
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "ASSET_ret_5d",
           "label": "Asset 5D Price Momentum",
-          "weight_pct": 16.1,
-          "live_value": -2.82
+          "weight_pct": 16.2,
+          "live_value": -3.4
         },
         {
           "feature_key": "YIELD_PRICE_DIV_5d",
           "label": "5D Bond-Yield vs Price Divergence",
-          "weight_pct": 11.8,
-          "live_value": -0.02
+          "weight_pct": 11.9,
+          "live_value": -0.24
         },
         {
           "feature_key": "ASSET_sma50_dist",
           "label": "Price vs 50D Institutional Trend %",
-          "weight_pct": 10.8,
-          "live_value": -32.04
+          "weight_pct": 10.7,
+          "live_value": -32.44
         },
         {
           "feature_key": "VIX_chg_1d",
           "label": "VIX Volatility 1D \u0394",
-          "weight_pct": 8.4,
+          "weight_pct": 8.3,
           "live_value": 0.0
         },
         {
           "feature_key": "ASSET_rsi14",
           "label": "14D Price Regime Oscillator",
           "weight_pct": 8.2,
-          "live_value": -19.34
+          "live_value": -20.03
         },
         {
           "feature_key": "ASSET_ret_20d",
           "label": "Asset 20D Trend Regime",
-          "weight_pct": 6.8,
-          "live_value": -26.46
+          "weight_pct": 6.9,
+          "live_value": -26.9
         }
       ],
       "recent_history": [
@@ -5869,8 +5876,8 @@
         {
           "date": "2026-12-16",
           "close": 44591.69,
-          "bull_prob": 49.2,
-          "cum_edge_pct": 54.8
+          "bull_prob": 45.7,
+          "cum_edge_pct": 53.12
         }
       ],
       "quote": {
@@ -5878,642 +5885,642 @@
         "name": "Spot Bitcoin / US Dollar",
         "group": "Spot Crypto",
         "decimals": 1,
-        "price": 45609.4,
+        "price": 45337.9,
         "prev_close": 44591.7,
-        "change_1d_pct": 7.04,
-        "last_date": "2026-12-17"
+        "change_1d_pct": 1.88,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI Spot & Macro Verdict: NEUTRAL (51.8% ML probability). Macro liquidity tracks US 10Y Real Yield at 2.77% and High-Yield Credit Spreads at 3.89%, while live CoinGlass Spot data shows 24h Spot Volume at $6.23B, Spot BTC ETF Net Flow at -$281.6M, and Sentiment at 9 (Extreme Fear)."
+      "ai_narrative": "AI Spot & Macro Verdict: NEUTRAL (50.6% ML probability). Macro liquidity tracks US 10Y Real Yield at 2.81% and High-Yield Credit Spreads at 3.89%, while live CoinGlass Spot data shows 24h Spot Volume at $5.75B, Spot BTC ETF Net Flow at -$22.6M, and Sentiment at 7 (Extreme Fear)."
     },
     "EURUSD": {
       "symbol": "EURUSD",
-      "daily_bias": "BULLISH",
-      "conviction": "HIGH CONVICTION",
-      "bullish_prob_pct": 60.7,
-      "bearish_prob_pct": 39.3,
-      "directional_confidence_pct": 60.7,
+      "daily_bias": "NEUTRAL",
+      "conviction": "NEUTRAL / RANGE",
+      "bullish_prob_pct": 52.3,
+      "bearish_prob_pct": 47.7,
+      "directional_confidence_pct": 52.3,
       "submodels": {
-        "logistic_macro_pct": 72.9,
-        "gradient_boosting_pct": 60.5,
-        "random_forest_pct": 52.2,
-        "bond_pressure_index": 14.4,
+        "logistic_macro_pct": 55.6,
+        "gradient_boosting_pct": 54.1,
+        "random_forest_pct": 51.1,
+        "bond_pressure_index": -2.8,
         "coinglass_spot_index": null
       },
       "backtest": {
-        "train_samples": 2071,
+        "train_samples": 2072,
         "oos_test_days": 500,
         "oos_accuracy_pct": 59.6,
-        "high_conviction_winrate_pct": 57.8,
-        "high_conviction_signals": 289,
-        "roc_auc": 0.593,
-        "walk_forward_cum_return_pct": 35.66,
-        "annualized_sharpe": 2.8
+        "high_conviction_winrate_pct": 58.3,
+        "high_conviction_signals": 290,
+        "roc_auc": 0.595,
+        "walk_forward_cum_return_pct": 36.11,
+        "annualized_sharpe": 2.82
       },
       "drivers": [
         {
+          "factor": "US High-Yield Credit Spread (OAS)",
+          "reading": "+0.0 bps (1D) | Z=+1.31",
+          "impact": -14.6
+        },
+        {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+2.14 \u03c3 divergence",
-          "impact": 55.6
+          "reading": "-0.44 \u03c3 divergence",
+          "impact": -11.4
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": 30.0
-        },
-        {
-          "factor": "US High-Yield Credit Spread (OAS)",
-          "reading": "+0.0 bps (1D) | Z=+1.42",
-          "impact": -20.4
+          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
+          "impact": 8.4
         },
         {
           "factor": "US 10Y Real Yield (DFII10)",
-          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
-          "impact": 6.7
+          "reading": "+0.0 bps (1D) / +2.0 bps (5D)",
+          "impact": -4.5
         },
         {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
-          "reading": "+0.00% (1D) / -0.03% (5D)",
-          "impact": 3.4
+          "reading": "+0.00% (1D) / +0.00% (5D)",
+          "impact": -0.0
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "USD_BROAD_ret_1d",
           "label": "Broad USD Index (DTWEXBGS) 1D %",
-          "weight_pct": 18.4,
+          "weight_pct": 18.6,
           "live_value": 0.0
         },
         {
           "feature_key": "ASSET_rsi14",
           "label": "14D Price Regime Oscillator",
           "weight_pct": 6.2,
-          "live_value": -22.03
+          "live_value": -16.14
         },
         {
           "feature_key": "USD_BROAD_ret_5d",
           "label": "Broad USD Index (DTWEXBGS) 5D %",
-          "weight_pct": 4.9,
-          "live_value": -0.03
+          "weight_pct": 5.0,
+          "live_value": 0.0
         },
         {
           "feature_key": "CURVE_10Y3M_bps",
           "label": "US 10Y-3M Recession Spread",
-          "weight_pct": 4.8,
-          "live_value": 56.0
+          "weight_pct": 4.7,
+          "live_value": 62.0
         },
         {
           "feature_key": "T10Y2Y_level_bps",
           "label": "US 2s10s Yield Curve Level",
-          "weight_pct": 4.2,
-          "live_value": 19.0
+          "weight_pct": 4.0,
+          "live_value": 18.0
         },
         {
-          "feature_key": "ASSET_sma50_dist",
-          "label": "Price vs 50D Institutional Trend %",
-          "weight_pct": 3.8,
-          "live_value": -3.02
+          "feature_key": "ASSET_vol_ratio",
+          "label": "Short/Long Realized Volatility Ratio",
+          "weight_pct": 3.7,
+          "live_value": 1.22
         }
       ],
       "recent_history": [
         {
-          "date": "2026-08-12",
-          "close": 1.153,
-          "bull_prob": 52.4,
-          "cum_edge_pct": 0.05
-        },
-        {
           "date": "2026-08-13",
           "close": 1.1535,
-          "bull_prob": 49.0,
-          "cum_edge_pct": 0.05
+          "bull_prob": 49.1,
+          "cum_edge_pct": 0.0
         },
         {
           "date": "2026-08-16",
           "close": 1.1574,
-          "bull_prob": 54.1,
-          "cum_edge_pct": 0.12
+          "bull_prob": 54.0,
+          "cum_edge_pct": 0.08
         },
         {
           "date": "2026-08-17",
           "close": 1.1583,
-          "bull_prob": 43.9,
-          "cum_edge_pct": 0.15
+          "bull_prob": 43.7,
+          "cum_edge_pct": 0.11
         },
         {
           "date": "2026-08-18",
           "close": 1.1579,
-          "bull_prob": 40.6,
-          "cum_edge_pct": -0.66
+          "bull_prob": 40.4,
+          "cum_edge_pct": -0.71
         },
         {
           "date": "2026-08-19",
           "close": 1.1674,
-          "bull_prob": 60.2,
-          "cum_edge_pct": -0.54
+          "bull_prob": 59.8,
+          "cum_edge_pct": -0.59
         },
         {
           "date": "2026-08-20",
           "close": 1.1688,
-          "bull_prob": 49.2,
-          "cum_edge_pct": -0.54
+          "bull_prob": 48.9,
+          "cum_edge_pct": -0.59
         },
         {
           "date": "2026-08-23",
           "close": 1.1682,
-          "bull_prob": 47.9,
-          "cum_edge_pct": -0.43
+          "bull_prob": 47.8,
+          "cum_edge_pct": -0.48
         },
         {
           "date": "2026-08-24",
           "close": 1.1668,
-          "bull_prob": 41.6,
-          "cum_edge_pct": -0.48
+          "bull_prob": 41.1,
+          "cum_edge_pct": -0.53
         },
         {
           "date": "2026-08-25",
           "close": 1.1675,
-          "bull_prob": 54.0,
-          "cum_edge_pct": -0.65
+          "bull_prob": 54.4,
+          "cum_edge_pct": -0.7
         },
         {
           "date": "2026-08-26",
           "close": 1.1655,
-          "bull_prob": 42.1,
-          "cum_edge_pct": -0.67
+          "bull_prob": 41.5,
+          "cum_edge_pct": -0.71
         },
         {
           "date": "2026-08-27",
           "close": 1.1656,
-          "bull_prob": 48.6,
-          "cum_edge_pct": -0.67
+          "bull_prob": 48.1,
+          "cum_edge_pct": -0.14
         },
         {
           "date": "2026-08-30",
           "close": 1.1589,
-          "bull_prob": 38.9,
-          "cum_edge_pct": -0.92
+          "bull_prob": 38.6,
+          "cum_edge_pct": -0.38
         },
         {
           "date": "2026-08-31",
           "close": 1.1618,
-          "bull_prob": 48.8,
-          "cum_edge_pct": -0.92
+          "bull_prob": 49.0,
+          "cum_edge_pct": -0.38
         },
         {
           "date": "2026-09-01",
           "close": 1.1596,
-          "bull_prob": 43.2,
-          "cum_edge_pct": -0.83
+          "bull_prob": 42.6,
+          "cum_edge_pct": -0.29
         },
         {
           "date": "2026-09-02",
           "close": 1.1585,
-          "bull_prob": 51.6,
-          "cum_edge_pct": -0.46
+          "bull_prob": 51.8,
+          "cum_edge_pct": 0.08
         },
         {
           "date": "2026-09-03",
           "close": 1.1628,
-          "bull_prob": 59.8,
-          "cum_edge_pct": -0.58
+          "bull_prob": 60.1,
+          "cum_edge_pct": -0.05
         },
         {
           "date": "2026-09-06",
           "close": 1.1614,
-          "bull_prob": 48.8,
-          "cum_edge_pct": -0.58
+          "bull_prob": 49.0,
+          "cum_edge_pct": -0.05
         },
         {
           "date": "2026-09-07",
           "close": 1.1628,
-          "bull_prob": 46.2,
-          "cum_edge_pct": -0.58
+          "bull_prob": 46.4,
+          "cum_edge_pct": -0.04
         },
         {
           "date": "2026-09-08",
           "close": 1.1627,
-          "bull_prob": 51.6,
-          "cum_edge_pct": -0.52
+          "bull_prob": 51.5,
+          "cum_edge_pct": -0.04
         },
         {
           "date": "2026-09-09",
           "close": 1.1634,
-          "bull_prob": 45.8,
-          "cum_edge_pct": -0.32
+          "bull_prob": 44.6,
+          "cum_edge_pct": 0.16
         },
         {
           "date": "2026-09-10",
           "close": 1.161,
-          "bull_prob": 36.6,
-          "cum_edge_pct": -0.18
+          "bull_prob": 35.8,
+          "cum_edge_pct": 0.3
         },
         {
           "date": "2026-09-13",
           "close": 1.1594,
-          "bull_prob": 42.4,
-          "cum_edge_pct": 0.21
+          "bull_prob": 42.5,
+          "cum_edge_pct": 0.69
         },
         {
           "date": "2026-09-14",
           "close": 1.1549,
-          "bull_prob": 38.2,
-          "cum_edge_pct": 0.31
+          "bull_prob": 38.3,
+          "cum_edge_pct": 0.78
         },
         {
           "date": "2026-09-15",
           "close": 1.1538,
-          "bull_prob": 40.1,
-          "cum_edge_pct": 0.9
+          "bull_prob": 40.2,
+          "cum_edge_pct": 1.37
         },
         {
           "date": "2026-09-16",
           "close": 1.147,
-          "bull_prob": 47.4,
-          "cum_edge_pct": 0.84
+          "bull_prob": 47.7,
+          "cum_edge_pct": 1.32
         },
         {
           "date": "2026-09-17",
           "close": 1.1476,
           "bull_prob": 48.0,
-          "cum_edge_pct": 0.81
+          "cum_edge_pct": 1.29
         },
         {
           "date": "2026-09-20",
           "close": 1.148,
-          "bull_prob": 42.2,
-          "cum_edge_pct": 0.94
+          "bull_prob": 41.7,
+          "cum_edge_pct": 1.42
         },
         {
           "date": "2026-09-21",
           "close": 1.1465,
-          "bull_prob": 56.8,
-          "cum_edge_pct": 0.8
+          "bull_prob": 57.3,
+          "cum_edge_pct": 1.27
         },
         {
           "date": "2026-09-22",
           "close": 1.1448,
-          "bull_prob": 50.7,
-          "cum_edge_pct": 0.8
+          "bull_prob": 51.2,
+          "cum_edge_pct": 1.27
         },
         {
           "date": "2026-09-23",
           "close": 1.1382,
-          "bull_prob": 38.5,
-          "cum_edge_pct": 0.86
+          "bull_prob": 38.2,
+          "cum_edge_pct": 1.34
         },
         {
           "date": "2026-09-24",
           "close": 1.1375,
-          "bull_prob": 38.5,
-          "cum_edge_pct": 0.83
+          "bull_prob": 38.8,
+          "cum_edge_pct": 1.31
         },
         {
           "date": "2026-09-27",
           "close": 1.1378,
-          "bull_prob": 55.2,
-          "cum_edge_pct": 0.78
+          "bull_prob": 56.0,
+          "cum_edge_pct": 1.26
         },
         {
           "date": "2026-09-28",
           "close": 1.1373,
-          "bull_prob": 38.0,
-          "cum_edge_pct": 1.06
+          "bull_prob": 39.0,
+          "cum_edge_pct": 1.54
         },
         {
           "date": "2026-09-29",
           "close": 1.1341,
-          "bull_prob": 46.0,
-          "cum_edge_pct": 1.18
+          "bull_prob": 46.6,
+          "cum_edge_pct": 1.66
         },
         {
           "date": "2026-09-30",
           "close": 1.1327,
-          "bull_prob": 50.9,
-          "cum_edge_pct": 1.18
+          "bull_prob": 50.7,
+          "cum_edge_pct": 1.66
         },
         {
           "date": "2026-10-01",
           "close": 1.125,
-          "bull_prob": 47.5,
-          "cum_edge_pct": 1.14
+          "bull_prob": 47.8,
+          "cum_edge_pct": 1.62
         },
         {
           "date": "2026-10-04",
           "close": 1.1255,
-          "bull_prob": 57.8,
-          "cum_edge_pct": 0.81
+          "bull_prob": 58.9,
+          "cum_edge_pct": 1.29
         },
         {
           "date": "2026-10-05",
           "close": 1.1217,
-          "bull_prob": 58.4,
-          "cum_edge_pct": 1.13
+          "bull_prob": 58.3,
+          "cum_edge_pct": 1.61
         },
         {
           "date": "2026-10-06",
           "close": 1.1254,
-          "bull_prob": 69.4,
-          "cum_edge_pct": 0.67
+          "bull_prob": 69.8,
+          "cum_edge_pct": 1.15
         },
         {
           "date": "2026-10-07",
           "close": 1.1201,
-          "bull_prob": 51.7,
-          "cum_edge_pct": 0.77
+          "bull_prob": 51.3,
+          "cum_edge_pct": 1.15
         },
         {
           "date": "2026-10-08",
           "close": 1.1213,
-          "bull_prob": 54.1,
-          "cum_edge_pct": 0.7
+          "bull_prob": 54.8,
+          "cum_edge_pct": 1.07
         },
         {
           "date": "2026-10-11",
           "close": 1.1205,
-          "bull_prob": 50.1,
-          "cum_edge_pct": 0.7
+          "bull_prob": 51.3,
+          "cum_edge_pct": 1.07
         },
         {
           "date": "2026-10-12",
           "close": 1.116,
-          "bull_prob": 56.8,
-          "cum_edge_pct": 1.1
+          "bull_prob": 57.5,
+          "cum_edge_pct": 1.47
         },
         {
           "date": "2026-10-13",
           "close": 1.1204,
-          "bull_prob": 55.6,
-          "cum_edge_pct": 1.01
+          "bull_prob": 55.4,
+          "cum_edge_pct": 1.39
         },
         {
           "date": "2026-10-14",
           "close": 1.1195,
-          "bull_prob": 39.3,
-          "cum_edge_pct": 0.85
+          "bull_prob": 40.5,
+          "cum_edge_pct": 1.22
         },
         {
           "date": "2026-10-15",
           "close": 1.1213,
-          "bull_prob": 65.3,
-          "cum_edge_pct": 0.96
+          "bull_prob": 65.4,
+          "cum_edge_pct": 1.33
         },
         {
           "date": "2026-10-18",
           "close": 1.1225,
-          "bull_prob": 57.4,
-          "cum_edge_pct": 0.88
+          "bull_prob": 57.0,
+          "cum_edge_pct": 1.25
         },
         {
           "date": "2026-10-19",
           "close": 1.1216,
-          "bull_prob": 51.8,
-          "cum_edge_pct": 0.97
+          "bull_prob": 52.0,
+          "cum_edge_pct": 1.35
         },
         {
           "date": "2026-10-20",
           "close": 1.1227,
-          "bull_prob": 53.4,
-          "cum_edge_pct": 1.04
+          "bull_prob": 53.8,
+          "cum_edge_pct": 1.42
         },
         {
           "date": "2026-10-21",
           "close": 1.1235,
           "bull_prob": 49.1,
-          "cum_edge_pct": 1.04
+          "cum_edge_pct": 1.42
         },
         {
           "date": "2026-10-22",
           "close": 1.1221,
-          "bull_prob": 58.0,
-          "cum_edge_pct": 1.01
+          "bull_prob": 57.6,
+          "cum_edge_pct": 1.38
         },
         {
           "date": "2026-10-26",
           "close": 1.1218,
-          "bull_prob": 52.4,
-          "cum_edge_pct": 0.62
+          "bull_prob": 52.0,
+          "cum_edge_pct": 0.99
         },
         {
           "date": "2026-10-27",
           "close": 1.1174,
           "bull_prob": 59.0,
-          "cum_edge_pct": 0.22
+          "cum_edge_pct": 0.6
         },
         {
           "date": "2026-10-28",
           "close": 1.113,
-          "bull_prob": 57.4,
-          "cum_edge_pct": 0.46
+          "bull_prob": 58.1,
+          "cum_edge_pct": 0.83
         },
         {
           "date": "2026-10-29",
           "close": 1.1156,
-          "bull_prob": 57.8,
-          "cum_edge_pct": 0.7
+          "bull_prob": 58.0,
+          "cum_edge_pct": 1.07
         },
         {
           "date": "2026-10-30",
           "close": 1.1183,
-          "bull_prob": 54.5,
-          "cum_edge_pct": 0.47
+          "bull_prob": 54.2,
+          "cum_edge_pct": 0.84
         },
         {
           "date": "2026-11-02",
           "close": 1.1157,
-          "bull_prob": 62.4,
-          "cum_edge_pct": 0.78
+          "bull_prob": 62.2,
+          "cum_edge_pct": 1.16
         },
         {
           "date": "2026-11-03",
           "close": 1.1192,
-          "bull_prob": 43.5,
-          "cum_edge_pct": 0.65
+          "bull_prob": 43.0,
+          "cum_edge_pct": 1.02
         },
         {
           "date": "2026-11-04",
           "close": 1.1207,
-          "bull_prob": 57.4,
-          "cum_edge_pct": 0.9
+          "bull_prob": 58.0,
+          "cum_edge_pct": 1.27
         },
         {
           "date": "2026-11-05",
           "close": 1.1235,
-          "bull_prob": 46.1,
-          "cum_edge_pct": 0.96
+          "bull_prob": 46.0,
+          "cum_edge_pct": 1.33
         },
         {
           "date": "2026-11-06",
           "close": 1.1228,
-          "bull_prob": 47.3,
-          "cum_edge_pct": 1.68
+          "bull_prob": 47.6,
+          "cum_edge_pct": 2.05
         },
         {
           "date": "2026-11-09",
           "close": 1.1147,
-          "bull_prob": 58.4,
-          "cum_edge_pct": 2.35
+          "bull_prob": 58.0,
+          "cum_edge_pct": 2.72
         },
         {
           "date": "2026-11-10",
           "close": 1.1222,
-          "bull_prob": 32.0,
-          "cum_edge_pct": 2.83
+          "bull_prob": 31.9,
+          "cum_edge_pct": 3.2
         },
         {
           "date": "2026-11-11",
           "close": 1.1169,
-          "bull_prob": 47.7,
-          "cum_edge_pct": 3.49
+          "bull_prob": 47.8,
+          "cum_edge_pct": 3.86
         },
         {
           "date": "2026-11-12",
           "close": 1.1095,
-          "bull_prob": 37.6,
-          "cum_edge_pct": 3.89
+          "bull_prob": 37.7,
+          "cum_edge_pct": 4.27
         },
         {
           "date": "2026-11-13",
           "close": 1.105,
-          "bull_prob": 43.1,
-          "cum_edge_pct": 4.12
+          "bull_prob": 43.2,
+          "cum_edge_pct": 4.5
         },
         {
           "date": "2026-11-16",
           "close": 1.1025,
-          "bull_prob": 43.4,
-          "cum_edge_pct": 4.37
+          "bull_prob": 42.3,
+          "cum_edge_pct": 4.74
         },
         {
           "date": "2026-11-17",
           "close": 1.0998,
           "bull_prob": 57.8,
-          "cum_edge_pct": 4.32
+          "cum_edge_pct": 4.69
         },
         {
           "date": "2026-11-18",
           "close": 1.0993,
-          "bull_prob": 46.3,
-          "cum_edge_pct": 4.51
+          "bull_prob": 47.3,
+          "cum_edge_pct": 4.88
         },
         {
           "date": "2026-11-19",
           "close": 1.0972,
-          "bull_prob": 48.2,
-          "cum_edge_pct": 4.53
+          "bull_prob": 48.8,
+          "cum_edge_pct": 4.88
         },
         {
           "date": "2026-11-20",
           "close": 1.097,
-          "bull_prob": 51.2,
-          "cum_edge_pct": 4.53
+          "bull_prob": 51.8,
+          "cum_edge_pct": 4.9
         },
         {
           "date": "2026-11-23",
           "close": 1.0972,
-          "bull_prob": 50.2,
-          "cum_edge_pct": 4.53
+          "bull_prob": 50.7,
+          "cum_edge_pct": 4.9
         },
         {
           "date": "2026-11-24",
           "close": 1.0908,
-          "bull_prob": 55.0,
-          "cum_edge_pct": 5.02
+          "bull_prob": 56.0,
+          "cum_edge_pct": 5.39
         },
         {
           "date": "2026-11-25",
           "close": 1.0962,
-          "bull_prob": 46.9,
-          "cum_edge_pct": 4.95
+          "bull_prob": 47.2,
+          "cum_edge_pct": 5.32
         },
         {
           "date": "2026-11-26",
           "close": 1.097,
-          "bull_prob": 50.1,
-          "cum_edge_pct": 4.95
+          "bull_prob": 50.3,
+          "cum_edge_pct": 5.32
         },
         {
           "date": "2026-11-27",
           "close": 1.0972,
-          "bull_prob": 49.8,
-          "cum_edge_pct": 4.95
+          "bull_prob": 49.6,
+          "cum_edge_pct": 5.32
         },
         {
           "date": "2026-11-30",
           "close": 1.0933,
-          "bull_prob": 50.8,
-          "cum_edge_pct": 4.95
+          "bull_prob": 50.7,
+          "cum_edge_pct": 5.32
         },
         {
           "date": "2026-12-01",
           "close": 1.0883,
-          "bull_prob": 49.9,
-          "cum_edge_pct": 4.95
+          "bull_prob": 49.4,
+          "cum_edge_pct": 5.32
         },
         {
           "date": "2026-12-02",
           "close": 1.0858,
-          "bull_prob": 53.7,
-          "cum_edge_pct": 4.82
+          "bull_prob": 53.0,
+          "cum_edge_pct": 5.19
         },
         {
           "date": "2026-12-03",
           "close": 1.0844,
-          "bull_prob": 49.1,
-          "cum_edge_pct": 4.82
+          "bull_prob": 48.6,
+          "cum_edge_pct": 5.19
         },
         {
           "date": "2026-12-04",
           "close": 1.0813,
           "bull_prob": 57.3,
-          "cum_edge_pct": 4.9
+          "cum_edge_pct": 5.27
         },
         {
           "date": "2026-12-07",
           "close": 1.0822,
-          "bull_prob": 53.8,
-          "cum_edge_pct": 5.36
+          "bull_prob": 54.5,
+          "cum_edge_pct": 5.73
         },
         {
           "date": "2026-12-08",
           "close": 1.0871,
-          "bull_prob": 45.8,
-          "cum_edge_pct": 5.41
+          "bull_prob": 46.1,
+          "cum_edge_pct": 5.78
         },
         {
           "date": "2026-12-09",
           "close": 1.0866,
-          "bull_prob": 58.0,
-          "cum_edge_pct": 5.65
+          "bull_prob": 58.1,
+          "cum_edge_pct": 6.02
         },
         {
           "date": "2026-12-10",
           "close": 1.0892,
-          "bull_prob": 36.0,
-          "cum_edge_pct": 6.84
+          "bull_prob": 35.6,
+          "cum_edge_pct": 7.21
         },
         {
           "date": "2026-12-11",
           "close": 1.0762,
-          "bull_prob": 60.5,
-          "cum_edge_pct": 7.06
+          "bull_prob": 60.7,
+          "cum_edge_pct": 7.43
         },
         {
           "date": "2026-12-14",
           "close": 1.0785,
-          "bull_prob": 50.8,
-          "cum_edge_pct": 7.06
+          "bull_prob": 52.1,
+          "cum_edge_pct": 7.04
         },
         {
           "date": "2026-12-15",
           "close": 1.0743,
-          "bull_prob": 59.2,
-          "cum_edge_pct": 7.21
+          "bull_prob": 59.3,
+          "cum_edge_pct": 7.19
         },
         {
           "date": "2026-12-16",
           "close": 1.076,
-          "bull_prob": 54.4,
-          "cum_edge_pct": 6.75
+          "bull_prob": 50.5,
+          "cum_edge_pct": 7.19
+        },
+        {
+          "date": "2026-12-17",
+          "close": 1.0672,
+          "bull_prob": 61.6,
+          "cum_edge_pct": 7.73
         }
       ],
       "quote": {
@@ -6521,76 +6528,76 @@
         "name": "Euro / US Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 1.071,
-        "prev_close": 1.076,
-        "change_1d_pct": -0.461,
-        "last_date": "2026-12-17"
+        "price": 1.073,
+        "prev_close": 1.0672,
+        "change_1d_pct": 0.547,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: BULLISH (60.7% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.67% (-5.0 bps 1D) with the 2s10s Treasury curve at +19 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (+2.14 \u03c3 divergence)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.3% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.71% (+4.0 bps 1D) with the 2s10s Treasury curve at +18 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+1.31)."
     },
     "GBPUSD": {
       "symbol": "GBPUSD",
       "daily_bias": "BULLISH",
       "conviction": "MODERATE CONVICTION",
-      "bullish_prob_pct": 58.4,
-      "bearish_prob_pct": 41.6,
-      "directional_confidence_pct": 58.4,
+      "bullish_prob_pct": 54.5,
+      "bearish_prob_pct": 45.5,
+      "directional_confidence_pct": 54.5,
       "submodels": {
-        "logistic_macro_pct": 68.5,
+        "logistic_macro_pct": 60.8,
         "gradient_boosting_pct": 56.2,
-        "random_forest_pct": 51.2,
-        "bond_pressure_index": 14.4,
+        "random_forest_pct": 51.3,
+        "bond_pressure_index": 0.2,
         "coinglass_spot_index": null
       },
       "backtest": {
-        "train_samples": 2071,
+        "train_samples": 2072,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 56.4,
-        "high_conviction_winrate_pct": 61.2,
-        "high_conviction_signals": 286,
-        "roc_auc": 0.605,
-        "walk_forward_cum_return_pct": 32.32,
-        "annualized_sharpe": 2.52
+        "oos_accuracy_pct": 55.8,
+        "high_conviction_winrate_pct": 62.0,
+        "high_conviction_signals": 279,
+        "roc_auc": 0.606,
+        "walk_forward_cum_return_pct": 32.77,
+        "annualized_sharpe": 2.57
       },
       "drivers": [
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+2.68 \u03c3 divergence",
-          "impact": 65.0
-        },
-        {
-          "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": 28.5
+          "reading": "+0.70 \u03c3 divergence",
+          "impact": 18.3
         },
         {
           "factor": "US High-Yield Credit Spread (OAS)",
-          "reading": "+0.0 bps (1D) | Z=+1.42",
-          "impact": -24.5
+          "reading": "+0.0 bps (1D) | Z=+1.31",
+          "impact": -17.5
+        },
+        {
+          "factor": "US 2Y Fed Policy Yield (DGS2)",
+          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
+          "impact": 8.0
         },
         {
           "factor": "US 10Y Real Yield (DFII10)",
-          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
-          "impact": 6.7
+          "reading": "+0.0 bps (1D) / +2.0 bps (5D)",
+          "impact": -4.5
         },
         {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
-          "reading": "+0.00% (1D) / -0.03% (5D)",
-          "impact": 3.2
+          "reading": "+0.00% (1D) / +0.00% (5D)",
+          "impact": -0.0
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "USD_BROAD_ret_1d",
           "label": "Broad USD Index (DTWEXBGS) 1D %",
-          "weight_pct": 16.3,
+          "weight_pct": 16.4,
           "live_value": 0.0
         },
         {
           "feature_key": "CURVE_10Y3M_bps",
           "label": "US 10Y-3M Recession Spread",
           "weight_pct": 6.1,
-          "live_value": 56.0
+          "live_value": 62.0
         },
         {
           "feature_key": "DGS2_chg_1d_bps",
@@ -6601,562 +6608,562 @@
         {
           "feature_key": "VIX_chg_1d",
           "label": "VIX Volatility 1D \u0394",
-          "weight_pct": 5.1,
+          "weight_pct": 5.0,
           "live_value": 0.0
         },
         {
           "feature_key": "USD_BROAD_ret_5d",
           "label": "Broad USD Index (DTWEXBGS) 5D %",
           "weight_pct": 4.4,
-          "live_value": -0.03
+          "live_value": 0.0
         },
         {
           "feature_key": "T10Y2Y_level_bps",
           "label": "US 2s10s Yield Curve Level",
           "weight_pct": 3.9,
-          "live_value": 19.0
+          "live_value": 18.0
         }
       ],
       "recent_history": [
         {
-          "date": "2026-08-12",
-          "close": 1.3498,
-          "bull_prob": 52.9,
-          "cum_edge_pct": -0.05
-        },
-        {
           "date": "2026-08-13",
           "close": 1.3491,
-          "bull_prob": 53.6,
-          "cum_edge_pct": 0.36
+          "bull_prob": 53.8,
+          "cum_edge_pct": 0.41
         },
         {
           "date": "2026-08-16",
           "close": 1.3547,
-          "bull_prob": 53.4,
-          "cum_edge_pct": 0.39
+          "bull_prob": 53.3,
+          "cum_edge_pct": 0.44
         },
         {
           "date": "2026-08-17",
           "close": 1.355,
-          "bull_prob": 46.7,
-          "cum_edge_pct": 0.49
+          "bull_prob": 47.0,
+          "cum_edge_pct": 0.54
         },
         {
           "date": "2026-08-18",
           "close": 1.3537,
-          "bull_prob": 45.4,
-          "cum_edge_pct": 0.02
+          "bull_prob": 45.3,
+          "cum_edge_pct": 0.08
         },
         {
           "date": "2026-08-19",
           "close": 1.36,
-          "bull_prob": 63.3,
-          "cum_edge_pct": 0.34
+          "bull_prob": 63.6,
+          "cum_edge_pct": 0.4
         },
         {
           "date": "2026-08-20",
           "close": 1.3643,
-          "bull_prob": 50.1,
-          "cum_edge_pct": 0.34
+          "bull_prob": 49.8,
+          "cum_edge_pct": 0.4
         },
         {
           "date": "2026-08-23",
           "close": 1.3654,
-          "bull_prob": 51.5,
-          "cum_edge_pct": 0.34
+          "bull_prob": 51.8,
+          "cum_edge_pct": 0.28
         },
         {
           "date": "2026-08-24",
           "close": 1.3638,
-          "bull_prob": 43.9,
-          "cum_edge_pct": 0.28
+          "bull_prob": 43.3,
+          "cum_edge_pct": 0.22
         },
         {
           "date": "2026-08-25",
           "close": 1.3647,
-          "bull_prob": 56.5,
-          "cum_edge_pct": -0.09
+          "bull_prob": 56.0,
+          "cum_edge_pct": -0.15
         },
         {
           "date": "2026-08-26",
           "close": 1.3597,
-          "bull_prob": 44.8,
-          "cum_edge_pct": -0.09
+          "bull_prob": 44.6,
+          "cum_edge_pct": -0.15
         },
         {
           "date": "2026-08-27",
           "close": 1.3597,
-          "bull_prob": 51.1,
-          "cum_edge_pct": -0.09
+          "bull_prob": 51.2,
+          "cum_edge_pct": -0.15
         },
         {
           "date": "2026-08-30",
           "close": 1.354,
-          "bull_prob": 35.4,
-          "cum_edge_pct": -0.16
+          "bull_prob": 35.8,
+          "cum_edge_pct": -0.22
         },
         {
           "date": "2026-08-31",
           "close": 1.355,
-          "bull_prob": 49.0,
-          "cum_edge_pct": -0.16
+          "bull_prob": 49.7,
+          "cum_edge_pct": -0.22
         },
         {
           "date": "2026-09-01",
           "close": 1.3515,
-          "bull_prob": 39.5,
-          "cum_edge_pct": 0.07
+          "bull_prob": 39.6,
+          "cum_edge_pct": 0.01
         },
         {
           "date": "2026-09-02",
           "close": 1.3484,
-          "bull_prob": 50.3,
-          "cum_edge_pct": 0.07
+          "bull_prob": 49.9,
+          "cum_edge_pct": 0.01
         },
         {
           "date": "2026-09-03",
           "close": 1.3532,
-          "bull_prob": 62.3,
-          "cum_edge_pct": -0.03
+          "bull_prob": 61.7,
+          "cum_edge_pct": -0.09
         },
         {
           "date": "2026-09-06",
           "close": 1.3517,
-          "bull_prob": 51.9,
-          "cum_edge_pct": 0.18
+          "bull_prob": 52.0,
+          "cum_edge_pct": 0.13
         },
         {
           "date": "2026-09-07",
           "close": 1.3547,
-          "bull_prob": 50.7,
-          "cum_edge_pct": 0.18
+          "bull_prob": 51.4,
+          "cum_edge_pct": 0.13
         },
         {
           "date": "2026-09-08",
           "close": 1.3545,
-          "bull_prob": 57.5,
-          "cum_edge_pct": 0.24
+          "bull_prob": 57.7,
+          "cum_edge_pct": 0.18
         },
         {
           "date": "2026-09-09",
           "close": 1.3552,
           "bull_prob": 46.2,
-          "cum_edge_pct": 0.55
+          "cum_edge_pct": 0.49
         },
         {
           "date": "2026-09-10",
           "close": 1.3509,
           "bull_prob": 36.4,
-          "cum_edge_pct": 0.43
+          "cum_edge_pct": 0.37
         },
         {
           "date": "2026-09-13",
           "close": 1.3526,
-          "bull_prob": 42.9,
-          "cum_edge_pct": 0.62
+          "bull_prob": 42.5,
+          "cum_edge_pct": 0.56
         },
         {
           "date": "2026-09-14",
           "close": 1.3501,
-          "bull_prob": 37.2,
-          "cum_edge_pct": 0.82
+          "bull_prob": 37.1,
+          "cum_edge_pct": 0.76
         },
         {
           "date": "2026-09-15",
           "close": 1.3473,
           "bull_prob": 40.0,
-          "cum_edge_pct": 1.49
+          "cum_edge_pct": 1.43
         },
         {
           "date": "2026-09-16",
           "close": 1.3383,
           "bull_prob": 44.3,
-          "cum_edge_pct": 1.68
+          "cum_edge_pct": 1.62
         },
         {
           "date": "2026-09-17",
           "close": 1.3358,
           "bull_prob": 52.8,
-          "cum_edge_pct": 1.91
+          "cum_edge_pct": 1.85
         },
         {
           "date": "2026-09-20",
           "close": 1.3389,
-          "bull_prob": 37.8,
-          "cum_edge_pct": 2.04
+          "bull_prob": 38.5,
+          "cum_edge_pct": 1.98
         },
         {
           "date": "2026-09-21",
           "close": 1.3371,
-          "bull_prob": 53.8,
-          "cum_edge_pct": 1.83
+          "bull_prob": 53.9,
+          "cum_edge_pct": 1.77
         },
         {
           "date": "2026-09-22",
           "close": 1.3343,
-          "bull_prob": 47.2,
-          "cum_edge_pct": 2.59
+          "bull_prob": 47.7,
+          "cum_edge_pct": 2.53
         },
         {
           "date": "2026-09-23",
           "close": 1.3242,
-          "bull_prob": 35.2,
-          "cum_edge_pct": 2.83
+          "bull_prob": 35.5,
+          "cum_edge_pct": 2.77
         },
         {
           "date": "2026-09-24",
           "close": 1.3211,
-          "bull_prob": 37.5,
-          "cum_edge_pct": 2.69
+          "bull_prob": 37.7,
+          "cum_edge_pct": 2.63
         },
         {
           "date": "2026-09-27",
           "close": 1.3229,
-          "bull_prob": 58.6,
-          "cum_edge_pct": 2.88
+          "bull_prob": 57.8,
+          "cum_edge_pct": 2.82
         },
         {
           "date": "2026-09-28",
           "close": 1.3254,
           "bull_prob": 33.8,
-          "cum_edge_pct": 3.04
+          "cum_edge_pct": 2.98
         },
         {
           "date": "2026-09-29",
           "close": 1.3233,
-          "bull_prob": 44.7,
-          "cum_edge_pct": 2.8
+          "bull_prob": 44.5,
+          "cum_edge_pct": 2.74
         },
         {
           "date": "2026-09-30",
           "close": 1.3264,
-          "bull_prob": 49.3,
-          "cum_edge_pct": 2.8
+          "bull_prob": 49.1,
+          "cum_edge_pct": 2.74
         },
         {
           "date": "2026-10-01",
           "close": 1.32,
-          "bull_prob": 46.4,
-          "cum_edge_pct": 2.47
+          "bull_prob": 46.6,
+          "cum_edge_pct": 2.41
         },
         {
           "date": "2026-10-04",
           "close": 1.3243,
-          "bull_prob": 57.4,
-          "cum_edge_pct": 2.29
+          "bull_prob": 57.0,
+          "cum_edge_pct": 2.23
         },
         {
           "date": "2026-10-05",
           "close": 1.3219,
-          "bull_prob": 52.3,
-          "cum_edge_pct": 2.65
+          "bull_prob": 52.1,
+          "cum_edge_pct": 2.59
         },
         {
           "date": "2026-10-06",
           "close": 1.3267,
-          "bull_prob": 64.7,
-          "cum_edge_pct": 2.26
+          "bull_prob": 64.3,
+          "cum_edge_pct": 2.2
         },
         {
           "date": "2026-10-07",
           "close": 1.3215,
-          "bull_prob": 45.4,
-          "cum_edge_pct": 2.15
+          "bull_prob": 45.5,
+          "cum_edge_pct": 2.09
         },
         {
           "date": "2026-10-08",
           "close": 1.3229,
-          "bull_prob": 48.2,
-          "cum_edge_pct": 2.06
+          "bull_prob": 48.7,
+          "cum_edge_pct": 2.09
         },
         {
           "date": "2026-10-11",
           "close": 1.3242,
-          "bull_prob": 45.1,
-          "cum_edge_pct": 2.3
+          "bull_prob": 45.5,
+          "cum_edge_pct": 2.33
         },
         {
           "date": "2026-10-12",
           "close": 1.321,
-          "bull_prob": 51.5,
-          "cum_edge_pct": 2.66
+          "bull_prob": 51.9,
+          "cum_edge_pct": 2.69
         },
         {
           "date": "2026-10-13",
           "close": 1.3257,
-          "bull_prob": 55.4,
-          "cum_edge_pct": 2.45
+          "bull_prob": 55.5,
+          "cum_edge_pct": 2.49
         },
         {
           "date": "2026-10-14",
           "close": 1.323,
-          "bull_prob": 37.5,
-          "cum_edge_pct": 2.13
+          "bull_prob": 38.0,
+          "cum_edge_pct": 2.16
         },
         {
           "date": "2026-10-15",
           "close": 1.3273,
-          "bull_prob": 63.8,
-          "cum_edge_pct": 2.6
+          "bull_prob": 64.0,
+          "cum_edge_pct": 2.63
         },
         {
           "date": "2026-10-18",
           "close": 1.3336,
-          "bull_prob": 52.7,
-          "cum_edge_pct": 2.4
+          "bull_prob": 53.2,
+          "cum_edge_pct": 2.43
         },
         {
           "date": "2026-10-19",
           "close": 1.3308,
-          "bull_prob": 51.3,
-          "cum_edge_pct": 2.4
+          "bull_prob": 51.7,
+          "cum_edge_pct": 2.92
         },
         {
           "date": "2026-10-20",
           "close": 1.3373,
           "bull_prob": 56.0,
-          "cum_edge_pct": 2.56
+          "cum_edge_pct": 3.08
         },
         {
           "date": "2026-10-21",
           "close": 1.3396,
-          "bull_prob": 48.4,
-          "cum_edge_pct": 2.5
+          "bull_prob": 48.7,
+          "cum_edge_pct": 3.08
         },
         {
           "date": "2026-10-22",
           "close": 1.3404,
-          "bull_prob": 59.1,
-          "cum_edge_pct": 2.31
+          "bull_prob": 59.8,
+          "cum_edge_pct": 2.89
         },
         {
           "date": "2026-10-26",
           "close": 1.3378,
           "bull_prob": 48.7,
-          "cum_edge_pct": 2.31
+          "cum_edge_pct": 2.89
         },
         {
           "date": "2026-10-27",
           "close": 1.3345,
-          "bull_prob": 52.6,
-          "cum_edge_pct": 2.02
+          "bull_prob": 52.5,
+          "cum_edge_pct": 2.6
         },
         {
           "date": "2026-10-28",
           "close": 1.3306,
-          "bull_prob": 48.6,
-          "cum_edge_pct": 2.02
+          "bull_prob": 48.9,
+          "cum_edge_pct": 2.6
         },
         {
           "date": "2026-10-29",
           "close": 1.3328,
-          "bull_prob": 53.4,
-          "cum_edge_pct": 2.4
+          "bull_prob": 53.6,
+          "cum_edge_pct": 2.98
         },
         {
           "date": "2026-10-30",
           "close": 1.3379,
-          "bull_prob": 47.9,
-          "cum_edge_pct": 2.34
+          "bull_prob": 49.0,
+          "cum_edge_pct": 2.98
         },
         {
           "date": "2026-11-02",
           "close": 1.3386,
-          "bull_prob": 54.7,
-          "cum_edge_pct": 2.52
+          "bull_prob": 55.0,
+          "cum_edge_pct": 3.16
         },
         {
           "date": "2026-11-03",
           "close": 1.341,
-          "bull_prob": 43.0,
-          "cum_edge_pct": 2.34
+          "bull_prob": 42.9,
+          "cum_edge_pct": 2.98
         },
         {
           "date": "2026-11-04",
           "close": 1.3434,
-          "bull_prob": 60.5,
-          "cum_edge_pct": 2.66
+          "bull_prob": 59.8,
+          "cum_edge_pct": 3.3
         },
         {
           "date": "2026-11-05",
           "close": 1.3477,
-          "bull_prob": 43.6,
-          "cum_edge_pct": 2.82
+          "bull_prob": 43.9,
+          "cum_edge_pct": 3.45
         },
         {
           "date": "2026-11-06",
           "close": 1.3456,
-          "bull_prob": 43.5,
-          "cum_edge_pct": 3.53
+          "bull_prob": 43.2,
+          "cum_edge_pct": 4.16
         },
         {
           "date": "2026-11-09",
           "close": 1.336,
           "bull_prob": 57.3,
-          "cum_edge_pct": 4.14
+          "cum_edge_pct": 4.77
         },
         {
           "date": "2026-11-10",
           "close": 1.3442,
-          "bull_prob": 30.6,
-          "cum_edge_pct": 4.83
+          "bull_prob": 30.3,
+          "cum_edge_pct": 5.47
         },
         {
           "date": "2026-11-11",
           "close": 1.3349,
           "bull_prob": 48.5,
-          "cum_edge_pct": 4.83
+          "cum_edge_pct": 6.01
         },
         {
           "date": "2026-11-12",
           "close": 1.3277,
-          "bull_prob": 34.7,
-          "cum_edge_pct": 5.17
+          "bull_prob": 34.6,
+          "cum_edge_pct": 6.35
         },
         {
           "date": "2026-11-13",
           "close": 1.3231,
-          "bull_prob": 37.0,
-          "cum_edge_pct": 5.28
+          "bull_prob": 37.1,
+          "cum_edge_pct": 6.46
         },
         {
           "date": "2026-11-16",
           "close": 1.3216,
-          "bull_prob": 34.0,
-          "cum_edge_pct": 5.53
+          "bull_prob": 34.1,
+          "cum_edge_pct": 6.7
         },
         {
           "date": "2026-11-17",
           "close": 1.3185,
-          "bull_prob": 55.3,
-          "cum_edge_pct": 5.68
+          "bull_prob": 55.1,
+          "cum_edge_pct": 6.85
         },
         {
           "date": "2026-11-18",
           "close": 1.3205,
-          "bull_prob": 40.9,
-          "cum_edge_pct": 6.12
+          "bull_prob": 41.0,
+          "cum_edge_pct": 7.3
         },
         {
           "date": "2026-11-19",
           "close": 1.3147,
-          "bull_prob": 43.7,
-          "cum_edge_pct": 6.58
+          "bull_prob": 44.1,
+          "cum_edge_pct": 7.75
         },
         {
           "date": "2026-11-20",
           "close": 1.3086,
-          "bull_prob": 54.4,
-          "cum_edge_pct": 6.64
+          "bull_prob": 54.5,
+          "cum_edge_pct": 7.82
         },
         {
           "date": "2026-11-23",
           "close": 1.3095,
-          "bull_prob": 57.1,
-          "cum_edge_pct": 6.19
+          "bull_prob": 56.6,
+          "cum_edge_pct": 7.36
         },
         {
           "date": "2026-11-24",
           "close": 1.3035,
-          "bull_prob": 54.0,
-          "cum_edge_pct": 6.78
+          "bull_prob": 54.2,
+          "cum_edge_pct": 7.95
         },
         {
           "date": "2026-11-25",
           "close": 1.3112,
-          "bull_prob": 50.9,
-          "cum_edge_pct": 6.78
+          "bull_prob": 51.2,
+          "cum_edge_pct": 7.95
         },
         {
           "date": "2026-11-26",
           "close": 1.3113,
-          "bull_prob": 55.6,
-          "cum_edge_pct": 6.73
+          "bull_prob": 55.9,
+          "cum_edge_pct": 7.91
         },
         {
           "date": "2026-11-27",
           "close": 1.3107,
-          "bull_prob": 47.6,
-          "cum_edge_pct": 6.82
+          "bull_prob": 47.4,
+          "cum_edge_pct": 7.99
         },
         {
           "date": "2026-11-30",
           "close": 1.3096,
-          "bull_prob": 50.3,
-          "cum_edge_pct": 6.82
+          "bull_prob": 50.1,
+          "cum_edge_pct": 7.99
         },
         {
           "date": "2026-12-01",
           "close": 1.3041,
-          "bull_prob": 46.0,
-          "cum_edge_pct": 7.02
+          "bull_prob": 45.7,
+          "cum_edge_pct": 8.19
         },
         {
           "date": "2026-12-02",
           "close": 1.3015,
-          "bull_prob": 46.6,
-          "cum_edge_pct": 7.0
+          "bull_prob": 47.7,
+          "cum_edge_pct": 8.17
         },
         {
           "date": "2026-12-03",
           "close": 1.3017,
-          "bull_prob": 42.1,
-          "cum_edge_pct": 7.4
+          "bull_prob": 42.6,
+          "cum_edge_pct": 8.57
         },
         {
           "date": "2026-12-04",
           "close": 1.2966,
-          "bull_prob": 52.5,
-          "cum_edge_pct": 7.54
+          "bull_prob": 52.6,
+          "cum_edge_pct": 8.72
         },
         {
           "date": "2026-12-07",
           "close": 1.2985,
           "bull_prob": 48.5,
-          "cum_edge_pct": 7.44
+          "cum_edge_pct": 8.62
         },
         {
           "date": "2026-12-08",
           "close": 1.2998,
-          "bull_prob": 52.3,
-          "cum_edge_pct": 7.58
+          "bull_prob": 53.1,
+          "cum_edge_pct": 8.76
         },
         {
           "date": "2026-12-09",
           "close": 1.3016,
-          "bull_prob": 62.6,
-          "cum_edge_pct": 7.84
+          "bull_prob": 62.3,
+          "cum_edge_pct": 9.02
         },
         {
           "date": "2026-12-10",
           "close": 1.305,
-          "bull_prob": 37.8,
-          "cum_edge_pct": 8.94
+          "bull_prob": 37.9,
+          "cum_edge_pct": 10.11
         },
         {
           "date": "2026-12-11",
           "close": 1.2908,
-          "bull_prob": 60.7,
-          "cum_edge_pct": 9.01
+          "bull_prob": 60.8,
+          "cum_edge_pct": 10.19
         },
         {
           "date": "2026-12-14",
           "close": 1.2917,
-          "bull_prob": 52.1,
-          "cum_edge_pct": 8.48
+          "bull_prob": 52.2,
+          "cum_edge_pct": 9.65
         },
         {
           "date": "2026-12-15",
           "close": 1.2849,
-          "bull_prob": 56.6,
-          "cum_edge_pct": 8.42
+          "bull_prob": 56.9,
+          "cum_edge_pct": 9.59
         },
         {
           "date": "2026-12-16",
           "close": 1.2841,
-          "bull_prob": 59.9,
-          "cum_edge_pct": 7.9
+          "bull_prob": 56.0,
+          "cum_edge_pct": 8.97
+        },
+        {
+          "date": "2026-12-17",
+          "close": 1.276,
+          "bull_prob": 58.8,
+          "cum_edge_pct": 9.19
         }
       ],
       "quote": {
@@ -7164,167 +7171,161 @@
         "name": "British Pound / US Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 1.2774,
-        "prev_close": 1.2841,
-        "change_1d_pct": -0.519,
-        "last_date": "2026-12-17"
+        "price": 1.2789,
+        "prev_close": 1.276,
+        "change_1d_pct": 0.224,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: BULLISH (58.4% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.67% (-5.0 bps 1D) with the 2s10s Treasury curve at +19 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (+2.68 \u03c3 divergence)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: BULLISH (54.5% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.71% (+4.0 bps 1D) with the 2s10s Treasury curve at +18 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (+0.70 \u03c3 divergence)."
     },
     "USDJPY": {
       "symbol": "USDJPY",
-      "daily_bias": "NEUTRAL",
-      "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 51.9,
-      "bearish_prob_pct": 48.1,
-      "directional_confidence_pct": 51.9,
+      "daily_bias": "BULLISH",
+      "conviction": "MODERATE CONVICTION",
+      "bullish_prob_pct": 55.3,
+      "bearish_prob_pct": 44.7,
+      "directional_confidence_pct": 55.3,
       "submodels": {
-        "logistic_macro_pct": 47.5,
-        "gradient_boosting_pct": 62.8,
-        "random_forest_pct": 60.6,
-        "bond_pressure_index": -16.3,
+        "logistic_macro_pct": 49.9,
+        "gradient_boosting_pct": 64.8,
+        "random_forest_pct": 62.6,
+        "bond_pressure_index": -1.2,
         "coinglass_spot_index": null
       },
       "backtest": {
-        "train_samples": 2071,
+        "train_samples": 2072,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 58.4,
-        "high_conviction_winrate_pct": 60.3,
-        "high_conviction_signals": 340,
-        "roc_auc": 0.604,
-        "walk_forward_cum_return_pct": 26.8,
-        "annualized_sharpe": 1.64
+        "oos_accuracy_pct": 58.0,
+        "high_conviction_winrate_pct": 61.1,
+        "high_conviction_signals": 334,
+        "roc_auc": 0.61,
+        "walk_forward_cum_return_pct": 26.76,
+        "annualized_sharpe": 1.63
       },
       "drivers": [
         {
-          "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": -28.5
-        },
-        {
           "factor": "US High-Yield Credit Spread (OAS)",
-          "reading": "+0.0 bps (1D) | Z=+1.42",
-          "impact": -22.4
+          "reading": "+0.0 bps (1D) | Z=+1.31",
+          "impact": -16.0
         },
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "-0.51 \u03c3 divergence",
-          "impact": -13.3
+          "reading": "+0.56 \u03c3 divergence",
+          "impact": 14.6
+        },
+        {
+          "factor": "US 2Y Fed Policy Yield (DGS2)",
+          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
+          "impact": -8.0
         },
         {
           "factor": "US 10Y Real Yield (DFII10)",
-          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
-          "impact": -8.7
+          "reading": "+0.0 bps (1D) / +2.0 bps (5D)",
+          "impact": 5.8
         },
         {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
-          "reading": "+0.00% (1D) / -0.03% (5D)",
-          "impact": -3.2
+          "reading": "+0.00% (1D) / +0.00% (5D)",
+          "impact": 0.0
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "DGS10_chg_1d_bps",
           "label": "US 10Y Nominal Yield 1D \u0394",
-          "weight_pct": 9.6,
+          "weight_pct": 9.5,
           "live_value": 0.0
         },
         {
           "feature_key": "USD_BROAD_ret_1d",
           "label": "Broad USD Index (DTWEXBGS) 1D %",
-          "weight_pct": 7.1,
+          "weight_pct": 7.0,
           "live_value": 0.0
         },
         {
           "feature_key": "DFII10_chg_1d_bps",
           "label": "US 10Y Real Yield (TIPS) 1D \u0394",
-          "weight_pct": 6.7,
+          "weight_pct": 6.9,
           "live_value": 0.0
         },
         {
           "feature_key": "DGS10_z20",
           "label": "US 10Y Nominal Yield 20D Z-Score",
-          "weight_pct": 6.4,
-          "live_value": -1.16
+          "weight_pct": 6.6,
+          "live_value": -0.51
         },
         {
           "feature_key": "T10Y2Y_level_bps",
           "label": "US 2s10s Yield Curve Level",
           "weight_pct": 5.2,
-          "live_value": 19.0
+          "live_value": 18.0
         },
         {
           "feature_key": "ASSET_rsi14",
           "label": "14D Price Regime Oscillator",
-          "weight_pct": 5.1,
-          "live_value": 17.25
+          "weight_pct": 5.0,
+          "live_value": 12.96
         }
       ],
       "recent_history": [
         {
-          "date": "2026-08-12",
-          "close": 159.328,
-          "bull_prob": 50.7,
-          "cum_edge_pct": 0.0
-        },
-        {
           "date": "2026-08-13",
           "close": 159.426,
-          "bull_prob": 45.3,
+          "bull_prob": 45.1,
           "cum_edge_pct": 0.13
         },
         {
           "date": "2026-08-16",
           "close": 159.223,
-          "bull_prob": 60.6,
+          "bull_prob": 60.3,
           "cum_edge_pct": 0.2
         },
         {
           "date": "2026-08-17",
           "close": 159.34,
-          "bull_prob": 63.1,
+          "bull_prob": 62.4,
           "cum_edge_pct": 0.33
         },
         {
           "date": "2026-08-18",
           "close": 159.55,
-          "bull_prob": 53.3,
+          "bull_prob": 53.0,
           "cum_edge_pct": -0.47
         },
         {
           "date": "2026-08-19",
           "close": 158.276,
-          "bull_prob": 43.9,
+          "bull_prob": 44.1,
           "cum_edge_pct": -0.85
         },
         {
           "date": "2026-08-20",
           "close": 158.883,
-          "bull_prob": 52.5,
+          "bull_prob": 52.3,
           "cum_edge_pct": -0.84
         },
         {
           "date": "2026-08-23",
           "close": 158.904,
-          "bull_prob": 65.8,
+          "bull_prob": 65.4,
           "cum_edge_pct": -0.69
         },
         {
           "date": "2026-08-24",
           "close": 159.139,
-          "bull_prob": 48.8,
+          "bull_prob": 49.0,
           "cum_edge_pct": -0.69
         },
         {
           "date": "2026-08-25",
           "close": 159.223,
-          "bull_prob": 37.9,
+          "bull_prob": 36.4,
           "cum_edge_pct": -0.71
         },
         {
           "date": "2026-08-26",
           "close": 159.255,
-          "bull_prob": 59.2,
+          "bull_prob": 59.4,
           "cum_edge_pct": -0.67
         },
         {
@@ -7336,7 +7337,7 @@
         {
           "date": "2026-08-30",
           "close": 160.122,
-          "bull_prob": 68.4,
+          "bull_prob": 68.0,
           "cum_edge_pct": -0.4
         },
         {
@@ -7348,7 +7349,7 @@
         {
           "date": "2026-09-01",
           "close": 160.196,
-          "bull_prob": 62.3,
+          "bull_prob": 61.9,
           "cum_edge_pct": -0.91
         },
         {
@@ -7360,446 +7361,452 @@
         {
           "date": "2026-09-03",
           "close": 155.66,
-          "bull_prob": 57.6,
+          "bull_prob": 57.0,
           "cum_edge_pct": -2.62
         },
         {
           "date": "2026-09-06",
           "close": 156.197,
-          "bull_prob": 58.2,
+          "bull_prob": 57.8,
           "cum_edge_pct": -4.12
         },
         {
           "date": "2026-09-07",
           "close": 153.855,
-          "bull_prob": 63.1,
+          "bull_prob": 62.6,
           "cum_edge_pct": -4.36
         },
         {
           "date": "2026-09-08",
           "close": 153.478,
-          "bull_prob": 60.8,
+          "bull_prob": 60.4,
           "cum_edge_pct": -4.3
         },
         {
           "date": "2026-09-09",
           "close": 153.573,
-          "bull_prob": 62.7,
+          "bull_prob": 62.0,
           "cum_edge_pct": -3.71
         },
         {
           "date": "2026-09-10",
           "close": 154.482,
-          "bull_prob": 70.0,
+          "bull_prob": 69.6,
           "cum_edge_pct": -4.4
         },
         {
           "date": "2026-09-13",
           "close": 153.424,
-          "bull_prob": 68.1,
+          "bull_prob": 67.7,
           "cum_edge_pct": -3.77
         },
         {
           "date": "2026-09-14",
           "close": 154.385,
-          "bull_prob": 62.5,
+          "bull_prob": 62.6,
           "cum_edge_pct": -3.2
         },
         {
           "date": "2026-09-15",
           "close": 155.266,
-          "bull_prob": 64.4,
+          "bull_prob": 64.3,
           "cum_edge_pct": -2.72
         },
         {
           "date": "2026-09-16",
           "close": 156.014,
-          "bull_prob": 64.3,
+          "bull_prob": 64.2,
           "cum_edge_pct": -2.64
         },
         {
           "date": "2026-09-17",
           "close": 156.129,
-          "bull_prob": 56.6,
+          "bull_prob": 56.7,
           "cum_edge_pct": -2.06
         },
         {
           "date": "2026-09-20",
           "close": 157.046,
-          "bull_prob": 69.5,
+          "bull_prob": 68.9,
           "cum_edge_pct": -1.85
         },
         {
           "date": "2026-09-21",
           "close": 157.369,
-          "bull_prob": 48.1,
+          "bull_prob": 47.4,
           "cum_edge_pct": -1.91
         },
         {
           "date": "2026-09-22",
           "close": 157.464,
-          "bull_prob": 60.7,
+          "bull_prob": 60.5,
           "cum_edge_pct": -1.4
         },
         {
           "date": "2026-09-23",
           "close": 158.265,
-          "bull_prob": 73.2,
+          "bull_prob": 73.0,
           "cum_edge_pct": -1.06
         },
         {
           "date": "2026-09-24",
           "close": 158.811,
-          "bull_prob": 68.5,
+          "bull_prob": 68.4,
           "cum_edge_pct": -1.91
         },
         {
           "date": "2026-09-27",
           "close": 157.463,
-          "bull_prob": 57.1,
+          "bull_prob": 56.1,
           "cum_edge_pct": -1.97
         },
         {
           "date": "2026-09-28",
           "close": 157.361,
-          "bull_prob": 73.1,
+          "bull_prob": 72.8,
           "cum_edge_pct": -1.94
         },
         {
           "date": "2026-09-29",
           "close": 157.404,
-          "bull_prob": 64.7,
+          "bull_prob": 64.8,
           "cum_edge_pct": -1.85
         },
         {
           "date": "2026-09-30",
           "close": 157.558,
-          "bull_prob": 61.0,
+          "bull_prob": 61.1,
           "cum_edge_pct": -1.61
         },
         {
           "date": "2026-10-01",
           "close": 157.927,
-          "bull_prob": 49.5,
-          "cum_edge_pct": -1.61
+          "bull_prob": 48.4,
+          "cum_edge_pct": -1.49
         },
         {
           "date": "2026-10-04",
           "close": 157.734,
-          "bull_prob": 67.2,
-          "cum_edge_pct": -1.47
+          "bull_prob": 67.3,
+          "cum_edge_pct": -1.34
         },
         {
           "date": "2026-10-05",
           "close": 157.963,
-          "bull_prob": 60.5,
-          "cum_edge_pct": -1.26
+          "bull_prob": 60.3,
+          "cum_edge_pct": -1.13
         },
         {
           "date": "2026-10-06",
           "close": 158.296,
-          "bull_prob": 41.3,
-          "cum_edge_pct": -1.11
+          "bull_prob": 41.2,
+          "cum_edge_pct": -0.98
         },
         {
           "date": "2026-10-07",
           "close": 158.06,
-          "bull_prob": 59.9,
-          "cum_edge_pct": -1.1
+          "bull_prob": 59.0,
+          "cum_edge_pct": -0.98
         },
         {
           "date": "2026-10-08",
           "close": 158.063,
-          "bull_prob": 49.4,
-          "cum_edge_pct": -1.1
+          "bull_prob": 49.9,
+          "cum_edge_pct": -0.98
         },
         {
           "date": "2026-10-11",
           "close": 158.203,
-          "bull_prob": 64.0,
-          "cum_edge_pct": -0.9
+          "bull_prob": 64.6,
+          "cum_edge_pct": -0.78
         },
         {
           "date": "2026-10-12",
           "close": 158.52,
-          "bull_prob": 56.1,
-          "cum_edge_pct": -1.03
+          "bull_prob": 56.5,
+          "cum_edge_pct": -0.91
         },
         {
           "date": "2026-10-13",
           "close": 158.322,
-          "bull_prob": 51.7,
-          "cum_edge_pct": -1.26
+          "bull_prob": 52.3,
+          "cum_edge_pct": -1.14
         },
         {
           "date": "2026-10-14",
           "close": 157.957,
-          "bull_prob": 56.9,
-          "cum_edge_pct": -1.14
+          "bull_prob": 57.2,
+          "cum_edge_pct": -1.02
         },
         {
           "date": "2026-10-15",
           "close": 158.143,
-          "bull_prob": 38.3,
-          "cum_edge_pct": -0.93
+          "bull_prob": 39.3,
+          "cum_edge_pct": -0.81
         },
         {
           "date": "2026-10-18",
           "close": 157.806,
-          "bull_prob": 42.9,
-          "cum_edge_pct": -1.38
+          "bull_prob": 42.8,
+          "cum_edge_pct": -1.26
         },
         {
           "date": "2026-10-19",
           "close": 158.523,
           "bull_prob": 56.1,
-          "cum_edge_pct": -1.54
+          "cum_edge_pct": -1.42
         },
         {
           "date": "2026-10-20",
           "close": 158.268,
-          "bull_prob": 43.2,
-          "cum_edge_pct": -1.46
+          "bull_prob": 44.9,
+          "cum_edge_pct": -1.34
         },
         {
           "date": "2026-10-21",
           "close": 158.132,
-          "bull_prob": 53.2,
-          "cum_edge_pct": -2.49
+          "bull_prob": 53.4,
+          "cum_edge_pct": -2.37
         },
         {
           "date": "2026-10-22",
           "close": 156.494,
-          "bull_prob": 24.9,
-          "cum_edge_pct": -2.71
+          "bull_prob": 25.2,
+          "cum_edge_pct": -2.59
         },
         {
           "date": "2026-10-26",
           "close": 156.83,
-          "bull_prob": 54.2,
-          "cum_edge_pct": -2.26
+          "bull_prob": 54.8,
+          "cum_edge_pct": -2.14
         },
         {
           "date": "2026-10-27",
           "close": 157.528,
           "bull_prob": 45.8,
-          "cum_edge_pct": -2.56
+          "cum_edge_pct": -2.44
         },
         {
           "date": "2026-10-28",
           "close": 157.993,
-          "bull_prob": 56.2,
-          "cum_edge_pct": -2.66
+          "bull_prob": 55.9,
+          "cum_edge_pct": -2.54
         },
         {
           "date": "2026-10-29",
           "close": 157.833,
-          "bull_prob": 37.5,
-          "cum_edge_pct": -2.64
+          "bull_prob": 37.2,
+          "cum_edge_pct": -2.52
         },
         {
           "date": "2026-10-30",
           "close": 157.804,
-          "bull_prob": 39.1,
-          "cum_edge_pct": -2.56
+          "bull_prob": 38.7,
+          "cum_edge_pct": -2.44
         },
         {
           "date": "2026-11-02",
           "close": 157.677,
           "bull_prob": 44.0,
-          "cum_edge_pct": -2.71
+          "cum_edge_pct": -2.59
         },
         {
           "date": "2026-11-03",
           "close": 157.915,
-          "bull_prob": 59.2,
-          "cum_edge_pct": -2.36
+          "bull_prob": 59.1,
+          "cum_edge_pct": -2.24
         },
         {
           "date": "2026-11-04",
           "close": 158.469,
-          "bull_prob": 38.9,
-          "cum_edge_pct": -2.29
+          "bull_prob": 39.3,
+          "cum_edge_pct": -2.17
         },
         {
           "date": "2026-11-05",
           "close": 158.357,
-          "bull_prob": 32.9,
-          "cum_edge_pct": -1.75
+          "bull_prob": 32.3,
+          "cum_edge_pct": -1.63
         },
         {
           "date": "2026-11-06",
           "close": 157.498,
-          "bull_prob": 63.5,
-          "cum_edge_pct": -1.24
+          "bull_prob": 63.0,
+          "cum_edge_pct": -1.12
         },
         {
           "date": "2026-11-09",
           "close": 158.292,
-          "bull_prob": 56.7,
-          "cum_edge_pct": -1.44
+          "bull_prob": 56.8,
+          "cum_edge_pct": -1.32
         },
         {
           "date": "2026-11-10",
           "close": 157.983,
-          "bull_prob": 72.8,
-          "cum_edge_pct": -0.98
+          "bull_prob": 73.4,
+          "cum_edge_pct": -0.86
         },
         {
           "date": "2026-11-11",
           "close": 158.705,
-          "bull_prob": 57.4,
-          "cum_edge_pct": -0.33
+          "bull_prob": 57.7,
+          "cum_edge_pct": -0.21
         },
         {
           "date": "2026-11-12",
           "close": 159.734,
-          "bull_prob": 69.3,
-          "cum_edge_pct": -0.25
+          "bull_prob": 69.0,
+          "cum_edge_pct": -0.12
         },
         {
           "date": "2026-11-13",
           "close": 159.875,
-          "bull_prob": 69.3,
-          "cum_edge_pct": -0.3
+          "bull_prob": 69.5,
+          "cum_edge_pct": -0.18
         },
         {
           "date": "2026-11-16",
           "close": 159.78,
-          "bull_prob": 55.4,
-          "cum_edge_pct": -0.47
+          "bull_prob": 55.7,
+          "cum_edge_pct": -0.34
         },
         {
           "date": "2026-11-17",
           "close": 159.523,
-          "bull_prob": 49.3,
-          "cum_edge_pct": -0.47
+          "bull_prob": 49.8,
+          "cum_edge_pct": -0.34
         },
         {
           "date": "2026-11-18",
           "close": 159.504,
-          "bull_prob": 60.0,
-          "cum_edge_pct": -0.54
+          "bull_prob": 60.4,
+          "cum_edge_pct": -0.42
         },
         {
           "date": "2026-11-19",
           "close": 159.381,
-          "bull_prob": 55.1,
-          "cum_edge_pct": -0.34
+          "bull_prob": 55.9,
+          "cum_edge_pct": -0.22
         },
         {
           "date": "2026-11-20",
           "close": 159.707,
-          "bull_prob": 29.2,
-          "cum_edge_pct": 0.15
+          "bull_prob": 28.9,
+          "cum_edge_pct": 0.27
         },
         {
           "date": "2026-11-23",
           "close": 158.931,
-          "bull_prob": 63.5,
-          "cum_edge_pct": 0.2
+          "bull_prob": 63.9,
+          "cum_edge_pct": 0.32
         },
         {
           "date": "2026-11-24",
           "close": 159.009,
-          "bull_prob": 56.7,
-          "cum_edge_pct": 0.36
+          "bull_prob": 57.4,
+          "cum_edge_pct": 0.48
         },
         {
           "date": "2026-11-25",
           "close": 159.262,
-          "bull_prob": 39.0,
-          "cum_edge_pct": 0.39
+          "bull_prob": 39.2,
+          "cum_edge_pct": 0.51
         },
         {
           "date": "2026-11-26",
           "close": 159.215,
-          "bull_prob": 55.5,
-          "cum_edge_pct": 0.43
+          "bull_prob": 55.8,
+          "cum_edge_pct": 0.55
         },
         {
           "date": "2026-11-27",
           "close": 159.281,
-          "bull_prob": 70.5,
-          "cum_edge_pct": 0.6
+          "bull_prob": 70.8,
+          "cum_edge_pct": 0.73
         },
         {
           "date": "2026-11-30",
           "close": 159.561,
-          "bull_prob": 57.6,
-          "cum_edge_pct": 0.63
+          "bull_prob": 58.1,
+          "cum_edge_pct": 0.76
         },
         {
           "date": "2026-12-01",
           "close": 159.611,
-          "bull_prob": 72.7,
-          "cum_edge_pct": 1.32
+          "bull_prob": 73.2,
+          "cum_edge_pct": 1.44
         },
         {
           "date": "2026-12-02",
           "close": 160.71,
-          "bull_prob": 59.2,
-          "cum_edge_pct": 1.24
+          "bull_prob": 58.9,
+          "cum_edge_pct": 1.36
         },
         {
           "date": "2026-12-03",
           "close": 160.578,
           "bull_prob": 63.2,
-          "cum_edge_pct": 1.46
+          "cum_edge_pct": 1.59
         },
         {
           "date": "2026-12-04",
           "close": 160.935,
-          "bull_prob": 41.0,
-          "cum_edge_pct": 1.58
+          "bull_prob": 40.0,
+          "cum_edge_pct": 1.71
         },
         {
           "date": "2026-12-07",
           "close": 160.74,
-          "bull_prob": 54.6,
-          "cum_edge_pct": 1.33
+          "bull_prob": 54.5,
+          "cum_edge_pct": 1.45
         },
         {
           "date": "2026-12-08",
           "close": 160.332,
-          "bull_prob": 58.8,
-          "cum_edge_pct": 1.58
+          "bull_prob": 58.9,
+          "cum_edge_pct": 1.7
         },
         {
           "date": "2026-12-09",
           "close": 160.734,
-          "bull_prob": 35.9,
-          "cum_edge_pct": 1.36
+          "bull_prob": 35.0,
+          "cum_edge_pct": 1.48
         },
         {
           "date": "2026-12-10",
           "close": 161.094,
-          "bull_prob": 50.3,
-          "cum_edge_pct": 1.36
+          "bull_prob": 50.1,
+          "cum_edge_pct": 1.48
         },
         {
           "date": "2026-12-11",
           "close": 161.56,
-          "bull_prob": 42.4,
-          "cum_edge_pct": 1.45
+          "bull_prob": 42.0,
+          "cum_edge_pct": 1.57
         },
         {
           "date": "2026-12-14",
           "close": 161.41,
-          "bull_prob": 47.7,
-          "cum_edge_pct": 1.23
+          "bull_prob": 47.8,
+          "cum_edge_pct": 1.35
         },
         {
           "date": "2026-12-15",
           "close": 161.762,
           "bull_prob": 40.7,
-          "cum_edge_pct": 1.21
+          "cum_edge_pct": 1.33
         },
         {
           "date": "2026-12-16",
           "close": 161.793,
-          "bull_prob": 54.0,
-          "cum_edge_pct": 1.12
+          "bull_prob": 63.9,
+          "cum_edge_pct": 1.55
+        },
+        {
+          "date": "2026-12-17",
+          "close": 162.144,
+          "bull_prob": 52.4,
+          "cum_edge_pct": 1.18
         }
       ],
       "quote": {
@@ -7807,149 +7814,143 @@
         "name": "US Dollar / Japanese Yen",
         "group": "Forex Majors",
         "decimals": 3,
-        "price": 161.637,
-        "prev_close": 161.793,
-        "change_1d_pct": -0.096,
-        "last_date": "2026-12-17"
+        "price": 161.535,
+        "prev_close": 162.144,
+        "change_1d_pct": -0.376,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (51.9% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.67% (-5.0 bps 1D) with the 2s10s Treasury curve at +19 bps. Dominant rate driver: US 2Y Fed Policy Yield (DGS2) (+0.0 bps (1D) / -11.0 bps (5D))."
+      "ai_narrative": "AI FX Rate-Differential Verdict: BULLISH (55.3% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.71% (+4.0 bps 1D) with the 2s10s Treasury curve at +18 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+1.31)."
     },
     "USDCHF": {
       "symbol": "USDCHF",
-      "daily_bias": "NEUTRAL",
+      "daily_bias": "BULLISH",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 47.7,
-      "bearish_prob_pct": 52.3,
-      "directional_confidence_pct": 52.3,
+      "bullish_prob_pct": 53.9,
+      "bearish_prob_pct": 46.1,
+      "directional_confidence_pct": 53.9,
       "submodels": {
-        "logistic_macro_pct": 42.2,
-        "gradient_boosting_pct": 56.7,
-        "random_forest_pct": 53.3,
-        "bond_pressure_index": -18.2,
+        "logistic_macro_pct": 54.9,
+        "gradient_boosting_pct": 59.1,
+        "random_forest_pct": 54.6,
+        "bond_pressure_index": -1.7,
         "coinglass_spot_index": null
       },
       "backtest": {
-        "train_samples": 2071,
+        "train_samples": 2072,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 57.8,
-        "high_conviction_winrate_pct": 63.4,
-        "high_conviction_signals": 295,
-        "roc_auc": 0.611,
-        "walk_forward_cum_return_pct": 32.28,
-        "annualized_sharpe": 2.11
+        "oos_accuracy_pct": 58.4,
+        "high_conviction_winrate_pct": 63.6,
+        "high_conviction_signals": 294,
+        "roc_auc": 0.612,
+        "walk_forward_cum_return_pct": 35.94,
+        "annualized_sharpe": 2.34
       },
       "drivers": [
         {
-          "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "-1.56 \u03c3 divergence",
-          "impact": -40.6
+          "factor": "US High-Yield Credit Spread (OAS)",
+          "reading": "+0.0 bps (1D) | Z=+1.31",
+          "impact": -13.1
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": -27.0
+          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
+          "impact": -7.6
         },
         {
-          "factor": "US High-Yield Credit Spread (OAS)",
-          "reading": "+0.0 bps (1D) | Z=+1.42",
-          "impact": -18.4
+          "factor": "Bond-vs-Price 5D Valuation Gap",
+          "reading": "+0.27 \u03c3 divergence",
+          "impact": 7.0
         },
         {
           "factor": "US 10Y Real Yield (DFII10)",
-          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
-          "impact": -7.7
+          "reading": "+0.0 bps (1D) / +2.0 bps (5D)",
+          "impact": 5.1
         },
         {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
-          "reading": "+0.00% (1D) / -0.03% (5D)",
-          "impact": -3.4
+          "reading": "+0.00% (1D) / +0.00% (5D)",
+          "impact": 0.0
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "USD_BROAD_ret_1d",
           "label": "Broad USD Index (DTWEXBGS) 1D %",
-          "weight_pct": 17.1,
-          "live_value": 0.0
-        },
-        {
-          "feature_key": "DFII10_chg_1d_bps",
-          "label": "US 10Y Real Yield (TIPS) 1D \u0394",
-          "weight_pct": 5.5,
+          "weight_pct": 16.8,
           "live_value": 0.0
         },
         {
           "feature_key": "DFII10_z20",
           "label": "US 10Y Real Yield 20D Z-Score",
           "weight_pct": 5.1,
-          "live_value": -0.69
-        },
-        {
-          "feature_key": "ASSET_ret_1d",
-          "label": "Asset 1D Price Momentum",
-          "weight_pct": 4.8,
-          "live_value": 0.08
-        },
-        {
-          "feature_key": "USD_BROAD_ret_5d",
-          "label": "Broad USD Index (DTWEXBGS) 5D %",
-          "weight_pct": 4.6,
-          "live_value": -0.03
+          "live_value": -0.16
         },
         {
           "feature_key": "DGS10_chg_1d_bps",
           "label": "US 10Y Nominal Yield 1D \u0394",
-          "weight_pct": 4.6,
+          "weight_pct": 5.0,
+          "live_value": 0.0
+        },
+        {
+          "feature_key": "ASSET_ret_1d",
+          "label": "Asset 1D Price Momentum",
+          "weight_pct": 5.0,
+          "live_value": -0.62
+        },
+        {
+          "feature_key": "USD_BROAD_ret_5d",
+          "label": "Broad USD Index (DTWEXBGS) 5D %",
+          "weight_pct": 4.8,
+          "live_value": 0.0
+        },
+        {
+          "feature_key": "DFII10_chg_1d_bps",
+          "label": "US 10Y Real Yield (TIPS) 1D \u0394",
+          "weight_pct": 4.7,
           "live_value": 0.0
         }
       ],
       "recent_history": [
         {
-          "date": "2026-08-12",
-          "close": 0.8129,
-          "bull_prob": 48.6,
-          "cum_edge_pct": 0.0
-        },
-        {
           "date": "2026-08-13",
           "close": 0.8141,
-          "bull_prob": 45.7,
+          "bull_prob": 45.5,
           "cum_edge_pct": 0.18
         },
         {
           "date": "2026-08-16",
           "close": 0.8127,
-          "bull_prob": 52.6,
+          "bull_prob": 52.2,
           "cum_edge_pct": -0.07
         },
         {
           "date": "2026-08-17",
           "close": 0.8106,
-          "bull_prob": 57.4,
+          "bull_prob": 57.3,
           "cum_edge_pct": 0.13
         },
         {
           "date": "2026-08-18",
           "close": 0.8122,
-          "bull_prob": 52.7,
+          "bull_prob": 52.5,
           "cum_edge_pct": -1.65
         },
         {
           "date": "2026-08-19",
           "close": 0.7978,
-          "bull_prob": 41.4,
+          "bull_prob": 41.3,
           "cum_edge_pct": -1.88
         },
         {
           "date": "2026-08-20",
           "close": 0.7996,
-          "bull_prob": 46.7,
+          "bull_prob": 46.8,
           "cum_edge_pct": -2.01
         },
         {
           "date": "2026-08-23",
           "close": 0.8006,
-          "bull_prob": 53.7,
+          "bull_prob": 53.3,
           "cum_edge_pct": -1.84
         },
         {
@@ -7961,25 +7962,25 @@
         {
           "date": "2026-08-25",
           "close": 0.8017,
-          "bull_prob": 40.6,
+          "bull_prob": 40.0,
           "cum_edge_pct": -2.29
         },
         {
           "date": "2026-08-26",
           "close": 0.8051,
-          "bull_prob": 58.2,
+          "bull_prob": 57.9,
           "cum_edge_pct": -2.45
         },
         {
           "date": "2026-08-27",
           "close": 0.8038,
-          "bull_prob": 55.5,
+          "bull_prob": 55.3,
           "cum_edge_pct": -1.82
         },
         {
           "date": "2026-08-30",
           "close": 0.8088,
-          "bull_prob": 68.3,
+          "bull_prob": 68.4,
           "cum_edge_pct": -1.9
         },
         {
@@ -7991,91 +7992,91 @@
         {
           "date": "2026-09-01",
           "close": 0.8117,
-          "bull_prob": 61.0,
+          "bull_prob": 60.7,
           "cum_edge_pct": -1.3
         },
         {
           "date": "2026-09-02",
           "close": 0.813,
-          "bull_prob": 52.8,
+          "bull_prob": 53.0,
           "cum_edge_pct": -1.98
         },
         {
           "date": "2026-09-03",
           "close": 0.8075,
-          "bull_prob": 44.2,
+          "bull_prob": 44.1,
           "cum_edge_pct": -2.28
         },
         {
           "date": "2026-09-06",
           "close": 0.8099,
-          "bull_prob": 51.3,
+          "bull_prob": 50.8,
           "cum_edge_pct": -2.28
         },
         {
           "date": "2026-09-07",
           "close": 0.809,
-          "bull_prob": 51.9,
+          "bull_prob": 51.7,
           "cum_edge_pct": -2.26
         },
         {
           "date": "2026-09-08",
           "close": 0.8091,
-          "bull_prob": 50.4,
+          "bull_prob": 49.9,
           "cum_edge_pct": -2.26
         },
         {
           "date": "2026-09-09",
           "close": 0.81,
-          "bull_prob": 55.8,
+          "bull_prob": 55.3,
           "cum_edge_pct": -1.86
         },
         {
           "date": "2026-09-10",
           "close": 0.8132,
-          "bull_prob": 66.9,
+          "bull_prob": 66.8,
           "cum_edge_pct": -1.44
         },
         {
           "date": "2026-09-13",
           "close": 0.8166,
-          "bull_prob": 61.9,
+          "bull_prob": 61.2,
           "cum_edge_pct": -1.39
         },
         {
           "date": "2026-09-14",
           "close": 0.8171,
-          "bull_prob": 63.3,
+          "bull_prob": 63.4,
           "cum_edge_pct": -1.15
         },
         {
           "date": "2026-09-15",
           "close": 0.8191,
-          "bull_prob": 59.7,
+          "bull_prob": 59.8,
           "cum_edge_pct": -0.38
         },
         {
           "date": "2026-09-16",
           "close": 0.8253,
-          "bull_prob": 58.0,
+          "bull_prob": 57.5,
           "cum_edge_pct": -0.44
         },
         {
           "date": "2026-09-17",
           "close": 0.8249,
-          "bull_prob": 52.3,
+          "bull_prob": 52.2,
           "cum_edge_pct": -0.71
         },
         {
           "date": "2026-09-20",
           "close": 0.8227,
-          "bull_prob": 65.9,
+          "bull_prob": 65.7,
           "cum_edge_pct": -0.93
         },
         {
           "date": "2026-09-21",
           "close": 0.8208,
-          "bull_prob": 48.0,
+          "bull_prob": 48.2,
           "cum_edge_pct": -0.93
         },
         {
@@ -8087,19 +8088,19 @@
         {
           "date": "2026-09-23",
           "close": 0.825,
-          "bull_prob": 69.0,
+          "bull_prob": 68.7,
           "cum_edge_pct": -0.06
         },
         {
           "date": "2026-09-24",
           "close": 0.828,
-          "bull_prob": 61.4,
+          "bull_prob": 61.0,
           "cum_edge_pct": 0.15
         },
         {
           "date": "2026-09-27",
           "close": 0.8297,
-          "bull_prob": 41.2,
+          "bull_prob": 41.0,
           "cum_edge_pct": -0.1
         },
         {
@@ -8117,332 +8118,338 @@
         {
           "date": "2026-09-30",
           "close": 0.8357,
-          "bull_prob": 51.5,
+          "bull_prob": 51.2,
           "cum_edge_pct": 0.38
         },
         {
           "date": "2026-10-01",
           "close": 0.8305,
-          "bull_prob": 54.5,
+          "bull_prob": 54.1,
           "cum_edge_pct": 0.09
         },
         {
           "date": "2026-10-04",
           "close": 0.8281,
-          "bull_prob": 51.9,
-          "cum_edge_pct": 0.45
+          "bull_prob": 51.4,
+          "cum_edge_pct": 0.09
         },
         {
           "date": "2026-10-05",
           "close": 0.8311,
-          "bull_prob": 50.7,
-          "cum_edge_pct": 0.45
+          "bull_prob": 50.1,
+          "cum_edge_pct": 0.09
         },
         {
           "date": "2026-10-06",
           "close": 0.8322,
-          "bull_prob": 36.2,
-          "cum_edge_pct": 0.35
+          "bull_prob": 35.4,
+          "cum_edge_pct": -0.01
         },
         {
           "date": "2026-10-07",
           "close": 0.833,
-          "bull_prob": 57.2,
-          "cum_edge_pct": 0.16
+          "bull_prob": 54.8,
+          "cum_edge_pct": -0.2
         },
         {
           "date": "2026-10-08",
           "close": 0.8314,
-          "bull_prob": 50.7,
-          "cum_edge_pct": 0.16
+          "bull_prob": 50.0,
+          "cum_edge_pct": -0.2
         },
         {
           "date": "2026-10-11",
           "close": 0.8299,
-          "bull_prob": 60.7,
-          "cum_edge_pct": 0.66
+          "bull_prob": 60.1,
+          "cum_edge_pct": 0.3
         },
         {
           "date": "2026-10-12",
           "close": 0.8341,
-          "bull_prob": 53.6,
-          "cum_edge_pct": 0.48
+          "bull_prob": 52.9,
+          "cum_edge_pct": 0.12
         },
         {
           "date": "2026-10-13",
           "close": 0.8326,
-          "bull_prob": 49.6,
-          "cum_edge_pct": 0.48
+          "bull_prob": 49.3,
+          "cum_edge_pct": 0.12
         },
         {
           "date": "2026-10-14",
           "close": 0.8316,
           "bull_prob": 60.3,
-          "cum_edge_pct": 0.02
+          "cum_edge_pct": -0.34
         },
         {
           "date": "2026-10-15",
           "close": 0.8278,
-          "bull_prob": 41.4,
-          "cum_edge_pct": 0.5
+          "bull_prob": 42.0,
+          "cum_edge_pct": 0.14
         },
         {
           "date": "2026-10-18",
           "close": 0.8238,
-          "bull_prob": 50.0,
-          "cum_edge_pct": 0.5
+          "bull_prob": 50.1,
+          "cum_edge_pct": 0.14
         },
         {
           "date": "2026-10-19",
           "close": 0.8268,
           "bull_prob": 55.2,
-          "cum_edge_pct": 0.35
+          "cum_edge_pct": -0.01
         },
         {
           "date": "2026-10-20",
           "close": 0.8256,
-          "bull_prob": 48.6,
-          "cum_edge_pct": 0.35
+          "bull_prob": 48.9,
+          "cum_edge_pct": -0.01
         },
         {
           "date": "2026-10-21",
           "close": 0.824,
-          "bull_prob": 56.8,
-          "cum_edge_pct": -0.15
+          "bull_prob": 56.2,
+          "cum_edge_pct": -0.52
         },
         {
           "date": "2026-10-22",
           "close": 0.8198,
           "bull_prob": 38.3,
-          "cum_edge_pct": -0.64
+          "cum_edge_pct": -1.01
         },
         {
           "date": "2026-10-26",
           "close": 0.8238,
-          "bull_prob": 52.7,
-          "cum_edge_pct": -0.19
+          "bull_prob": 53.0,
+          "cum_edge_pct": -0.56
         },
         {
           "date": "2026-10-27",
           "close": 0.8275,
-          "bull_prob": 46.8,
-          "cum_edge_pct": -0.34
+          "bull_prob": 47.0,
+          "cum_edge_pct": -0.71
         },
         {
           "date": "2026-10-28",
           "close": 0.8288,
-          "bull_prob": 58.4,
-          "cum_edge_pct": -0.45
+          "bull_prob": 58.2,
+          "cum_edge_pct": -0.81
         },
         {
           "date": "2026-10-29",
           "close": 0.828,
-          "bull_prob": 44.6,
-          "cum_edge_pct": 0.08
+          "bull_prob": 45.0,
+          "cum_edge_pct": -0.29
         },
         {
           "date": "2026-10-30",
           "close": 0.8236,
-          "bull_prob": 48.4,
-          "cum_edge_pct": -0.06
+          "bull_prob": 48.8,
+          "cum_edge_pct": -0.29
         },
         {
           "date": "2026-11-02",
           "close": 0.8248,
-          "bull_prob": 46.9,
-          "cum_edge_pct": 0.71
+          "bull_prob": 47.8,
+          "cum_edge_pct": 0.49
         },
         {
           "date": "2026-11-03",
           "close": 0.8184,
-          "bull_prob": 64.3,
-          "cum_edge_pct": 0.83
+          "bull_prob": 64.1,
+          "cum_edge_pct": 0.6
         },
         {
           "date": "2026-11-04",
           "close": 0.8194,
-          "bull_prob": 43.4,
-          "cum_edge_pct": 1.18
+          "bull_prob": 44.0,
+          "cum_edge_pct": 0.95
         },
         {
           "date": "2026-11-05",
           "close": 0.8165,
-          "bull_prob": 50.3,
-          "cum_edge_pct": 1.18
+          "bull_prob": 50.6,
+          "cum_edge_pct": 0.95
         },
         {
           "date": "2026-11-06",
           "close": 0.8154,
-          "bull_prob": 64.3,
-          "cum_edge_pct": 1.69
+          "bull_prob": 63.9,
+          "cum_edge_pct": 1.46
         },
         {
           "date": "2026-11-09",
           "close": 0.8195,
-          "bull_prob": 53.7,
-          "cum_edge_pct": 1.68
+          "bull_prob": 54.5,
+          "cum_edge_pct": 1.46
         },
         {
           "date": "2026-11-10",
           "close": 0.8195,
-          "bull_prob": 74.6,
-          "cum_edge_pct": 2.34
+          "bull_prob": 73.8,
+          "cum_edge_pct": 2.12
         },
         {
           "date": "2026-11-11",
           "close": 0.8249,
-          "bull_prob": 56.2,
-          "cum_edge_pct": 3.24
+          "bull_prob": 56.1,
+          "cum_edge_pct": 3.01
         },
         {
           "date": "2026-11-12",
           "close": 0.8323,
-          "bull_prob": 65.8,
-          "cum_edge_pct": 3.67
+          "bull_prob": 66.2,
+          "cum_edge_pct": 3.45
         },
         {
           "date": "2026-11-13",
           "close": 0.8359,
-          "bull_prob": 62.8,
-          "cum_edge_pct": 4.05
+          "bull_prob": 62.9,
+          "cum_edge_pct": 3.83
         },
         {
           "date": "2026-11-16",
           "close": 0.8391,
-          "bull_prob": 57.6,
-          "cum_edge_pct": 4.14
+          "bull_prob": 57.3,
+          "cum_edge_pct": 3.91
         },
         {
           "date": "2026-11-17",
           "close": 0.8398,
-          "bull_prob": 45.4,
-          "cum_edge_pct": 3.96
+          "bull_prob": 45.6,
+          "cum_edge_pct": 3.74
         },
         {
           "date": "2026-11-18",
           "close": 0.8413,
-          "bull_prob": 56.8,
-          "cum_edge_pct": 4.22
+          "bull_prob": 56.9,
+          "cum_edge_pct": 4.0
         },
         {
           "date": "2026-11-19",
           "close": 0.8435,
           "bull_prob": 54.2,
-          "cum_edge_pct": 4.29
+          "cum_edge_pct": 4.07
         },
         {
           "date": "2026-11-20",
           "close": 0.8441,
-          "bull_prob": 38.6,
-          "cum_edge_pct": 4.67
+          "bull_prob": 38.7,
+          "cum_edge_pct": 4.45
         },
         {
           "date": "2026-11-23",
           "close": 0.8409,
-          "bull_prob": 53.0,
-          "cum_edge_pct": 4.73
+          "bull_prob": 52.2,
+          "cum_edge_pct": 4.51
         },
         {
           "date": "2026-11-24",
           "close": 0.8415,
-          "bull_prob": 49.1,
-          "cum_edge_pct": 4.73
+          "bull_prob": 49.0,
+          "cum_edge_pct": 4.51
         },
         {
           "date": "2026-11-25",
           "close": 0.8358,
-          "bull_prob": 50.7,
-          "cum_edge_pct": 4.73
+          "bull_prob": 50.6,
+          "cum_edge_pct": 4.51
         },
         {
           "date": "2026-11-26",
           "close": 0.8312,
-          "bull_prob": 54.6,
-          "cum_edge_pct": 5.13
+          "bull_prob": 54.1,
+          "cum_edge_pct": 4.9
         },
         {
           "date": "2026-11-27",
           "close": 0.8345,
-          "bull_prob": 61.2,
-          "cum_edge_pct": 5.37
+          "bull_prob": 61.1,
+          "cum_edge_pct": 5.15
         },
         {
           "date": "2026-11-30",
           "close": 0.8366,
           "bull_prob": 56.2,
-          "cum_edge_pct": 5.96
+          "cum_edge_pct": 5.73
         },
         {
           "date": "2026-12-01",
           "close": 0.8414,
-          "bull_prob": 61.4,
-          "cum_edge_pct": 6.62
+          "bull_prob": 61.9,
+          "cum_edge_pct": 6.4
         },
         {
           "date": "2026-12-02",
           "close": 0.847,
-          "bull_prob": 57.3,
-          "cum_edge_pct": 6.78
+          "bull_prob": 57.0,
+          "cum_edge_pct": 6.55
         },
         {
           "date": "2026-12-03",
           "close": 0.8483,
-          "bull_prob": 62.3,
-          "cum_edge_pct": 7.31
+          "bull_prob": 61.7,
+          "cum_edge_pct": 7.09
         },
         {
           "date": "2026-12-04",
           "close": 0.8529,
-          "bull_prob": 46.9,
-          "cum_edge_pct": 7.22
+          "bull_prob": 47.0,
+          "cum_edge_pct": 7.0
         },
         {
           "date": "2026-12-07",
           "close": 0.8536,
           "bull_prob": 51.6,
-          "cum_edge_pct": 7.08
+          "cum_edge_pct": 6.85
         },
         {
           "date": "2026-12-08",
           "close": 0.8523,
-          "bull_prob": 53.1,
-          "cum_edge_pct": 7.48
+          "bull_prob": 52.7,
+          "cum_edge_pct": 7.26
         },
         {
           "date": "2026-12-09",
           "close": 0.8558,
-          "bull_prob": 37.5,
-          "cum_edge_pct": 7.76
+          "bull_prob": 37.3,
+          "cum_edge_pct": 7.54
         },
         {
           "date": "2026-12-10",
           "close": 0.8534,
-          "bull_prob": 57.4,
-          "cum_edge_pct": 9.13
+          "bull_prob": 57.5,
+          "cum_edge_pct": 8.91
         },
         {
           "date": "2026-12-11",
           "close": 0.8651,
-          "bull_prob": 36.7,
-          "cum_edge_pct": 9.41
+          "bull_prob": 36.3,
+          "cum_edge_pct": 9.19
         },
         {
           "date": "2026-12-14",
           "close": 0.8626,
-          "bull_prob": 45.0,
-          "cum_edge_pct": 8.95
+          "bull_prob": 44.4,
+          "cum_edge_pct": 8.73
         },
         {
           "date": "2026-12-15",
           "close": 0.8666,
-          "bull_prob": 38.2,
-          "cum_edge_pct": 8.78
+          "bull_prob": 38.6,
+          "cum_edge_pct": 8.56
         },
         {
           "date": "2026-12-16",
           "close": 0.868,
-          "bull_prob": 46.4,
-          "cum_edge_pct": 8.7
+          "bull_prob": 52.7,
+          "cum_edge_pct": 9.09
+        },
+        {
+          "date": "2026-12-17",
+          "close": 0.8726,
+          "bull_prob": 46.9,
+          "cum_edge_pct": 9.71
         }
       ],
       "quote": {
@@ -8450,642 +8457,642 @@
         "name": "US Dollar / Swiss Franc",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 0.8687,
-        "prev_close": 0.868,
-        "change_1d_pct": 0.079,
-        "last_date": "2026-12-17"
+        "price": 0.8673,
+        "prev_close": 0.8726,
+        "change_1d_pct": -0.611,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.3% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.67% (-5.0 bps 1D) with the 2s10s Treasury curve at +19 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (-1.56 \u03c3 divergence)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: BULLISH (53.9% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.71% (+4.0 bps 1D) with the 2s10s Treasury curve at +18 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+1.31)."
     },
     "AUDUSD": {
       "symbol": "AUDUSD",
-      "daily_bias": "BULLISH",
-      "conviction": "MODERATE CONVICTION",
-      "bullish_prob_pct": 55.0,
-      "bearish_prob_pct": 45.0,
-      "directional_confidence_pct": 55.0,
+      "daily_bias": "NEUTRAL",
+      "conviction": "NEUTRAL / RANGE",
+      "bullish_prob_pct": 49.6,
+      "bearish_prob_pct": 50.4,
+      "directional_confidence_pct": 50.4,
       "submodels": {
-        "logistic_macro_pct": 66.3,
-        "gradient_boosting_pct": 48.3,
-        "random_forest_pct": 48.9,
-        "bond_pressure_index": 10.2,
+        "logistic_macro_pct": 54.2,
+        "gradient_boosting_pct": 46.9,
+        "random_forest_pct": 48.8,
+        "bond_pressure_index": -4.7,
         "coinglass_spot_index": null
       },
       "backtest": {
-        "train_samples": 2071,
+        "train_samples": 2072,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 58.2,
-        "high_conviction_winrate_pct": 63.9,
-        "high_conviction_signals": 299,
-        "roc_auc": 0.621,
-        "walk_forward_cum_return_pct": 58.41,
-        "annualized_sharpe": 3.36
+        "oos_accuracy_pct": 57.6,
+        "high_conviction_winrate_pct": 64.7,
+        "high_conviction_signals": 300,
+        "roc_auc": 0.625,
+        "walk_forward_cum_return_pct": 58.5,
+        "annualized_sharpe": 3.31
       },
       "drivers": [
         {
-          "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+2.10 \u03c3 divergence",
-          "impact": 54.5
-        },
-        {
           "factor": "US High-Yield Credit Spread (OAS)",
-          "reading": "+0.0 bps (1D) | Z=+1.42",
-          "impact": -38.8
+          "reading": "+0.0 bps (1D) | Z=+1.31",
+          "impact": -27.7
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": 25.5
-        },
-        {
-          "factor": "US 10Y Real Yield (DFII10)",
           "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
           "impact": 7.2
         },
         {
+          "factor": "Bond-vs-Price 5D Valuation Gap",
+          "reading": "-0.24 \u03c3 divergence",
+          "impact": -6.3
+        },
+        {
+          "factor": "US 10Y Real Yield (DFII10)",
+          "reading": "+0.0 bps (1D) / +2.0 bps (5D)",
+          "impact": -4.8
+        },
+        {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
-          "reading": "+0.00% (1D) / -0.03% (5D)",
-          "impact": 3.2
+          "reading": "+0.00% (1D) / +0.00% (5D)",
+          "impact": -0.0
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "USD_BROAD_ret_1d",
           "label": "Broad USD Index (DTWEXBGS) 1D %",
-          "weight_pct": 12.2,
+          "weight_pct": 12.3,
           "live_value": 0.0
         },
         {
           "feature_key": "VIX_chg_1d",
           "label": "VIX Volatility 1D \u0394",
-          "weight_pct": 10.6,
+          "weight_pct": 10.4,
           "live_value": 0.0
         },
         {
           "feature_key": "VIX_z20",
           "label": "VIX Volatility 20D Z-Score",
-          "weight_pct": 6.7,
-          "live_value": -0.06
-        },
-        {
-          "feature_key": "CURVE_10Y3M_bps",
-          "label": "US 10Y-3M Recession Spread",
-          "weight_pct": 5.6,
-          "live_value": 56.0
+          "weight_pct": 7.1,
+          "live_value": 0.14
         },
         {
           "feature_key": "ASSET_ret_1d",
           "label": "Asset 1D Price Momentum",
-          "weight_pct": 5.4,
-          "live_value": 0.06
+          "weight_pct": 5.7,
+          "live_value": 0.94
         },
         {
-          "feature_key": "REAL_SLOPE_5s10s_bps",
-          "label": "5s10s Real Yield Slope",
+          "feature_key": "CURVE_10Y3M_bps",
+          "label": "US 10Y-3M Recession Spread",
+          "weight_pct": 5.1,
+          "live_value": 62.0
+        },
+        {
+          "feature_key": "T10Y2Y_level_bps",
+          "label": "US 2s10s Yield Curve Level",
           "weight_pct": 4.5,
-          "live_value": 14.0
+          "live_value": 18.0
         }
       ],
       "recent_history": [
         {
-          "date": "2026-08-12",
-          "close": 0.7064,
-          "bull_prob": 55.4,
-          "cum_edge_pct": -0.0
-        },
-        {
           "date": "2026-08-13",
           "close": 0.7064,
-          "bull_prob": 51.2,
-          "cum_edge_pct": -0.0
+          "bull_prob": 52.7,
+          "cum_edge_pct": 0.3
         },
         {
           "date": "2026-08-16",
           "close": 0.7085,
-          "bull_prob": 51.9,
-          "cum_edge_pct": 0.32
+          "bull_prob": 55.0,
+          "cum_edge_pct": 0.63
         },
         {
           "date": "2026-08-17",
           "close": 0.7108,
-          "bull_prob": 42.7,
-          "cum_edge_pct": 0.7
+          "bull_prob": 44.7,
+          "cum_edge_pct": 1.0
         },
         {
           "date": "2026-08-18",
           "close": 0.7082,
-          "bull_prob": 49.2,
-          "cum_edge_pct": 0.7
+          "bull_prob": 51.5,
+          "cum_edge_pct": 1.62
         },
         {
           "date": "2026-08-19",
           "close": 0.7125,
-          "bull_prob": 61.6,
-          "cum_edge_pct": 0.62
+          "bull_prob": 63.8,
+          "cum_edge_pct": 1.54
         },
         {
           "date": "2026-08-20",
           "close": 0.7119,
-          "bull_prob": 50.8,
-          "cum_edge_pct": 0.62
+          "bull_prob": 53.6,
+          "cum_edge_pct": 2.27
         },
         {
           "date": "2026-08-23",
           "close": 0.7171,
-          "bull_prob": 50.0,
-          "cum_edge_pct": 0.62
+          "bull_prob": 51.3,
+          "cum_edge_pct": 2.27
         },
         {
           "date": "2026-08-24",
           "close": 0.7155,
-          "bull_prob": 45.9,
-          "cum_edge_pct": 0.47
+          "bull_prob": 46.6,
+          "cum_edge_pct": 2.12
         },
         {
           "date": "2026-08-25",
           "close": 0.7165,
-          "bull_prob": 54.7,
-          "cum_edge_pct": 0.7
+          "bull_prob": 54.8,
+          "cum_edge_pct": 2.35
         },
         {
           "date": "2026-08-26",
           "close": 0.7181,
-          "bull_prob": 40.5,
-          "cum_edge_pct": 0.51
+          "bull_prob": 42.0,
+          "cum_edge_pct": 2.16
         },
         {
           "date": "2026-08-27",
           "close": 0.7195,
-          "bull_prob": 47.4,
-          "cum_edge_pct": 0.95
+          "bull_prob": 48.6,
+          "cum_edge_pct": 2.16
         },
         {
           "date": "2026-08-30",
           "close": 0.7163,
-          "bull_prob": 31.5,
-          "cum_edge_pct": 0.81
+          "bull_prob": 33.0,
+          "cum_edge_pct": 2.02
         },
         {
           "date": "2026-08-31",
           "close": 0.7173,
-          "bull_prob": 40.4,
-          "cum_edge_pct": 1.18
+          "bull_prob": 42.1,
+          "cum_edge_pct": 2.38
         },
         {
           "date": "2026-09-01",
           "close": 0.7147,
-          "bull_prob": 35.8,
-          "cum_edge_pct": 0.94
+          "bull_prob": 36.6,
+          "cum_edge_pct": 2.15
         },
         {
           "date": "2026-09-02",
           "close": 0.7164,
-          "bull_prob": 47.7,
-          "cum_edge_pct": 0.42
+          "bull_prob": 49.5,
+          "cum_edge_pct": 2.15
         },
         {
           "date": "2026-09-03",
           "close": 0.7201,
-          "bull_prob": 57.8,
-          "cum_edge_pct": 0.49
+          "bull_prob": 59.6,
+          "cum_edge_pct": 2.22
         },
         {
           "date": "2026-09-06",
           "close": 0.7206,
-          "bull_prob": 47.2,
-          "cum_edge_pct": 0.29
+          "bull_prob": 48.7,
+          "cum_edge_pct": 2.22
         },
         {
           "date": "2026-09-07",
           "close": 0.7221,
-          "bull_prob": 42.4,
-          "cum_edge_pct": 0.29
+          "bull_prob": 44.0,
+          "cum_edge_pct": 2.23
         },
         {
           "date": "2026-09-08",
           "close": 0.722,
           "bull_prob": 48.3,
-          "cum_edge_pct": 0.29
+          "cum_edge_pct": 2.22
         },
         {
           "date": "2026-09-09",
           "close": 0.7221,
-          "bull_prob": 40.2,
-          "cum_edge_pct": 1.19
+          "bull_prob": 40.3,
+          "cum_edge_pct": 3.12
         },
         {
           "date": "2026-09-10",
           "close": 0.7156,
-          "bull_prob": 36.9,
-          "cum_edge_pct": 1.24
+          "bull_prob": 39.6,
+          "cum_edge_pct": 3.18
         },
         {
           "date": "2026-09-13",
           "close": 0.7152,
-          "bull_prob": 43.1,
-          "cum_edge_pct": 1.44
+          "bull_prob": 45.0,
+          "cum_edge_pct": 3.37
         },
         {
           "date": "2026-09-14",
           "close": 0.7138,
-          "bull_prob": 33.6,
-          "cum_edge_pct": 1.61
+          "bull_prob": 35.0,
+          "cum_edge_pct": 3.55
         },
         {
           "date": "2026-09-15",
           "close": 0.7126,
-          "bull_prob": 37.0,
-          "cum_edge_pct": 2.14
+          "bull_prob": 38.7,
+          "cum_edge_pct": 4.07
         },
         {
           "date": "2026-09-16",
           "close": 0.7088,
-          "bull_prob": 39.6,
-          "cum_edge_pct": 1.75
+          "bull_prob": 40.4,
+          "cum_edge_pct": 3.69
         },
         {
           "date": "2026-09-17",
           "close": 0.7115,
-          "bull_prob": 45.5,
-          "cum_edge_pct": 1.67
+          "bull_prob": 47.3,
+          "cum_edge_pct": 3.6
         },
         {
           "date": "2026-09-20",
           "close": 0.7122,
-          "bull_prob": 38.3,
-          "cum_edge_pct": 1.7
+          "bull_prob": 39.5,
+          "cum_edge_pct": 3.64
         },
         {
           "date": "2026-09-21",
           "close": 0.7119,
-          "bull_prob": 49.9,
-          "cum_edge_pct": 1.7
+          "bull_prob": 51.3,
+          "cum_edge_pct": 3.64
         },
         {
           "date": "2026-09-22",
           "close": 0.7112,
-          "bull_prob": 45.3,
-          "cum_edge_pct": 2.8
+          "bull_prob": 47.0,
+          "cum_edge_pct": 4.73
         },
         {
           "date": "2026-09-23",
           "close": 0.7034,
-          "bull_prob": 37.2,
-          "cum_edge_pct": 3.17
+          "bull_prob": 38.2,
+          "cum_edge_pct": 5.1
         },
         {
           "date": "2026-09-24",
           "close": 0.7008,
-          "bull_prob": 37.2,
-          "cum_edge_pct": 3.15
+          "bull_prob": 38.9,
+          "cum_edge_pct": 5.09
         },
         {
           "date": "2026-09-27",
           "close": 0.7009,
-          "bull_prob": 60.5,
-          "cum_edge_pct": 3.26
+          "bull_prob": 61.2,
+          "cum_edge_pct": 5.19
         },
         {
           "date": "2026-09-28",
           "close": 0.7016,
-          "bull_prob": 33.2,
-          "cum_edge_pct": 3.65
+          "bull_prob": 34.7,
+          "cum_edge_pct": 5.58
         },
         {
           "date": "2026-09-29",
           "close": 0.6989,
-          "bull_prob": 43.6,
-          "cum_edge_pct": 4.27
+          "bull_prob": 45.6,
+          "cum_edge_pct": 6.2
         },
         {
           "date": "2026-09-30",
           "close": 0.6946,
-          "bull_prob": 51.3,
-          "cum_edge_pct": 4.27
+          "bull_prob": 51.6,
+          "cum_edge_pct": 5.96
         },
         {
           "date": "2026-10-01",
           "close": 0.6929,
-          "bull_prob": 46.1,
-          "cum_edge_pct": 3.93
+          "bull_prob": 47.9,
+          "cum_edge_pct": 5.62
         },
         {
           "date": "2026-10-04",
           "close": 0.6952,
-          "bull_prob": 59.7,
-          "cum_edge_pct": 4.16
+          "bull_prob": 61.1,
+          "cum_edge_pct": 5.85
         },
         {
           "date": "2026-10-05",
           "close": 0.6967,
-          "bull_prob": 51.7,
-          "cum_edge_pct": 4.37
+          "bull_prob": 53.0,
+          "cum_edge_pct": 6.06
         },
         {
           "date": "2026-10-06",
           "close": 0.6982,
-          "bull_prob": 65.1,
-          "cum_edge_pct": 4.11
+          "bull_prob": 65.9,
+          "cum_edge_pct": 5.8
         },
         {
           "date": "2026-10-07",
           "close": 0.6964,
-          "bull_prob": 48.0,
-          "cum_edge_pct": 4.18
+          "bull_prob": 49.7,
+          "cum_edge_pct": 5.8
         },
         {
           "date": "2026-10-08",
           "close": 0.6959,
-          "bull_prob": 50.3,
-          "cum_edge_pct": 4.18
+          "bull_prob": 49.6,
+          "cum_edge_pct": 5.8
         },
         {
           "date": "2026-10-11",
           "close": 0.6985,
-          "bull_prob": 43.4,
-          "cum_edge_pct": 4.6
+          "bull_prob": 43.2,
+          "cum_edge_pct": 6.22
         },
         {
           "date": "2026-10-12",
           "close": 0.6956,
-          "bull_prob": 52.4,
-          "cum_edge_pct": 5.02
+          "bull_prob": 52.0,
+          "cum_edge_pct": 6.64
         },
         {
           "date": "2026-10-13",
           "close": 0.6985,
-          "bull_prob": 47.9,
-          "cum_edge_pct": 5.12
+          "bull_prob": 48.4,
+          "cum_edge_pct": 6.73
         },
         {
           "date": "2026-10-14",
           "close": 0.6978,
-          "bull_prob": 34.2,
-          "cum_edge_pct": 5.97
+          "bull_prob": 34.6,
+          "cum_edge_pct": 7.59
         },
         {
           "date": "2026-10-15",
           "close": 0.6919,
           "bull_prob": 65.7,
-          "cum_edge_pct": 6.75
+          "cum_edge_pct": 8.37
         },
         {
           "date": "2026-10-18",
           "close": 0.6972,
-          "bull_prob": 46.6,
-          "cum_edge_pct": 6.59
+          "bull_prob": 48.4,
+          "cum_edge_pct": 8.21
         },
         {
           "date": "2026-10-19",
           "close": 0.6983,
-          "bull_prob": 52.1,
-          "cum_edge_pct": 6.93
+          "bull_prob": 52.3,
+          "cum_edge_pct": 8.55
         },
         {
           "date": "2026-10-20",
           "close": 0.7007,
-          "bull_prob": 56.4,
-          "cum_edge_pct": 7.26
+          "bull_prob": 57.0,
+          "cum_edge_pct": 8.88
         },
         {
           "date": "2026-10-21",
           "close": 0.7029,
-          "bull_prob": 49.6,
-          "cum_edge_pct": 7.26
+          "bull_prob": 50.1,
+          "cum_edge_pct": 8.88
         },
         {
           "date": "2026-10-22",
           "close": 0.702,
-          "bull_prob": 49.9,
-          "cum_edge_pct": 7.26
+          "bull_prob": 49.4,
+          "cum_edge_pct": 8.88
         },
         {
           "date": "2026-10-26",
           "close": 0.703,
-          "bull_prob": 46.3,
-          "cum_edge_pct": 7.41
+          "bull_prob": 47.2,
+          "cum_edge_pct": 9.02
         },
         {
           "date": "2026-10-27",
           "close": 0.7019,
-          "bull_prob": 55.5,
-          "cum_edge_pct": 7.56
+          "bull_prob": 56.5,
+          "cum_edge_pct": 9.18
         },
         {
           "date": "2026-10-28",
           "close": 0.703,
-          "bull_prob": 47.9,
-          "cum_edge_pct": 7.17
+          "bull_prob": 48.8,
+          "cum_edge_pct": 9.18
         },
         {
           "date": "2026-10-29",
           "close": 0.7058,
-          "bull_prob": 49.3,
-          "cum_edge_pct": 7.17
+          "bull_prob": 50.0,
+          "cum_edge_pct": 9.18
         },
         {
           "date": "2026-10-30",
           "close": 0.7027,
-          "bull_prob": 51.2,
-          "cum_edge_pct": 7.17
+          "bull_prob": 52.0,
+          "cum_edge_pct": 9.21
         },
         {
           "date": "2026-11-02",
           "close": 0.7029,
-          "bull_prob": 44.9,
-          "cum_edge_pct": 7.58
+          "bull_prob": 44.8,
+          "cum_edge_pct": 9.62
         },
         {
           "date": "2026-11-03",
           "close": 0.7,
-          "bull_prob": 47.3,
-          "cum_edge_pct": 8.03
+          "bull_prob": 46.3,
+          "cum_edge_pct": 10.07
         },
         {
           "date": "2026-11-04",
           "close": 0.6968,
-          "bull_prob": 69.5,
-          "cum_edge_pct": 8.55
+          "bull_prob": 69.6,
+          "cum_edge_pct": 10.58
         },
         {
           "date": "2026-11-05",
           "close": 0.7004,
-          "bull_prob": 35.6,
-          "cum_edge_pct": 9.59
+          "bull_prob": 35.2,
+          "cum_edge_pct": 11.63
         },
         {
           "date": "2026-11-06",
           "close": 0.6931,
-          "bull_prob": 52.1,
-          "cum_edge_pct": 8.69
+          "bull_prob": 51.6,
+          "cum_edge_pct": 10.73
         },
         {
           "date": "2026-11-09",
           "close": 0.6869,
-          "bull_prob": 67.2,
-          "cum_edge_pct": 9.46
+          "bull_prob": 67.8,
+          "cum_edge_pct": 11.49
         },
         {
           "date": "2026-11-10",
           "close": 0.6921,
-          "bull_prob": 34.8,
-          "cum_edge_pct": 10.2
+          "bull_prob": 34.3,
+          "cum_edge_pct": 12.24
         },
         {
           "date": "2026-11-11",
           "close": 0.687,
-          "bull_prob": 52.6,
-          "cum_edge_pct": 9.81
+          "bull_prob": 52.3,
+          "cum_edge_pct": 11.85
         },
         {
           "date": "2026-11-12",
           "close": 0.6843,
-          "bull_prob": 41.3,
-          "cum_edge_pct": 10.33
+          "bull_prob": 40.0,
+          "cum_edge_pct": 12.37
         },
         {
           "date": "2026-11-13",
           "close": 0.6807,
-          "bull_prob": 41.2,
-          "cum_edge_pct": 10.74
+          "bull_prob": 40.3,
+          "cum_edge_pct": 12.78
         },
         {
           "date": "2026-11-16",
           "close": 0.6779,
-          "bull_prob": 34.3,
-          "cum_edge_pct": 11.36
+          "bull_prob": 33.1,
+          "cum_edge_pct": 13.4
         },
         {
           "date": "2026-11-17",
           "close": 0.6737,
-          "bull_prob": 49.1,
-          "cum_edge_pct": 11.36
+          "bull_prob": 48.8,
+          "cum_edge_pct": 13.4
         },
         {
           "date": "2026-11-18",
           "close": 0.674,
-          "bull_prob": 44.4,
-          "cum_edge_pct": 11.76
+          "bull_prob": 43.8,
+          "cum_edge_pct": 13.8
         },
         {
           "date": "2026-11-19",
           "close": 0.6713,
-          "bull_prob": 38.6,
-          "cum_edge_pct": 12.6
+          "bull_prob": 38.8,
+          "cum_edge_pct": 14.64
         },
         {
           "date": "2026-11-20",
           "close": 0.6656,
-          "bull_prob": 45.3,
-          "cum_edge_pct": 12.83
+          "bull_prob": 44.8,
+          "cum_edge_pct": 14.87
         },
         {
           "date": "2026-11-23",
           "close": 0.6641,
-          "bull_prob": 61.7,
-          "cum_edge_pct": 12.66
+          "bull_prob": 60.2,
+          "cum_edge_pct": 14.7
         },
         {
           "date": "2026-11-24",
           "close": 0.663,
-          "bull_prob": 52.2,
-          "cum_edge_pct": 12.73
+          "bull_prob": 52.7,
+          "cum_edge_pct": 14.76
         },
         {
           "date": "2026-11-25",
           "close": 0.6634,
-          "bull_prob": 48.7,
-          "cum_edge_pct": 12.73
+          "bull_prob": 49.4,
+          "cum_edge_pct": 14.76
         },
         {
           "date": "2026-11-26",
           "close": 0.6628,
-          "bull_prob": 56.9,
-          "cum_edge_pct": 12.85
+          "bull_prob": 57.5,
+          "cum_edge_pct": 14.89
         },
         {
           "date": "2026-11-27",
           "close": 0.6636,
-          "bull_prob": 55.1,
-          "cum_edge_pct": 13.03
+          "bull_prob": 55.7,
+          "cum_edge_pct": 15.06
         },
         {
           "date": "2026-11-30",
           "close": 0.6648,
-          "bull_prob": 50.6,
-          "cum_edge_pct": 13.03
+          "bull_prob": 50.9,
+          "cum_edge_pct": 15.06
         },
         {
           "date": "2026-12-01",
           "close": 0.6614,
-          "bull_prob": 56.1,
-          "cum_edge_pct": 13.17
+          "bull_prob": 55.8,
+          "cum_edge_pct": 15.2
         },
         {
           "date": "2026-12-02",
           "close": 0.6623,
-          "bull_prob": 51.3,
-          "cum_edge_pct": 13.17
+          "bull_prob": 50.5,
+          "cum_edge_pct": 15.2
         },
         {
           "date": "2026-12-03",
           "close": 0.6636,
-          "bull_prob": 39.3,
-          "cum_edge_pct": 13.4
+          "bull_prob": 39.1,
+          "cum_edge_pct": 15.43
         },
         {
           "date": "2026-12-04",
           "close": 0.662,
-          "bull_prob": 45.7,
-          "cum_edge_pct": 13.91
+          "bull_prob": 45.1,
+          "cum_edge_pct": 15.95
         },
         {
           "date": "2026-12-07",
           "close": 0.6586,
-          "bull_prob": 49.0,
-          "cum_edge_pct": 13.91
+          "bull_prob": 47.8,
+          "cum_edge_pct": 16.05
         },
         {
           "date": "2026-12-08",
           "close": 0.658,
-          "bull_prob": 53.4,
-          "cum_edge_pct": 13.87
+          "bull_prob": 53.0,
+          "cum_edge_pct": 16.0
         },
         {
           "date": "2026-12-09",
           "close": 0.6577,
-          "bull_prob": 62.7,
-          "cum_edge_pct": 14.23
+          "bull_prob": 63.1,
+          "cum_edge_pct": 16.36
         },
         {
           "date": "2026-12-10",
           "close": 0.6601,
-          "bull_prob": 36.4,
-          "cum_edge_pct": 15.87
+          "bull_prob": 37.1,
+          "cum_edge_pct": 18.0
         },
         {
           "date": "2026-12-11",
           "close": 0.6493,
-          "bull_prob": 64.5,
-          "cum_edge_pct": 16.34
+          "bull_prob": 65.3,
+          "cum_edge_pct": 18.47
         },
         {
           "date": "2026-12-14",
           "close": 0.6523,
-          "bull_prob": 48.4,
-          "cum_edge_pct": 17.41
+          "bull_prob": 47.5,
+          "cum_edge_pct": 19.54
         },
         {
           "date": "2026-12-15",
           "close": 0.6454,
-          "bull_prob": 57.2,
-          "cum_edge_pct": 17.04
+          "bull_prob": 56.3,
+          "cum_edge_pct": 19.17
         },
         {
           "date": "2026-12-16",
           "close": 0.643,
-          "bull_prob": 62.1,
-          "cum_edge_pct": 17.1
+          "bull_prob": 58.6,
+          "cum_edge_pct": 18.58
+        },
+        {
+          "date": "2026-12-17",
+          "close": 0.6392,
+          "bull_prob": 58.8,
+          "cum_edge_pct": 19.52
         }
       ],
       "quote": {
@@ -9093,69 +9100,69 @@
         "name": "Australian Dollar / US Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 0.6434,
-        "prev_close": 0.643,
-        "change_1d_pct": 0.059,
-        "last_date": "2026-12-17"
+        "price": 0.6452,
+        "prev_close": 0.6392,
+        "change_1d_pct": 0.937,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: BULLISH (55.0% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.67% (-5.0 bps 1D) with the 2s10s Treasury curve at +19 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (+2.10 \u03c3 divergence)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (50.4% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.71% (+4.0 bps 1D) with the 2s10s Treasury curve at +18 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+1.31)."
     },
     "USDCAD": {
       "symbol": "USDCAD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 48.7,
-      "bearish_prob_pct": 51.3,
-      "directional_confidence_pct": 51.3,
+      "bullish_prob_pct": 52.8,
+      "bearish_prob_pct": 47.2,
+      "directional_confidence_pct": 52.8,
       "submodels": {
-        "logistic_macro_pct": 44.1,
-        "gradient_boosting_pct": 53.0,
-        "random_forest_pct": 54.4,
-        "bond_pressure_index": -9.2,
+        "logistic_macro_pct": 52.4,
+        "gradient_boosting_pct": 53.2,
+        "random_forest_pct": 55.9,
+        "bond_pressure_index": 3.3,
         "coinglass_spot_index": null
       },
       "backtest": {
-        "train_samples": 2071,
+        "train_samples": 2072,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 56.2,
-        "high_conviction_winrate_pct": 60.5,
-        "high_conviction_signals": 276,
+        "oos_accuracy_pct": 56.4,
+        "high_conviction_winrate_pct": 59.5,
+        "high_conviction_signals": 274,
         "roc_auc": 0.588,
-        "walk_forward_cum_return_pct": 17.92,
-        "annualized_sharpe": 1.87
+        "walk_forward_cum_return_pct": 18.93,
+        "annualized_sharpe": 1.99
       },
       "drivers": [
         {
-          "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "-1.43 \u03c3 divergence",
-          "impact": -37.1
-        },
-        {
           "factor": "US High-Yield Credit Spread (OAS)",
-          "reading": "+0.0 bps (1D) | Z=+1.42",
-          "impact": 30.6
+          "reading": "+0.0 bps (1D) | Z=+1.31",
+          "impact": 21.8
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": -25.5
+          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
+          "impact": -7.2
         },
         {
           "factor": "US 10Y Real Yield (DFII10)",
-          "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
-          "impact": -6.7
+          "reading": "+0.0 bps (1D) / +2.0 bps (5D)",
+          "impact": 4.5
+        },
+        {
+          "factor": "Bond-vs-Price 5D Valuation Gap",
+          "reading": "+0.11 \u03c3 divergence",
+          "impact": 2.8
         },
         {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
-          "reading": "+0.00% (1D) / -0.03% (5D)",
-          "impact": -3.2
+          "reading": "+0.00% (1D) / +0.00% (5D)",
+          "impact": 0.0
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "USD_BROAD_ret_1d",
           "label": "Broad USD Index (DTWEXBGS) 1D %",
-          "weight_pct": 14.8,
+          "weight_pct": 14.7,
           "live_value": 0.0
         },
         {
@@ -9168,567 +9175,567 @@
           "feature_key": "VIX_z20",
           "label": "VIX Volatility 20D Z-Score",
           "weight_pct": 5.8,
-          "live_value": -0.06
+          "live_value": 0.14
         },
         {
           "feature_key": "CURVE_10Y3M_bps",
           "label": "US 10Y-3M Recession Spread",
           "weight_pct": 5.3,
-          "live_value": 56.0
+          "live_value": 62.0
         },
         {
           "feature_key": "SOV_DIFF_10Y_pct",
           "label": "US vs Foreign 10Y Sovereign Spread",
-          "weight_pct": 4.8,
-          "live_value": 1.12
+          "weight_pct": 4.7,
+          "live_value": 1.18
         },
         {
           "feature_key": "DFII5_chg_1d_bps",
           "label": "US 5Y Real Yield (TIPS) 1D \u0394",
-          "weight_pct": 4.4,
+          "weight_pct": 4.3,
           "live_value": 0.0
         }
       ],
       "recent_history": [
         {
-          "date": "2026-08-12",
-          "close": 1.3941,
-          "bull_prob": 47.7,
-          "cum_edge_pct": 0.1
-        },
-        {
           "date": "2026-08-13",
           "close": 1.3927,
-          "bull_prob": 49.8,
-          "cum_edge_pct": 0.1
+          "bull_prob": 49.6,
+          "cum_edge_pct": -0.0
         },
         {
           "date": "2026-08-16",
           "close": 1.3872,
-          "bull_prob": 52.5,
-          "cum_edge_pct": 0.08
+          "bull_prob": 52.3,
+          "cum_edge_pct": -0.02
         },
         {
           "date": "2026-08-17",
           "close": 1.387,
-          "bull_prob": 53.1,
-          "cum_edge_pct": 0.28
+          "bull_prob": 53.6,
+          "cum_edge_pct": 0.19
         },
         {
           "date": "2026-08-18",
           "close": 1.3898,
-          "bull_prob": 53.8,
-          "cum_edge_pct": -0.35
+          "bull_prob": 54.1,
+          "cum_edge_pct": -0.44
         },
         {
           "date": "2026-08-19",
           "close": 1.381,
-          "bull_prob": 41.4,
-          "cum_edge_pct": -0.14
+          "bull_prob": 41.0,
+          "cum_edge_pct": -0.23
         },
         {
           "date": "2026-08-20",
           "close": 1.3781,
-          "bull_prob": 53.2,
-          "cum_edge_pct": -0.05
+          "bull_prob": 52.9,
+          "cum_edge_pct": -0.15
         },
         {
           "date": "2026-08-23",
           "close": 1.3793,
-          "bull_prob": 47.4,
-          "cum_edge_pct": -0.4
+          "bull_prob": 47.7,
+          "cum_edge_pct": -0.5
         },
         {
           "date": "2026-08-24",
           "close": 1.3841,
-          "bull_prob": 55.1,
-          "cum_edge_pct": -0.43
+          "bull_prob": 55.7,
+          "cum_edge_pct": -0.53
         },
         {
           "date": "2026-08-25",
           "close": 1.3836,
           "bull_prob": 46.8,
-          "cum_edge_pct": -0.71
+          "cum_edge_pct": -0.81
         },
         {
           "date": "2026-08-26",
           "close": 1.3875,
-          "bull_prob": 53.9,
-          "cum_edge_pct": -0.88
+          "bull_prob": 53.5,
+          "cum_edge_pct": -0.98
         },
         {
           "date": "2026-08-27",
           "close": 1.3851,
-          "bull_prob": 50.6,
-          "cum_edge_pct": -0.88
+          "bull_prob": 51.0,
+          "cum_edge_pct": -0.98
         },
         {
           "date": "2026-08-30",
           "close": 1.3899,
-          "bull_prob": 59.8,
-          "cum_edge_pct": -1.23
+          "bull_prob": 59.7,
+          "cum_edge_pct": -1.33
         },
         {
           "date": "2026-08-31",
           "close": 1.3851,
-          "bull_prob": 58.5,
-          "cum_edge_pct": -0.92
+          "bull_prob": 58.1,
+          "cum_edge_pct": -1.02
         },
         {
           "date": "2026-09-01",
           "close": 1.3894,
-          "bull_prob": 66.8,
-          "cum_edge_pct": -1.27
+          "bull_prob": 65.7,
+          "cum_edge_pct": -1.37
         },
         {
           "date": "2026-09-02",
           "close": 1.3845,
-          "bull_prob": 53.5,
-          "cum_edge_pct": -1.67
+          "bull_prob": 54.2,
+          "cum_edge_pct": -1.77
         },
         {
           "date": "2026-09-03",
           "close": 1.3789,
-          "bull_prob": 46.4,
-          "cum_edge_pct": -1.99
+          "bull_prob": 45.9,
+          "cum_edge_pct": -2.09
         },
         {
           "date": "2026-09-06",
           "close": 1.3834,
-          "bull_prob": 48.7,
-          "cum_edge_pct": -1.99
+          "bull_prob": 48.8,
+          "cum_edge_pct": -2.09
         },
         {
           "date": "2026-09-07",
           "close": 1.3805,
-          "bull_prob": 55.7,
-          "cum_edge_pct": -2.19
+          "bull_prob": 55.9,
+          "cum_edge_pct": -2.29
         },
         {
           "date": "2026-09-08",
           "close": 1.3778,
-          "bull_prob": 52.8,
-          "cum_edge_pct": -1.99
+          "bull_prob": 52.7,
+          "cum_edge_pct": -2.09
         },
         {
           "date": "2026-09-09",
           "close": 1.3805,
-          "bull_prob": 55.3,
-          "cum_edge_pct": -1.77
+          "bull_prob": 55.1,
+          "cum_edge_pct": -1.87
         },
         {
           "date": "2026-09-10",
           "close": 1.3835,
-          "bull_prob": 66.7,
-          "cum_edge_pct": -1.54
+          "bull_prob": 66.5,
+          "cum_edge_pct": -1.64
         },
         {
           "date": "2026-09-13",
           "close": 1.3867,
-          "bull_prob": 57.7,
-          "cum_edge_pct": -1.31
+          "bull_prob": 57.2,
+          "cum_edge_pct": -1.4
         },
         {
           "date": "2026-09-14",
           "close": 1.39,
-          "bull_prob": 67.2,
-          "cum_edge_pct": -1.13
+          "bull_prob": 66.6,
+          "cum_edge_pct": -1.23
         },
         {
           "date": "2026-09-15",
           "close": 1.3924,
-          "bull_prob": 62.7,
-          "cum_edge_pct": -0.67
+          "bull_prob": 61.7,
+          "cum_edge_pct": -0.77
         },
         {
           "date": "2026-09-16",
           "close": 1.3988,
-          "bull_prob": 64.0,
-          "cum_edge_pct": -0.66
+          "bull_prob": 63.8,
+          "cum_edge_pct": -0.75
         },
         {
           "date": "2026-09-17",
           "close": 1.399,
-          "bull_prob": 53.1,
-          "cum_edge_pct": -0.63
+          "bull_prob": 52.9,
+          "cum_edge_pct": -0.73
         },
         {
           "date": "2026-09-20",
           "close": 1.3994,
-          "bull_prob": 58.0,
-          "cum_edge_pct": -0.35
+          "bull_prob": 58.3,
+          "cum_edge_pct": -0.45
         },
         {
           "date": "2026-09-21",
           "close": 1.4033,
-          "bull_prob": 47.5,
-          "cum_edge_pct": -0.59
+          "bull_prob": 47.1,
+          "cum_edge_pct": -0.68
         },
         {
           "date": "2026-09-22",
           "close": 1.4066,
-          "bull_prob": 53.0,
-          "cum_edge_pct": -0.31
+          "bull_prob": 52.8,
+          "cum_edge_pct": -0.41
         },
         {
           "date": "2026-09-23",
           "close": 1.4105,
-          "bull_prob": 65.9,
-          "cum_edge_pct": -0.02
+          "bull_prob": 65.5,
+          "cum_edge_pct": -0.11
         },
         {
           "date": "2026-09-24",
           "close": 1.4146,
-          "bull_prob": 64.4,
-          "cum_edge_pct": 0.04
+          "bull_prob": 64.2,
+          "cum_edge_pct": -0.05
         },
         {
           "date": "2026-09-27",
           "close": 1.4155,
-          "bull_prob": 46.8,
-          "cum_edge_pct": -0.11
+          "bull_prob": 45.4,
+          "cum_edge_pct": -0.21
         },
         {
           "date": "2026-09-28",
           "close": 1.4177,
-          "bull_prob": 66.0,
-          "cum_edge_pct": -0.01
+          "bull_prob": 65.9,
+          "cum_edge_pct": -0.11
         },
         {
           "date": "2026-09-29",
           "close": 1.4191,
-          "bull_prob": 58.4,
-          "cum_edge_pct": 0.3
+          "bull_prob": 58.0,
+          "cum_edge_pct": 0.2
         },
         {
           "date": "2026-09-30",
           "close": 1.4236,
-          "bull_prob": 52.1,
-          "cum_edge_pct": 0.19
+          "bull_prob": 51.5,
+          "cum_edge_pct": 0.2
         },
         {
           "date": "2026-10-01",
           "close": 1.422,
-          "bull_prob": 57.6,
-          "cum_edge_pct": 0.43
+          "bull_prob": 56.7,
+          "cum_edge_pct": 0.44
         },
         {
           "date": "2026-10-04",
           "close": 1.4254,
-          "bull_prob": 44.4,
-          "cum_edge_pct": 0.36
+          "bull_prob": 43.5,
+          "cum_edge_pct": 0.37
         },
         {
           "date": "2026-10-05",
           "close": 1.4264,
-          "bull_prob": 49.9,
-          "cum_edge_pct": 0.36
+          "bull_prob": 50.4,
+          "cum_edge_pct": 0.37
         },
         {
           "date": "2026-10-06",
           "close": 1.4212,
-          "bull_prob": 43.8,
-          "cum_edge_pct": 0.04
+          "bull_prob": 42.8,
+          "cum_edge_pct": 0.05
         },
         {
           "date": "2026-10-07",
           "close": 1.4258,
-          "bull_prob": 57.8,
-          "cum_edge_pct": -0.2
+          "bull_prob": 55.4,
+          "cum_edge_pct": -0.19
         },
         {
           "date": "2026-10-08",
           "close": 1.4224,
-          "bull_prob": 57.6,
-          "cum_edge_pct": 0.05
+          "bull_prob": 56.8,
+          "cum_edge_pct": 0.06
         },
         {
           "date": "2026-10-11",
           "close": 1.4259,
-          "bull_prob": 57.7,
-          "cum_edge_pct": 0.2
+          "bull_prob": 56.9,
+          "cum_edge_pct": 0.21
         },
         {
           "date": "2026-10-12",
           "close": 1.428,
-          "bull_prob": 55.9,
-          "cum_edge_pct": -0.25
+          "bull_prob": 54.6,
+          "cum_edge_pct": -0.24
         },
         {
           "date": "2026-10-13",
           "close": 1.4217,
-          "bull_prob": 54.3,
-          "cum_edge_pct": -0.28
+          "bull_prob": 53.8,
+          "cum_edge_pct": -0.27
         },
         {
           "date": "2026-10-14",
           "close": 1.4213,
-          "bull_prob": 67.8,
-          "cum_edge_pct": -0.41
+          "bull_prob": 67.6,
+          "cum_edge_pct": -0.4
         },
         {
           "date": "2026-10-15",
           "close": 1.4193,
-          "bull_prob": 48.0,
-          "cum_edge_pct": 0.11
+          "bull_prob": 48.1,
+          "cum_edge_pct": 0.12
         },
         {
           "date": "2026-10-18",
           "close": 1.4119,
-          "bull_prob": 58.6,
-          "cum_edge_pct": 0.01
+          "bull_prob": 58.8,
+          "cum_edge_pct": 0.02
         },
         {
           "date": "2026-10-19",
           "close": 1.4105,
-          "bull_prob": 58.5,
-          "cum_edge_pct": -0.27
+          "bull_prob": 58.4,
+          "cum_edge_pct": -0.25
         },
         {
           "date": "2026-10-20",
           "close": 1.4066,
-          "bull_prob": 54.0,
-          "cum_edge_pct": -0.44
+          "bull_prob": 53.7,
+          "cum_edge_pct": -0.43
         },
         {
           "date": "2026-10-21",
           "close": 1.4042,
-          "bull_prob": 58.4,
-          "cum_edge_pct": -0.72
+          "bull_prob": 57.8,
+          "cum_edge_pct": -0.71
         },
         {
           "date": "2026-10-22",
           "close": 1.4003,
-          "bull_prob": 58.0,
-          "cum_edge_pct": -0.65
+          "bull_prob": 58.3,
+          "cum_edge_pct": -0.64
         },
         {
           "date": "2026-10-26",
           "close": 1.4013,
-          "bull_prob": 56.9,
-          "cum_edge_pct": -0.65
+          "bull_prob": 56.4,
+          "cum_edge_pct": -0.64
         },
         {
           "date": "2026-10-27",
           "close": 1.4013,
-          "bull_prob": 52.6,
-          "cum_edge_pct": -0.38
+          "bull_prob": 52.1,
+          "cum_edge_pct": -0.37
         },
         {
           "date": "2026-10-28",
           "close": 1.405,
-          "bull_prob": 50.0,
-          "cum_edge_pct": -0.38
+          "bull_prob": 49.4,
+          "cum_edge_pct": -0.37
         },
         {
           "date": "2026-10-29",
           "close": 1.3987,
-          "bull_prob": 48.3,
-          "cum_edge_pct": -0.37
+          "bull_prob": 47.7,
+          "cum_edge_pct": -0.36
         },
         {
           "date": "2026-10-30",
           "close": 1.3986,
-          "bull_prob": 54.5,
-          "cum_edge_pct": -0.49
+          "bull_prob": 55.0,
+          "cum_edge_pct": -0.48
         },
         {
           "date": "2026-11-02",
           "close": 1.397,
-          "bull_prob": 56.9,
-          "cum_edge_pct": -0.4
+          "bull_prob": 56.5,
+          "cum_edge_pct": -0.39
         },
         {
           "date": "2026-11-03",
           "close": 1.3983,
-          "bull_prob": 58.5,
-          "cum_edge_pct": -0.24
+          "bull_prob": 58.1,
+          "cum_edge_pct": -0.23
         },
         {
           "date": "2026-11-04",
           "close": 1.4005,
           "bull_prob": 41.5,
-          "cum_edge_pct": -0.01
+          "cum_edge_pct": 0.0
         },
         {
           "date": "2026-11-05",
           "close": 1.3972,
           "bull_prob": 63.4,
-          "cum_edge_pct": 0.32
+          "cum_edge_pct": 0.33
         },
         {
           "date": "2026-11-06",
           "close": 1.4017,
-          "bull_prob": 59.7,
-          "cum_edge_pct": 1.04
+          "bull_prob": 59.2,
+          "cum_edge_pct": 1.05
         },
         {
           "date": "2026-11-09",
           "close": 1.4119,
-          "bull_prob": 43.8,
-          "cum_edge_pct": 1.04
+          "bull_prob": 43.5,
+          "cum_edge_pct": 1.05
         },
         {
           "date": "2026-11-10",
           "close": 1.4119,
-          "bull_prob": 61.0,
-          "cum_edge_pct": 1.52
+          "bull_prob": 61.4,
+          "cum_edge_pct": 1.53
         },
         {
           "date": "2026-11-11",
           "close": 1.4186,
-          "bull_prob": 50.5,
-          "cum_edge_pct": 1.52
+          "bull_prob": 50.3,
+          "cum_edge_pct": 1.53
         },
         {
           "date": "2026-11-12",
           "close": 1.4248,
-          "bull_prob": 64.6,
-          "cum_edge_pct": 1.61
+          "bull_prob": 64.3,
+          "cum_edge_pct": 1.62
         },
         {
           "date": "2026-11-13",
           "close": 1.4261,
-          "bull_prob": 63.9,
-          "cum_edge_pct": 1.66
+          "bull_prob": 64.0,
+          "cum_edge_pct": 1.67
         },
         {
           "date": "2026-11-16",
           "close": 1.4269,
-          "bull_prob": 70.9,
-          "cum_edge_pct": 1.86
+          "bull_prob": 70.5,
+          "cum_edge_pct": 1.87
         },
         {
           "date": "2026-11-17",
           "close": 1.4297,
-          "bull_prob": 54.8,
-          "cum_edge_pct": 1.87
+          "bull_prob": 54.6,
+          "cum_edge_pct": 1.89
         },
         {
           "date": "2026-11-18",
           "close": 1.4299,
-          "bull_prob": 63.6,
-          "cum_edge_pct": 2.1
+          "bull_prob": 63.5,
+          "cum_edge_pct": 2.11
         },
         {
           "date": "2026-11-19",
           "close": 1.4331,
-          "bull_prob": 62.4,
-          "cum_edge_pct": 2.19
+          "bull_prob": 62.5,
+          "cum_edge_pct": 2.2
         },
         {
           "date": "2026-11-20",
           "close": 1.4344,
-          "bull_prob": 58.3,
-          "cum_edge_pct": 2.15
+          "bull_prob": 58.4,
+          "cum_edge_pct": 2.16
         },
         {
           "date": "2026-11-23",
           "close": 1.4339,
-          "bull_prob": 51.8,
-          "cum_edge_pct": 2.34
+          "bull_prob": 51.5,
+          "cum_edge_pct": 2.16
         },
         {
           "date": "2026-11-24",
           "close": 1.4365,
-          "bull_prob": 50.4,
-          "cum_edge_pct": 2.34
+          "bull_prob": 50.2,
+          "cum_edge_pct": 2.16
         },
         {
           "date": "2026-11-25",
           "close": 1.4273,
-          "bull_prob": 57.2,
-          "cum_edge_pct": 1.94
+          "bull_prob": 56.4,
+          "cum_edge_pct": 1.76
         },
         {
           "date": "2026-11-26",
           "close": 1.4216,
-          "bull_prob": 54.3,
-          "cum_edge_pct": 2.14
+          "bull_prob": 53.6,
+          "cum_edge_pct": 1.97
         },
         {
           "date": "2026-11-27",
           "close": 1.4245,
-          "bull_prob": 55.7,
-          "cum_edge_pct": 2.2
+          "bull_prob": 55.2,
+          "cum_edge_pct": 2.02
         },
         {
           "date": "2026-11-30",
           "close": 1.4253,
-          "bull_prob": 58.4,
-          "cum_edge_pct": 2.4
+          "bull_prob": 57.9,
+          "cum_edge_pct": 2.22
         },
         {
           "date": "2026-12-01",
           "close": 1.4281,
-          "bull_prob": 58.9,
-          "cum_edge_pct": 2.34
+          "bull_prob": 58.3,
+          "cum_edge_pct": 2.17
         },
         {
           "date": "2026-12-02",
           "close": 1.4273,
-          "bull_prob": 61.4,
-          "cum_edge_pct": 2.05
+          "bull_prob": 60.6,
+          "cum_edge_pct": 1.88
         },
         {
           "date": "2026-12-03",
           "close": 1.4232,
-          "bull_prob": 67.6,
-          "cum_edge_pct": 2.34
+          "bull_prob": 66.7,
+          "cum_edge_pct": 2.17
         },
         {
           "date": "2026-12-04",
           "close": 1.4273,
-          "bull_prob": 60.7,
-          "cum_edge_pct": 2.04
+          "bull_prob": 60.4,
+          "cum_edge_pct": 1.86
         },
         {
           "date": "2026-12-07",
           "close": 1.423,
-          "bull_prob": 64.9,
-          "cum_edge_pct": 2.18
+          "bull_prob": 64.2,
+          "cum_edge_pct": 2.01
         },
         {
           "date": "2026-12-08",
           "close": 1.4251,
-          "bull_prob": 55.3,
-          "cum_edge_pct": 2.16
+          "bull_prob": 54.9,
+          "cum_edge_pct": 1.99
         },
         {
           "date": "2026-12-09",
           "close": 1.4247,
-          "bull_prob": 46.3,
-          "cum_edge_pct": 1.86
+          "bull_prob": 46.2,
+          "cum_edge_pct": 1.69
         },
         {
           "date": "2026-12-10",
           "close": 1.4289,
-          "bull_prob": 60.9,
-          "cum_edge_pct": 2.69
+          "bull_prob": 61.0,
+          "cum_edge_pct": 2.51
         },
         {
           "date": "2026-12-11",
           "close": 1.4407,
-          "bull_prob": 42.6,
-          "cum_edge_pct": 2.87
+          "bull_prob": 42.3,
+          "cum_edge_pct": 2.7
         },
         {
           "date": "2026-12-14",
           "close": 1.438,
-          "bull_prob": 54.7,
-          "cum_edge_pct": 3.2
+          "bull_prob": 54.3,
+          "cum_edge_pct": 3.03
         },
         {
           "date": "2026-12-15",
           "close": 1.4427,
-          "bull_prob": 49.9,
-          "cum_edge_pct": 3.2
+          "bull_prob": 49.6,
+          "cum_edge_pct": 3.03
         },
         {
           "date": "2026-12-16",
           "close": 1.4424,
-          "bull_prob": 48.0,
-          "cum_edge_pct": 3.05
+          "bull_prob": 49.4,
+          "cum_edge_pct": 3.03
+        },
+        {
+          "date": "2026-12-17",
+          "close": 1.4481,
+          "bull_prob": 46.9,
+          "cum_edge_pct": 3.33
         }
       ],
       "quote": {
@@ -9736,642 +9743,642 @@
         "name": "US Dollar / Canadian Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 1.4446,
-        "prev_close": 1.4424,
-        "change_1d_pct": 0.156,
-        "last_date": "2026-12-17"
+        "price": 1.4437,
+        "prev_close": 1.4481,
+        "change_1d_pct": -0.302,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (51.3% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.67% (-5.0 bps 1D) with the 2s10s Treasury curve at +19 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (-1.43 \u03c3 divergence)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (52.8% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.71% (+4.0 bps 1D) with the 2s10s Treasury curve at +18 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+1.31)."
     },
     "NZDUSD": {
       "symbol": "NZDUSD",
-      "daily_bias": "BULLISH",
-      "conviction": "MODERATE CONVICTION",
-      "bullish_prob_pct": 55.6,
-      "bearish_prob_pct": 44.4,
-      "directional_confidence_pct": 55.6,
+      "daily_bias": "NEUTRAL",
+      "conviction": "NEUTRAL / RANGE",
+      "bullish_prob_pct": 48.4,
+      "bearish_prob_pct": 51.6,
+      "directional_confidence_pct": 51.6,
       "submodels": {
-        "logistic_macro_pct": 64.0,
-        "gradient_boosting_pct": 52.8,
-        "random_forest_pct": 50.0,
-        "bond_pressure_index": 10.0,
+        "logistic_macro_pct": 52.2,
+        "gradient_boosting_pct": 45.7,
+        "random_forest_pct": 47.5,
+        "bond_pressure_index": -6.1,
         "coinglass_spot_index": null
       },
       "backtest": {
-        "train_samples": 2071,
+        "train_samples": 2072,
         "oos_test_days": 500,
-        "oos_accuracy_pct": 58.8,
-        "high_conviction_winrate_pct": 61.0,
-        "high_conviction_signals": 259,
-        "roc_auc": 0.627,
-        "walk_forward_cum_return_pct": 42.55,
-        "annualized_sharpe": 2.49
+        "oos_accuracy_pct": 59.0,
+        "high_conviction_winrate_pct": 60.9,
+        "high_conviction_signals": 258,
+        "roc_auc": 0.625,
+        "walk_forward_cum_return_pct": 42.69,
+        "annualized_sharpe": 2.55
       },
       "drivers": [
         {
-          "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+2.05 \u03c3 divergence",
-          "impact": 53.2
+          "factor": "US High-Yield Credit Spread (OAS)",
+          "reading": "+0.0 bps (1D) | Z=+1.31",
+          "impact": -27.7
         },
         {
-          "factor": "US High-Yield Credit Spread (OAS)",
-          "reading": "+0.0 bps (1D) | Z=+1.42",
-          "impact": -38.8
+          "factor": "Bond-vs-Price 5D Valuation Gap",
+          "reading": "-0.69 \u03c3 divergence",
+          "impact": -17.8
         },
         {
           "factor": "US 2Y Fed Policy Yield (DGS2)",
-          "reading": "+0.0 bps (1D) / -11.0 bps (5D)",
-          "impact": 25.5
-        },
-        {
-          "factor": "US 10Y Real Yield (DFII10)",
           "reading": "+0.0 bps (1D) / -3.0 bps (5D)",
           "impact": 7.2
         },
         {
+          "factor": "US 10Y Real Yield (DFII10)",
+          "reading": "+0.0 bps (1D) / +2.0 bps (5D)",
+          "impact": -4.8
+        },
+        {
           "factor": "Broad USD Liquidity Index (DTWEXBGS)",
-          "reading": "+0.00% (1D) / -0.03% (5D)",
-          "impact": 3.2
+          "reading": "+0.00% (1D) / +0.00% (5D)",
+          "impact": -0.0
         }
       ],
       "ml_feature_weights": [
         {
           "feature_key": "USD_BROAD_ret_1d",
           "label": "Broad USD Index (DTWEXBGS) 1D %",
-          "weight_pct": 14.8,
+          "weight_pct": 14.7,
           "live_value": 0.0
         },
         {
           "feature_key": "VIX_chg_1d",
           "label": "VIX Volatility 1D \u0394",
-          "weight_pct": 7.1,
+          "weight_pct": 7.2,
           "live_value": 0.0
         },
         {
           "feature_key": "CURVE_10Y3M_bps",
           "label": "US 10Y-3M Recession Spread",
-          "weight_pct": 7.1,
-          "live_value": 56.0
+          "weight_pct": 7.0,
+          "live_value": 62.0
         },
         {
           "feature_key": "T10Y2Y_level_bps",
           "label": "US 2s10s Yield Curve Level",
-          "weight_pct": 5.0,
-          "live_value": 19.0
+          "weight_pct": 5.1,
+          "live_value": 18.0
         },
         {
           "feature_key": "USD_BROAD_ret_5d",
           "label": "Broad USD Index (DTWEXBGS) 5D %",
-          "weight_pct": 4.2,
-          "live_value": -0.03
+          "weight_pct": 4.4,
+          "live_value": 0.0
         },
         {
           "feature_key": "ASSET_ret_1d",
           "label": "Asset 1D Price Momentum",
-          "weight_pct": 4.1,
-          "live_value": -0.59
+          "weight_pct": 4.0,
+          "live_value": 0.61
         }
       ],
       "recent_history": [
         {
-          "date": "2026-08-12",
-          "close": 0.5861,
-          "bull_prob": 55.3,
-          "cum_edge_pct": -0.11
-        },
-        {
           "date": "2026-08-13",
           "close": 0.5854,
-          "bull_prob": 55.7,
-          "cum_edge_pct": 0.51
+          "bull_prob": 56.0,
+          "cum_edge_pct": 0.62
         },
         {
           "date": "2026-08-16",
           "close": 0.5891,
-          "bull_prob": 53.4,
-          "cum_edge_pct": 0.76
+          "bull_prob": 53.8,
+          "cum_edge_pct": 0.88
         },
         {
           "date": "2026-08-17",
           "close": 0.5906,
-          "bull_prob": 45.8,
-          "cum_edge_pct": 1.32
+          "bull_prob": 46.0,
+          "cum_edge_pct": 1.44
         },
         {
           "date": "2026-08-18",
           "close": 0.5873,
-          "bull_prob": 47.5,
-          "cum_edge_pct": 0.25
+          "bull_prob": 47.6,
+          "cum_edge_pct": 0.36
         },
         {
           "date": "2026-08-19",
           "close": 0.5936,
-          "bull_prob": 62.1,
-          "cum_edge_pct": 0.56
+          "bull_prob": 61.6,
+          "cum_edge_pct": 0.67
         },
         {
           "date": "2026-08-20",
           "close": 0.5954,
-          "bull_prob": 48.1,
-          "cum_edge_pct": 0.16
+          "bull_prob": 47.1,
+          "cum_edge_pct": 0.28
         },
         {
           "date": "2026-08-23",
           "close": 0.5978,
-          "bull_prob": 50.6,
-          "cum_edge_pct": 0.16
+          "bull_prob": 49.7,
+          "cum_edge_pct": 0.28
         },
         {
           "date": "2026-08-24",
           "close": 0.5966,
-          "bull_prob": 46.0,
-          "cum_edge_pct": -0.0
+          "bull_prob": 44.7,
+          "cum_edge_pct": 0.11
         },
         {
           "date": "2026-08-25",
           "close": 0.5976,
-          "bull_prob": 54.0,
-          "cum_edge_pct": -0.47
+          "bull_prob": 53.5,
+          "cum_edge_pct": -0.35
         },
         {
           "date": "2026-08-26",
           "close": 0.5948,
-          "bull_prob": 46.4,
-          "cum_edge_pct": -0.57
+          "bull_prob": 46.6,
+          "cum_edge_pct": -0.46
         },
         {
           "date": "2026-08-27",
           "close": 0.5955,
           "bull_prob": 50.7,
-          "cum_edge_pct": -0.57
+          "cum_edge_pct": -0.46
         },
         {
           "date": "2026-08-30",
           "close": 0.592,
-          "bull_prob": 38.8,
-          "cum_edge_pct": -0.61
+          "bull_prob": 38.9,
+          "cum_edge_pct": -0.5
         },
         {
           "date": "2026-08-31",
           "close": 0.5922,
-          "bull_prob": 46.0,
-          "cum_edge_pct": -0.16
+          "bull_prob": 45.8,
+          "cum_edge_pct": -0.05
         },
         {
           "date": "2026-09-01",
           "close": 0.5896,
-          "bull_prob": 41.2,
-          "cum_edge_pct": 0.59
+          "bull_prob": 40.8,
+          "cum_edge_pct": 0.71
         },
         {
           "date": "2026-09-02",
           "close": 0.5851,
-          "bull_prob": 52.1,
-          "cum_edge_pct": 1.18
+          "bull_prob": 52.0,
+          "cum_edge_pct": 1.29
         },
         {
           "date": "2026-09-03",
           "close": 0.5886,
           "bull_prob": 57.9,
-          "cum_edge_pct": 1.14
+          "cum_edge_pct": 1.25
         },
         {
           "date": "2026-09-06",
           "close": 0.5883,
-          "bull_prob": 50.0,
-          "cum_edge_pct": 1.14
+          "bull_prob": 50.1,
+          "cum_edge_pct": 1.25
         },
         {
           "date": "2026-09-07",
           "close": 0.5883,
-          "bull_prob": 49.7,
-          "cum_edge_pct": 1.14
+          "bull_prob": 49.8,
+          "cum_edge_pct": 1.25
         },
         {
           "date": "2026-09-08",
           "close": 0.5859,
-          "bull_prob": 55.0,
-          "cum_edge_pct": 0.9
+          "bull_prob": 55.4,
+          "cum_edge_pct": 1.01
         },
         {
           "date": "2026-09-09",
           "close": 0.5845,
-          "bull_prob": 48.4,
-          "cum_edge_pct": 1.57
+          "bull_prob": 48.2,
+          "cum_edge_pct": 1.68
         },
         {
           "date": "2026-09-10",
           "close": 0.5806,
-          "bull_prob": 41.2,
-          "cum_edge_pct": 1.46
+          "bull_prob": 41.4,
+          "cum_edge_pct": 1.57
         },
         {
           "date": "2026-09-13",
           "close": 0.5812,
-          "bull_prob": 45.3,
-          "cum_edge_pct": 2.03
+          "bull_prob": 45.9,
+          "cum_edge_pct": 2.15
         },
         {
           "date": "2026-09-14",
           "close": 0.5779,
-          "bull_prob": 40.4,
-          "cum_edge_pct": 2.51
+          "bull_prob": 40.3,
+          "cum_edge_pct": 2.62
         },
         {
           "date": "2026-09-15",
           "close": 0.5751,
-          "bull_prob": 42.4,
-          "cum_edge_pct": 3.05
+          "bull_prob": 42.3,
+          "cum_edge_pct": 3.17
         },
         {
           "date": "2026-09-16",
           "close": 0.572,
-          "bull_prob": 44.2,
-          "cum_edge_pct": 2.91
+          "bull_prob": 44.9,
+          "cum_edge_pct": 3.02
         },
         {
           "date": "2026-09-17",
           "close": 0.5728,
-          "bull_prob": 50.2,
-          "cum_edge_pct": 2.91
+          "bull_prob": 50.6,
+          "cum_edge_pct": 3.02
         },
         {
           "date": "2026-09-20",
           "close": 0.5723,
-          "bull_prob": 43.3,
-          "cum_edge_pct": 3.11
+          "bull_prob": 43.0,
+          "cum_edge_pct": 3.22
         },
         {
           "date": "2026-09-21",
           "close": 0.5712,
-          "bull_prob": 55.1,
-          "cum_edge_pct": 3.33
+          "bull_prob": 54.6,
+          "cum_edge_pct": 3.45
         },
         {
           "date": "2026-09-22",
           "close": 0.5724,
-          "bull_prob": 46.8,
-          "cum_edge_pct": 4.21
+          "bull_prob": 47.1,
+          "cum_edge_pct": 4.32
         },
         {
           "date": "2026-09-23",
           "close": 0.5674,
-          "bull_prob": 37.2,
-          "cum_edge_pct": 4.52
+          "bull_prob": 37.0,
+          "cum_edge_pct": 4.63
         },
         {
           "date": "2026-09-24",
           "close": 0.5657,
-          "bull_prob": 38.8,
-          "cum_edge_pct": 4.61
+          "bull_prob": 38.6,
+          "cum_edge_pct": 4.73
         },
         {
           "date": "2026-09-27",
           "close": 0.5651,
-          "bull_prob": 56.6,
-          "cum_edge_pct": 4.83
+          "bull_prob": 56.5,
+          "cum_edge_pct": 4.94
         },
         {
           "date": "2026-09-28",
           "close": 0.5664,
-          "bull_prob": 36.3,
-          "cum_edge_pct": 5.23
+          "bull_prob": 36.5,
+          "cum_edge_pct": 5.34
         },
         {
           "date": "2026-09-29",
           "close": 0.5641,
-          "bull_prob": 43.1,
-          "cum_edge_pct": 5.33
+          "bull_prob": 43.4,
+          "cum_edge_pct": 5.45
         },
         {
           "date": "2026-09-30",
           "close": 0.5635,
-          "bull_prob": 49.2,
-          "cum_edge_pct": 5.33
+          "bull_prob": 49.1,
+          "cum_edge_pct": 5.45
         },
         {
           "date": "2026-10-01",
           "close": 0.5602,
-          "bull_prob": 47.7,
-          "cum_edge_pct": 5.06
+          "bull_prob": 47.5,
+          "cum_edge_pct": 5.17
         },
         {
           "date": "2026-10-04",
           "close": 0.5617,
-          "bull_prob": 58.4,
-          "cum_edge_pct": 4.72
+          "bull_prob": 58.6,
+          "cum_edge_pct": 4.84
         },
         {
           "date": "2026-10-05",
           "close": 0.5599,
           "bull_prob": 53.0,
-          "cum_edge_pct": 5.18
+          "cum_edge_pct": 5.29
         },
         {
           "date": "2026-10-06",
           "close": 0.5624,
-          "bull_prob": 65.2,
-          "cum_edge_pct": 4.77
+          "bull_prob": 65.6,
+          "cum_edge_pct": 4.89
         },
         {
           "date": "2026-10-07",
           "close": 0.5601,
-          "bull_prob": 48.6,
-          "cum_edge_pct": 4.77
+          "bull_prob": 49.9,
+          "cum_edge_pct": 4.89
         },
         {
           "date": "2026-10-08",
           "close": 0.5605,
-          "bull_prob": 49.5,
-          "cum_edge_pct": 4.77
+          "bull_prob": 49.9,
+          "cum_edge_pct": 4.89
         },
         {
           "date": "2026-10-11",
           "close": 0.5615,
-          "bull_prob": 45.2,
-          "cum_edge_pct": 5.28
+          "bull_prob": 45.9,
+          "cum_edge_pct": 5.39
         },
         {
           "date": "2026-10-12",
           "close": 0.5587,
-          "bull_prob": 50.1,
-          "cum_edge_pct": 5.28
+          "bull_prob": 50.8,
+          "cum_edge_pct": 5.39
         },
         {
           "date": "2026-10-13",
           "close": 0.5614,
-          "bull_prob": 49.6,
-          "cum_edge_pct": 5.28
+          "bull_prob": 50.0,
+          "cum_edge_pct": 5.39
         },
         {
           "date": "2026-10-14",
           "close": 0.561,
-          "bull_prob": 36.9,
-          "cum_edge_pct": 5.08
+          "bull_prob": 37.2,
+          "cum_edge_pct": 5.19
         },
         {
           "date": "2026-10-15",
           "close": 0.5621,
           "bull_prob": 61.8,
-          "cum_edge_pct": 5.75
+          "cum_edge_pct": 5.86
         },
         {
           "date": "2026-10-18",
           "close": 0.5659,
-          "bull_prob": 49.7,
-          "cum_edge_pct": 5.75
+          "bull_prob": 49.8,
+          "cum_edge_pct": 5.86
         },
         {
           "date": "2026-10-19",
           "close": 0.5666,
-          "bull_prob": 50.2,
-          "cum_edge_pct": 5.75
+          "bull_prob": 50.0,
+          "cum_edge_pct": 5.86
         },
         {
           "date": "2026-10-20",
           "close": 0.5678,
-          "bull_prob": 54.9,
-          "cum_edge_pct": 6.23
+          "bull_prob": 54.5,
+          "cum_edge_pct": 6.34
         },
         {
           "date": "2026-10-21",
           "close": 0.5705,
-          "bull_prob": 47.7,
-          "cum_edge_pct": 6.58
+          "bull_prob": 48.0,
+          "cum_edge_pct": 6.69
         },
         {
           "date": "2026-10-22",
           "close": 0.5685,
-          "bull_prob": 57.6,
-          "cum_edge_pct": 6.88
+          "bull_prob": 57.4,
+          "cum_edge_pct": 6.99
         },
         {
           "date": "2026-10-26",
           "close": 0.5702,
-          "bull_prob": 51.2,
-          "cum_edge_pct": 6.88
+          "bull_prob": 51.6,
+          "cum_edge_pct": 6.75
         },
         {
           "date": "2026-10-27",
           "close": 0.5688,
-          "bull_prob": 57.5,
-          "cum_edge_pct": 6.74
+          "bull_prob": 57.1,
+          "cum_edge_pct": 6.61
         },
         {
           "date": "2026-10-28",
           "close": 0.568,
-          "bull_prob": 55.5,
-          "cum_edge_pct": 5.84
+          "bull_prob": 55.2,
+          "cum_edge_pct": 5.71
         },
         {
           "date": "2026-10-29",
           "close": 0.5629,
-          "bull_prob": 62.4,
-          "cum_edge_pct": 5.89
+          "bull_prob": 62.3,
+          "cum_edge_pct": 5.76
         },
         {
           "date": "2026-10-30",
           "close": 0.5632,
-          "bull_prob": 54.9,
-          "cum_edge_pct": 5.76
+          "bull_prob": 54.8,
+          "cum_edge_pct": 5.64
         },
         {
           "date": "2026-11-02",
           "close": 0.5625,
-          "bull_prob": 56.9,
-          "cum_edge_pct": 5.66
+          "bull_prob": 57.1,
+          "cum_edge_pct": 5.53
         },
         {
           "date": "2026-11-03",
           "close": 0.5619,
-          "bull_prob": 47.5,
-          "cum_edge_pct": 6.12
+          "bull_prob": 47.6,
+          "cum_edge_pct": 6.0
         },
         {
           "date": "2026-11-04",
           "close": 0.5593,
-          "bull_prob": 67.5,
-          "cum_edge_pct": 6.68
+          "bull_prob": 67.2,
+          "cum_edge_pct": 6.55
         },
         {
           "date": "2026-11-05",
           "close": 0.5624,
-          "bull_prob": 43.4,
-          "cum_edge_pct": 7.2
+          "bull_prob": 43.2,
+          "cum_edge_pct": 7.07
         },
         {
           "date": "2026-11-06",
           "close": 0.5596,
-          "bull_prob": 50.7,
-          "cum_edge_pct": 7.2
+          "bull_prob": 51.0,
+          "cum_edge_pct": 7.07
         },
         {
           "date": "2026-11-09",
           "close": 0.5558,
-          "bull_prob": 59.4,
-          "cum_edge_pct": 8.58
+          "bull_prob": 59.2,
+          "cum_edge_pct": 8.45
         },
         {
           "date": "2026-11-10",
           "close": 0.5635,
-          "bull_prob": 34.3,
-          "cum_edge_pct": 9.08
+          "bull_prob": 34.5,
+          "cum_edge_pct": 8.95
         },
         {
           "date": "2026-11-11",
           "close": 0.5607,
-          "bull_prob": 46.8,
-          "cum_edge_pct": 9.85
+          "bull_prob": 46.9,
+          "cum_edge_pct": 9.72
         },
         {
           "date": "2026-11-12",
           "close": 0.5564,
-          "bull_prob": 38.0,
-          "cum_edge_pct": 10.19
+          "bull_prob": 38.1,
+          "cum_edge_pct": 10.06
         },
         {
           "date": "2026-11-13",
           "close": 0.5545,
-          "bull_prob": 38.1,
-          "cum_edge_pct": 10.48
+          "bull_prob": 38.0,
+          "cum_edge_pct": 10.36
         },
         {
           "date": "2026-11-16",
           "close": 0.5528,
-          "bull_prob": 32.0,
-          "cum_edge_pct": 10.98
+          "bull_prob": 32.1,
+          "cum_edge_pct": 10.85
         },
         {
           "date": "2026-11-17",
           "close": 0.5501,
-          "bull_prob": 51.1,
-          "cum_edge_pct": 10.98
+          "bull_prob": 51.6,
+          "cum_edge_pct": 10.8
         },
         {
           "date": "2026-11-18",
           "close": 0.5498,
           "bull_prob": 43.4,
-          "cum_edge_pct": 11.15
+          "cum_edge_pct": 10.97
         },
         {
           "date": "2026-11-19",
           "close": 0.5489,
-          "bull_prob": 40.5,
-          "cum_edge_pct": 11.28
+          "bull_prob": 40.9,
+          "cum_edge_pct": 11.1
         },
         {
           "date": "2026-11-20",
           "close": 0.5481,
-          "bull_prob": 47.4,
-          "cum_edge_pct": 11.38
+          "bull_prob": 46.9,
+          "cum_edge_pct": 11.19
         },
         {
           "date": "2026-11-23",
           "close": 0.5476,
-          "bull_prob": 58.0,
-          "cum_edge_pct": 10.91
+          "bull_prob": 58.1,
+          "cum_edge_pct": 10.72
         },
         {
           "date": "2026-11-24",
           "close": 0.5451,
-          "bull_prob": 51.9,
-          "cum_edge_pct": 11.4
+          "bull_prob": 52.5,
+          "cum_edge_pct": 11.22
         },
         {
           "date": "2026-11-25",
           "close": 0.5477,
-          "bull_prob": 50.2,
-          "cum_edge_pct": 11.4
+          "bull_prob": 49.4,
+          "cum_edge_pct": 11.22
         },
         {
           "date": "2026-11-26",
           "close": 0.5486,
-          "bull_prob": 53.2,
-          "cum_edge_pct": 11.13
+          "bull_prob": 52.7,
+          "cum_edge_pct": 10.95
         },
         {
           "date": "2026-11-27",
           "close": 0.5471,
-          "bull_prob": 52.2,
-          "cum_edge_pct": 10.97
+          "bull_prob": 52.4,
+          "cum_edge_pct": 10.79
         },
         {
           "date": "2026-11-30",
           "close": 0.5462,
-          "bull_prob": 50.5,
-          "cum_edge_pct": 10.97
+          "bull_prob": 50.6,
+          "cum_edge_pct": 10.79
         },
         {
           "date": "2026-12-01",
           "close": 0.5428,
-          "bull_prob": 51.4,
-          "cum_edge_pct": 10.97
+          "bull_prob": 51.5,
+          "cum_edge_pct": 10.79
         },
         {
           "date": "2026-12-02",
           "close": 0.5415,
-          "bull_prob": 48.8,
-          "cum_edge_pct": 10.97
+          "bull_prob": 48.9,
+          "cum_edge_pct": 10.79
         },
         {
           "date": "2026-12-03",
           "close": 0.5431,
-          "bull_prob": 40.0,
-          "cum_edge_pct": 11.74
+          "bull_prob": 40.6,
+          "cum_edge_pct": 11.56
         },
         {
           "date": "2026-12-04",
           "close": 0.5389,
-          "bull_prob": 47.0,
-          "cum_edge_pct": 11.94
+          "bull_prob": 47.3,
+          "cum_edge_pct": 11.76
         },
         {
           "date": "2026-12-07",
           "close": 0.5378,
-          "bull_prob": 44.5,
-          "cum_edge_pct": 11.55
+          "bull_prob": 44.2,
+          "cum_edge_pct": 11.37
         },
         {
           "date": "2026-12-08",
           "close": 0.5399,
-          "bull_prob": 44.8,
-          "cum_edge_pct": 11.3
+          "bull_prob": 45.8,
+          "cum_edge_pct": 11.11
         },
         {
           "date": "2026-12-09",
           "close": 0.5413,
           "bull_prob": 57.3,
-          "cum_edge_pct": 11.76
+          "cum_edge_pct": 11.58
         },
         {
           "date": "2026-12-10",
           "close": 0.5438,
-          "bull_prob": 36.0,
-          "cum_edge_pct": 13.4
+          "bull_prob": 36.2,
+          "cum_edge_pct": 13.22
         },
         {
           "date": "2026-12-11",
           "close": 0.5349,
-          "bull_prob": 59.7,
-          "cum_edge_pct": 14.13
+          "bull_prob": 59.2,
+          "cum_edge_pct": 13.94
         },
         {
           "date": "2026-12-14",
           "close": 0.5388,
-          "bull_prob": 47.5,
-          "cum_edge_pct": 14.85
+          "bull_prob": 47.1,
+          "cum_edge_pct": 14.67
         },
         {
           "date": "2026-12-15",
           "close": 0.5349,
           "bull_prob": 53.8,
-          "cum_edge_pct": 15.07
+          "cum_edge_pct": 14.89
         },
         {
           "date": "2026-12-16",
           "close": 0.5361,
-          "bull_prob": 53.7,
-          "cum_edge_pct": 14.48
+          "bull_prob": 49.5,
+          "cum_edge_pct": 14.89
+        },
+        {
+          "date": "2026-12-17",
+          "close": 0.5316,
+          "bull_prob": 55.1,
+          "cum_edge_pct": 15.49
         }
       ],
       "quote": {
@@ -10379,12 +10386,12 @@
         "name": "New Zealand Dollar / US Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 0.5329,
-        "prev_close": 0.5361,
-        "change_1d_pct": -0.595,
-        "last_date": "2026-12-17"
+        "price": 0.5348,
+        "prev_close": 0.5316,
+        "change_1d_pct": 0.606,
+        "last_date": "2026-12-18"
       },
-      "ai_narrative": "AI FX Rate-Differential Verdict: BULLISH (55.6% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.67% (-5.0 bps 1D) with the 2s10s Treasury curve at +19 bps. Dominant rate driver: Bond-vs-Price 5D Valuation Gap (+2.05 \u03c3 divergence)."
+      "ai_narrative": "AI FX Rate-Differential Verdict: NEUTRAL (51.6% ML probability). Front-end Fed policy anchor US 2Y Yield is 4.71% (+4.0 bps 1D) with the 2s10s Treasury curve at +18 bps. Dominant rate driver: US High-Yield Credit Spread (OAS) (+0.0 bps (1D) | Z=+1.31)."
     }
   }
 }
