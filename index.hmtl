@@ -1007,41 +1007,34 @@
         .replace(/`(.*?)`/g, '<code style="font-family:var(--font-mono); color:#22d3ee; background:rgba(34,211,238,0.1); padding:1px 5px; border-radius:4px;">$1</code>');
     }
 
-    async function loadPredictions() {
-      try {
-        let resp = await fetch('api/predictions');
-        if (!resp.ok) {
-          resp = await fetch('latest_predictions.json');
-        }
-        STATE = await resp.json();
-        renderAll();
-      } catch (err) {
-        console.error('Failed loading predictions:', err);
-        document.getElementById('lastUpdatedText').textContent = 'Offline / Check data JSON';
-      }
-    }
+     async function loadPredictions() {
+   try {
+     let resp = await fetch('latest_predictions.json?t=' + Date.now(), { cache: 'no-store' });
+     if (!resp.ok) {
+       resp = await fetch('api/predictions');
+     }
+     STATE = await resp.json();
+     renderAll();
+   } catch (err) {
+     console.error('Failed loading predictions:', err);
+     document.getElementById('lastUpdatedText').textContent = 'Offline / Check data JSON';
+   }
+ }
 
-    async function triggerLiveRefresh() {
-      const btn = document.getElementById('refreshBtn');
-      const lbl = document.getElementById('refreshBtnLabel');
-      btn.disabled = true;
-      lbl.textContent = 'Fetching FRED & CoinGlass + Retraining ML...';
-      try {
-        const resp = await fetch('api/refresh', { method: 'POST' });
-        if (resp.ok) {
-          const updated = await resp.json();
-          if (updated && updated.assets) {
-            STATE = updated;
-            renderAll();
-          }
-        }
-      } catch (e) {
-        console.warn('Static mode refresh fallback:', e);
-      } finally {
-        btn.disabled = false;
-        lbl.textContent = 'Refresh Live Data & Retrain ML';
-      }
-    }
+ async function triggerLiveRefresh() {
+   const btn = document.getElementById('refreshBtn');
+   const lbl = document.getElementById('refreshBtnLabel');
+   btn.disabled = true;
+   lbl.textContent = 'Syncing Latest Cloud Predictions...';
+   try {
+     await loadPredictions();
+   } catch (e) {
+     console.warn('Refresh error:', e);
+   } finally {
+     btn.disabled = false;
+     lbl.textContent = 'Refresh Live Data & Retrain ML';
+   }
+ }
 
     function renderAll() {
       if (!STATE) return;
