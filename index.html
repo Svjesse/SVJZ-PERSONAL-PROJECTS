@@ -1012,9 +1012,13 @@
 
     async function loadPredictions() {
       try {
-        let resp = await fetch('api/predictions');
+        const ts = Date.now();
+        let resp = await fetch(`latest_predictions.json?t=${ts}`);
         if (!resp.ok) {
-          resp = await fetch('data/latest_predictions.json');
+          resp = await fetch(`data/latest_predictions.json?t=${ts}`);
+        }
+        if (!resp.ok) {
+          resp = await fetch('api/predictions');
         }
         STATE = await resp.json();
         renderAll();
@@ -1028,22 +1032,21 @@
       const btn = document.getElementById('refreshBtn');
       const lbl = document.getElementById('refreshBtnLabel');
       btn.disabled = true;
-      lbl.textContent = 'Fetching FRED & CoinGlass + Retraining ML...';
+      lbl.textContent = 'Syncing Latest GitHub Cloud Data...';
       try {
-        const resp = await fetch('api/refresh', { method: 'POST' });
+        let resp = await fetch('api/refresh', { method: 'POST' });
         if (resp.ok) {
           const updated = await resp.json();
           if (updated && updated.assets) {
             STATE = updated;
             renderAll();
+            return;
           }
         }
-      } catch (e) {
-        console.warn('Static mode refresh fallback:', e);
-      } finally {
-        btn.disabled = false;
-        lbl.textContent = 'Refresh Live Data & Retrain ML';
-      }
+      } catch (_) {}
+      await loadPredictions();
+      btn.disabled = false;
+      lbl.textContent = 'Refresh Live Data & Retrain ML';
     }
 
     function renderAll() {
@@ -1525,5 +1528,6 @@
 
     loadPredictions();
   </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d9cc68ea6daa64',t:'MTc5Nzg4NjYzOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d9cc68ea6daa64',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
