@@ -1,13 +1,17 @@
 """
-Bulletproof Multi-Source Data Fetcher for YieldMind AI (Root-Layout Compatible)
-Why it NEVER breaks in GitHub Actions:
-  1. Loads existing cached `fred_macro_yields.csv` first (8+ years of baseline history).
-  2. Updates all US Treasury Nominal & Real Yields (DFII10, DFII5, DGS2, DGS10, DGS30, DTB3, T10Y2Y, T10YIE)
-     directly from Official US Department of the Treasury CSV feeds (`home.treasury.gov`) — 100% free, zero CloudFlare blocks!
-  3. Updates EFFR from Official Federal Reserve Bank of New York JSON API (`markets.newyorkfed.org`).
-  4. Updates VIXCLS (^VIX), USD Index (DX-Y.NYB), High-Yield OAS (FRED gateway / HYG-IEF spread), and CBBTCUSD (BTC-USD)
-     from live public feeds, plus attempts optional FRED CSV sync with short timeout & Optional `FRED_API_KEY` support.
-  5. Pulls Live CoinGlass Spot BTCUSD (`coinglass.com/currencies/BTC`) + Yahoo Finance Live FX & Gold OHLC.
+YieldMind AI — V2 Upgraded Multi-Source Data Fetcher
+New V2 Institutional Fundamental Inputs ($0, 100% Free):
+  - XAUUSD Specific:
+      * Silver (`SI=F`) -> Gold/Silver Ratio (precious-metals bull vs fear safe-haven)
+      * SPDR Gold Shares (`GLD` Close + Volume) -> Wall Street Physical Gold Institutional Money Flow
+      * Copper (`HG=F`) -> Gold/Copper Stagflation vs Growth Ratio
+  - Spot BTCUSD Specific:
+      * BlackRock Spot BTC ETF (`IBIT` Close + Volume — 738+ trading days!) -> Institutional Spot ETF Flow
+      * Nasdaq-100 (`QQQ` Close + Volume) -> Wall Street Tech & Liquidity Risk Appetite + BTC-vs-QQQ Divergence
+  - Forex Majors Specific:
+      * WTI Crude Oil (`CL=F`) -> USDCAD Canadian Petro-Terms-of-Trade Driver
+      * Copper (`HG=F`) -> AUDUSD & NZDUSD Commodity Terms-of-Trade Driver
+      * Daily Credit Appetite Ratio (`HYG / IEF`) -> Intraday/Daily Corporate Credit vs Treasury Risk Filter
 """
 
 from __future__ import annotations
@@ -26,7 +30,6 @@ import numpy as np
 import pandas as pd
 import requests
 
-# Automatically detect whether running in flat repo root or inside engine/ subfolder
 _THIS_DIR = Path(__file__).resolve().parent
 DATA_DIR = _THIS_DIR if (_THIS_DIR / "index.html").exists() or (_THIS_DIR / "fred_macro_yields.csv").exists() else (_THIS_DIR.parent / "data")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -201,6 +204,18 @@ YAHOO_MARKETS: Dict[str, Dict[str, Any]] = {
     },
 }
 
+# Cross-Asset Fundamental Drivers (Commodities, Physical ETFs, Equity/Credit Risk)
+AUX_CROSS_ASSETS: Dict[str, str] = {
+    "SILVER": "SI=F",    # Gold/Silver Ratio
+    "COPPER": "HG=F",    # AUDUSD, NZDUSD & Gold/Copper Ratio
+    "WTI_OIL": "CL=F",   # USDCAD Petro-Terms-of-Trade
+    "GLD_ETF": "GLD",    # Physical Gold ETF Institutional Flow
+    "QQQ_TECH": "QQQ",   # Nasdaq-100 Institutional Risk Appetite (BTC driver)
+    "IBIT_ETF": "IBIT",  # BlackRock Spot BTC ETF Institutional Flow
+    "HYG_ETF": "HYG",    # Daily High-Yield Corporate Bond ETF
+    "IEF_ETF": "IEF",    # Daily 7-10Y US Treasury Bond ETF
+}
+
 
 def _http_get(url: str, timeout: int = 12) -> str:
     resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
@@ -209,10 +224,6 @@ def _http_get(url: str, timeout: int = 12) -> str:
 
 
 def _fetch_us_treasury_official_curves(years: list[int]) -> pd.DataFrame:
-    """
-    Fetch Official US Treasury Daily Nominal & TIPS Real Yield Curves directly from home.treasury.gov ($0, never blocked).
-    Provides exact official daily updates for: DFII10, DFII5, DGS2, DGS10, DGS30, DTB3, T10Y2Y, T10YIE.
-    """
     nom_frames = []
     real_frames = []
     for yr in years:
@@ -236,8 +247,7 @@ def _fetch_us_treasury_official_curves(years: list[int]) -> pd.DataFrame:
     if nom_frames:
         nom = pd.concat(nom_frames).sort_index()
         nom = nom[~nom.index.duplicated(keep="last")]
-        col_map = {"3 Mo": "DTB3", "2 Yr": "DGS2", "10 Yr": "DGS10", "30 Yr": "DGS30"}
-        for src, dst in col_map.items():
+        for src, dst in {"3 Mo": "DTB3", "2 Yr": "DGS2", "10 Yr": "DGS10", "30 Yr": "DGS30"}.items():
             if src in nom.columns:
                 out[dst] = pd.to_numeric(nom[src], errors="coerce")
 
@@ -257,7 +267,6 @@ def _fetch_us_treasury_official_curves(years: list[int]) -> pd.DataFrame:
 
 
 def _fetch_nyfed_effr() -> pd.Series:
-    """Fetch Official Effective Federal Funds Rate (EFFR) from Federal Reserve Bank of New York."""
     url = "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/60.json"
     data = json.loads(_http_get(url, timeout=10))
     rows = {
@@ -269,7 +278,6 @@ def _fetch_nyfed_effr() -> pd.Series:
 
 
 def _fetch_fred_gateway_single(symbol: str) -> pd.Series | None:
-    """Fetch a single FRED series via official API (if FRED_API_KEY set) or Ivo Welch academic FRED mirror."""
     api_key = os.environ.get("FRED_API_KEY", "").strip()
     if api_key:
         try:
@@ -297,7 +305,6 @@ def _fetch_fred_gateway_single(symbol: str) -> pd.Series | None:
 
 
 def fetch_yahoo_ohlc(ticker: str, range_str: str = "8y") -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    """Fetch daily OHLC + latest intraday regularMarketPrice from Yahoo Finance."""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=1d&range={range_str}"
     raw = _http_get(url, timeout=15)
     payload = json.loads(raw)
@@ -322,13 +329,6 @@ def fetch_yahoo_ohlc(ticker: str, range_str: str = "8y") -> Tuple[pd.DataFrame, 
 
 
 def fetch_all_fred_data(start_date: str = "2018-01-01") -> pd.DataFrame:
-    """
-    Build complete, up-to-date macro & bond DataFrame with multi-source resilience:
-      1. Seed from existing `fred_macro_yields.csv` in repo (preserves full 2018+ history & Sovereign 10Y anchors).
-      2. Overlay latest official US Treasury Nominal & TIPS Real Yield Curves (`home.treasury.gov`).
-      3. Overlay latest NY Fed EFFR (`markets.newyorkfed.org`).
-      4. Overlay latest VIX (`^VIX`), Spot BTC (`BTC-USD`), Broad USD (`DX-Y.NYB` scaled), and High-Yield OAS (`BAMLH0A0HYM2`).
-    """
     csv_path = DATA_DIR / "fred_macro_yields.csv"
     if csv_path.exists():
         base_df = pd.read_csv(csv_path, index_col=0, parse_dates=True).sort_index()
@@ -338,14 +338,12 @@ def fetch_all_fred_data(start_date: str = "2018-01-01") -> pd.DataFrame:
     now_year = datetime.now(timezone.utc).year
     years_to_pull = [now_year - 1, now_year] if not base_df.empty else list(range(2019, now_year + 1))
 
-    # 1. Official US Treasury Yields & TIPS Real Yields
     treas_df = _fetch_us_treasury_official_curves(years_to_pull)
     if not treas_df.empty:
         base_df = base_df.combine_first(treas_df)
         for col in treas_df.columns:
             base_df.loc[treas_df.index, col] = treas_df[col]
 
-    # 2. Official NY Fed EFFR
     try:
         effr_s = _fetch_nyfed_effr()
         if not effr_s.empty:
@@ -354,40 +352,49 @@ def fetch_all_fred_data(start_date: str = "2018-01-01") -> pd.DataFrame:
     except Exception as exc:
         print(f"[WARN] NY Fed EFFR fallback: {exc}")
 
-    # 3. High-Yield Credit Spread OAS (BAMLH0A0HYM2) via polite gateway + HYG/IEF credit ratio fallback
     hy_s = _fetch_fred_gateway_single("BAMLH0A0HYM2")
     if hy_s is not None and not hy_s.empty:
         base_df = base_df.reindex(base_df.index.union(hy_s.index)).sort_index()
         base_df.loc[hy_s.index, "BAMLH0A0HYM2"] = hy_s
 
-    # 4. Live VIX (^VIX), Spot BTC History (BTC-USD), and USD Index (DX-Y.NYB) to keep recent rows 100% fresh
     try:
-        vix_df, _ = fetch_yahoo_ohlc("%5EVIX", range_str="6mo")
+        vix_df, _ = fetch_yahoo_ohlc("%5EVIX", range_str="8y")
         base_df = base_df.reindex(base_df.index.union(vix_df.index)).sort_index()
         base_df.loc[vix_df.index, "VIXCLS"] = vix_df["close"].round(2)
     except Exception as exc:
         print(f"[WARN] VIX update: {exc}")
 
     try:
-        btc_df, _ = fetch_yahoo_ohlc("BTC-USD", range_str="6mo")
+        btc_df, _ = fetch_yahoo_ohlc("BTC-USD", range_str="8y")
         base_df = base_df.reindex(base_df.index.union(btc_df.index)).sort_index()
         base_df.loc[btc_df.index, "CBBTCUSD"] = btc_df["close"].round(2)
     except Exception as exc:
         print(f"[WARN] BTC history update: {exc}")
 
     try:
-        dxy_df, _ = fetch_yahoo_ohlc("DX-Y.NYB", range_str="6mo")
-        # Scale DXY daily % moves seamlessly onto DTWEXBGS anchor so Broad USD stays up-to-the-day
+        dxy_df, _ = fetch_yahoo_ohlc("DX-Y.NYB", range_str="8y")
+        base_df = base_df.reindex(base_df.index.union(dxy_df.index)).sort_index()
+        base_df.loc[dxy_df.index, "DXY_LIVE"] = dxy_df["close"].round(3)
         if "DTWEXBGS" in base_df.columns and not base_df["DTWEXBGS"].dropna().empty:
             last_dt = base_df["DTWEXBGS"].dropna().index[-1]
             last_val = float(base_df["DTWEXBGS"].dropna().iloc[-1])
             dxy_tail = dxy_df["close"].loc[last_dt:]
             if len(dxy_tail) >= 2:
                 scaled = last_val * (dxy_tail / float(dxy_tail.iloc[0]))
-                base_df = base_df.reindex(base_df.index.union(scaled.index)).sort_index()
                 base_df.loc[scaled.index, "DTWEXBGS"] = scaled.round(4)
     except Exception as exc:
         print(f"[WARN] USD index update: {exc}")
+
+    # V2 Cross-Asset Fundamental Drivers (Silver, Copper, Oil, GLD Price/Vol, QQQ Price/Vol, IBIT Price/Vol, HYG/IEF)
+    for alias, ticker in AUX_CROSS_ASSETS.items():
+        try:
+            adf, _ = fetch_yahoo_ohlc(ticker, range_str="8y")
+            base_df = base_df.reindex(base_df.index.union(adf.index)).sort_index()
+            base_df.loc[adf.index, f"{alias}_CLOSE"] = adf["close"]
+            if "volume" in adf.columns:
+                base_df.loc[adf.index, f"{alias}_VOL"] = adf["volume"]
+        except Exception as exc:
+            print(f"[WARN] Aux {alias} ({ticker}): {exc}")
 
     return base_df.loc[start_date:].sort_index()
 
@@ -415,7 +422,6 @@ def _parse_scaled_number(val_str: str) -> float:
 
 
 def fetch_coinglass_spot_btc() -> Dict[str, Any]:
-    """Scrape CoinGlass public /currencies/BTC SSR page for live Spot BTC metrics ($0, no API key)."""
     url = "https://www.coinglass.com/currencies/BTC"
     snapshot: Dict[str, Any] = {
         "source": "CoinGlass Live (coinglass.com/currencies/BTC)",
@@ -509,9 +515,8 @@ def fetch_coinglass_spot_btc() -> Dict[str, Any]:
 
 
 def collect_all_market_data() -> Dict[str, Any]:
-    """Run full data ingestion from US Treasury / NY Fed / FRED, CoinGlass, and Yahoo Finance."""
     t0 = time.time()
-    print("[1/3] Fetching Official US Treasury Yields, TIPS Real Yields, Credit Spreads & Macro Series...")
+    print("[1/3] Fetching V2 US Treasury Yields, TIPS Real Yields & Cross-Asset Fundamentals...")
     fred_df = fetch_all_fred_data(start_date="2018-01-01")
     fred_df.to_csv(DATA_DIR / "fred_macro_yields.csv")
 
@@ -570,7 +575,7 @@ def collect_all_market_data() -> Dict[str, Any]:
     prices_df.to_csv(DATA_DIR / "market_prices_daily.csv")
 
     elapsed = round(time.time() - t0, 2)
-    print(f"[DONE] Ingestion completed in {elapsed}s | Macro cols: {fred_df.shape[1]} | Assets: {prices_df.shape[1]}")
+    print(f"[DONE] V2 Ingestion completed in {elapsed}s | Macro cols: {fred_df.shape[1]} | Assets: {prices_df.shape[1]}")
     return {
         "fred_df": fred_df,
         "prices_df": prices_df,
