@@ -204,7 +204,7 @@ YAHOO_MARKETS: Dict[str, Dict[str, Any]] = {
     },
 }
 
-# Cross-Asset Fundamental Drivers (Commodities, Physical ETFs, Equity/Credit Risk)
+# Cross-Asset Fundamental Drivers (Commodities, Physical ETFs, Equity/Credit Risk, V3 Country & Crypto Proxies)
 AUX_CROSS_ASSETS: Dict[str, str] = {
     "SILVER": "SI=F",    # Gold/Silver Ratio
     "COPPER": "HG=F",    # AUDUSD, NZDUSD & Gold/Copper Ratio
@@ -212,8 +212,17 @@ AUX_CROSS_ASSETS: Dict[str, str] = {
     "GLD_ETF": "GLD",    # Physical Gold ETF Institutional Flow
     "QQQ_TECH": "QQQ",   # Nasdaq-100 Institutional Risk Appetite (BTC driver)
     "IBIT_ETF": "IBIT",  # BlackRock Spot BTC ETF Institutional Flow
+    "COIN": "COIN",      # V3 Coinbase Institutional US Crypto Proxy (BTC driver)
     "HYG_ETF": "HYG",    # Daily High-Yield Corporate Bond ETF
     "IEF_ETF": "IEF",    # Daily 7-10Y US Treasury Bond ETF
+    "EWG": "EWG",        # V3 Germany Equity ETF (EURUSD Cross-Border Flow)
+    "EWU": "EWU",        # V3 UK Equity ETF (GBPUSD Cross-Border Flow)
+    "EWJ": "EWJ",        # V3 Japan Equity ETF (USDJPY Cross-Border Flow)
+    "EWL": "EWL",        # V3 Switzerland Equity ETF (USDCHF Cross-Border Flow)
+    "EWA": "EWA",        # V3 Australia Equity ETF (AUDUSD Cross-Border Flow)
+    "FXI": "FXI",        # V3 China Large-Cap ETF (AUDUSD/NZDUSD Asia Demand Proxy)
+    "EWC": "EWC",        # V3 Canada Equity ETF (USDCAD Cross-Border Flow)
+    "ENZL": "ENZL",      # V3 New Zealand Equity ETF (NZDUSD Cross-Border Flow)
 }
 
 

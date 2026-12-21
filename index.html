@@ -806,6 +806,9 @@
         <span class="pulse-dot"></span>
         <span id="lastUpdatedText">Syncing live FRED & CoinGlass...</span>
       </div>
+      <a href="orderflow.html" class="btn-refresh" style="text-decoration:none; background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 4px 14px rgba(59,130,246,0.35);">
+        📊 Open Order-Flow & Footprint Terminal
+      </a>
       <a href="api/download-project" download="YieldMind_AI_GitHub_Upload.zip" class="btn-refresh" style="text-decoration:none; background:linear-gradient(135deg,#10b981,#059669); box-shadow:0 4px 14px rgba(16,185,129,0.32);">
         ⬇ Download GitHub ZIP
       </a>
@@ -1007,34 +1010,41 @@
         .replace(/`(.*?)`/g, '<code style="font-family:var(--font-mono); color:#22d3ee; background:rgba(34,211,238,0.1); padding:1px 5px; border-radius:4px;">$1</code>');
     }
 
-     async function loadPredictions() {
-   try {
-     let resp = await fetch('latest_predictions.json?t=' + Date.now(), { cache: 'no-store' });
-     if (!resp.ok) {
-       resp = await fetch('api/predictions');
-     }
-     STATE = await resp.json();
-     renderAll();
-   } catch (err) {
-     console.error('Failed loading predictions:', err);
-     document.getElementById('lastUpdatedText').textContent = 'Offline / Check data JSON';
-   }
- }
+    async function loadPredictions() {
+      try {
+        let resp = await fetch('api/predictions');
+        if (!resp.ok) {
+          resp = await fetch('data/latest_predictions.json');
+        }
+        STATE = await resp.json();
+        renderAll();
+      } catch (err) {
+        console.error('Failed loading predictions:', err);
+        document.getElementById('lastUpdatedText').textContent = 'Offline / Check data JSON';
+      }
+    }
 
- async function triggerLiveRefresh() {
-   const btn = document.getElementById('refreshBtn');
-   const lbl = document.getElementById('refreshBtnLabel');
-   btn.disabled = true;
-   lbl.textContent = 'Syncing Latest Cloud Predictions...';
-   try {
-     await loadPredictions();
-   } catch (e) {
-     console.warn('Refresh error:', e);
-   } finally {
-     btn.disabled = false;
-     lbl.textContent = 'Refresh Live Data & Retrain ML';
-   }
- }
+    async function triggerLiveRefresh() {
+      const btn = document.getElementById('refreshBtn');
+      const lbl = document.getElementById('refreshBtnLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Fetching FRED & CoinGlass + Retraining ML...';
+      try {
+        const resp = await fetch('api/refresh', { method: 'POST' });
+        if (resp.ok) {
+          const updated = await resp.json();
+          if (updated && updated.assets) {
+            STATE = updated;
+            renderAll();
+          }
+        }
+      } catch (e) {
+        console.warn('Static mode refresh fallback:', e);
+      } finally {
+        btn.disabled = false;
+        lbl.textContent = 'Refresh Live Data & Retrain ML';
+      }
+    }
 
     function renderAll() {
       if (!STATE) return;
@@ -1182,8 +1192,15 @@
       document.getElementById('inspBiasBadge').innerHTML =
         `<span class="bias-pill bias-${a.daily_bias}" style="font-size:13px; padding:6px 14px;">${a.daily_bias} · ${a.directional_confidence_pct}%</span>`;
 
+      const pb = a.v3_playbook || {};
+      const pbHtml = pb.archetype ? `
+        <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(34,211,238,0.22); font-size:12px; color:#cbd5e1;">
+          <strong style="color:#22d3ee;">⚡ V3 Execution Playbook (${pb.killzone_utc} · Sharpe +${pb.v3_sharpe}):</strong>
+          ${pb.archetype} — <em>${pb.entry_trigger}</em>
+          (SL: <strong>${pb.sl_atr}× ATR</strong> | 50% TP1 + BE: <strong>+${pb.tp1_atr}× ATR</strong> | 50% TP2: <strong>+${pb.tp2_atr}× ATR</strong>)
+        </div>` : '';
       document.getElementById('inspNarrative').innerHTML =
-        `<strong>🧠 AI Institutional Daily Briefing:</strong> ${a.ai_narrative}`;
+        `<strong>🧠 AI Institutional Daily Briefing:</strong> ${a.ai_narrative}${pbHtml}`;
 
       const subItems = [
         { name: 'Logistic Yield Model', val: `${sub.logistic_macro_pct}% Bull` },

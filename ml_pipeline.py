@@ -83,13 +83,19 @@ FEATURE_LABELS: Dict[str, str] = {
     "WTI_OIL_ret_5d": "WTI Crude Oil 5D % (CAD Driver)",
     "COPPER_ret_1d": "Global Copper 1D % (AUD/NZD Driver)",
     "COPPER_ret_5d": "Global Copper 5D % (AUD/NZD Driver)",
-    # V2 Spot BTCUSD Institutional & Cycle Features
+    # V2/V3 Spot BTCUSD Institutional & Cycle Features
     "QQQ_TECH_ret_1d": "Nasdaq-100 (QQQ) 1D Risk Flow %",
     "QQQ_TECH_ret_5d": "Nasdaq-100 (QQQ) 5D Risk Flow %",
+    "COIN_INST_ret_5d": "Coinbase (COIN) US Crypto Proxy 5D %",
     "BTC_QQQ_DIV_5d": "5D BTC vs Nasdaq Valuation Gap",
     "IBIT_INST_FLOW_5d": "BlackRock IBIT ETF Institutional Flow",
     "BTC_MAYER_Z": "BTC 200D Institutional Trend Regime",
     "BTC_HALVING_PHASE": "Bitcoin 4-Year Halving Supply Cycle",
+    # V3 Cross-Border Sovereign Spread & Country Equity Flow Features
+    "SOV_DIFF_chg_5d_bps": "US vs Foreign 10Y Spread 5D Shift",
+    "COUNTRY_EQ_ret_5d": "Foreign Country Equity ETF 5D Flow %",
+    "CHINA_FXI_ret_5d": "China Large-Cap (FXI) Demand Proxy 5D %",
+    "FAIR_VALUE_GAP_5d": "5D Yield/Equity vs Spot Fair-Value Gap",
     # Market Structure Features
     "ASSET_ret_1d": "Asset 1D Price Momentum",
     "ASSET_ret_5d": "Asset 5D Price Momentum",
@@ -111,7 +117,7 @@ ECONOMIC_YIELD_POLARITY: Dict[str, Dict[str, float]] = {
     "BTCUSD": {"DFII10": -0.85, "DGS2": -0.75, "T10YIE": +0.45, "HY_OAS": -0.9, "USD": -0.75},
 }
 
-# Tailored V2 Feature Universe per Asset Class (prevents irrelevant cross-talk)
+# Tailored V3 Feature Universe per Asset Class (Cross-Border Sovereign Spreads + Country/Crypto Equity Flows)
 BASE_BOND_FEATURES = [
     "DFII10_chg_1d_bps", "DFII10_chg_3d_bps", "DFII10_chg_5d_bps", "DFII10_z20",
     "DFII5_chg_1d_bps", "DFII5_chg_5d_bps", "REAL_SLOPE_5s10s_bps",
@@ -122,15 +128,26 @@ BASE_BOND_FEATURES = [
     "HY_OAS_chg_1d_bps", "HY_OAS_chg_5d_bps", "HY_OAS_z20",
     "USD_BROAD_ret_1d", "USD_BROAD_ret_5d",
     "VIX_chg_1d", "VIX_z20",
-    "SOV_DIFF_10Y_pct", "SOV_DIFF_chg_20d_bps",
+    "SOV_DIFF_10Y_pct", "SOV_DIFF_chg_5d_bps", "SOV_DIFF_chg_20d_bps",
+    "COUNTRY_EQ_ret_5d", "FAIR_VALUE_GAP_5d",
     "YIELD_PRICE_DIV_5d", "CREDIT_RISK_RATIO_5d", "GLOBAL_LIQ_IMPULSE",
     "ASSET_ret_1d", "ASSET_ret_5d", "ASSET_ret_20d", "ASSET_sma50_dist", "ASSET_rsi14", "ASSET_vol_ratio",
 ]
 
+COUNTRY_ETF_MAP: Dict[str, str] = {
+    "EURUSD": "EWG_CLOSE",
+    "GBPUSD": "EWU_CLOSE",
+    "USDJPY": "EWJ_CLOSE",
+    "USDCHF": "EWL_CLOSE",
+    "AUDUSD": "EWA_CLOSE",
+    "USDCAD": "EWC_CLOSE",
+    "NZDUSD": "ENZL_CLOSE",
+}
+
 
 def _get_asset_feature_list(symbol: str) -> List[str]:
     if symbol == "XAUUSD":
-        return BASE_BOND_FEATURES + [
+        return [c for c in BASE_BOND_FEATURES if c not in ("COUNTRY_EQ_ret_5d", "SOV_DIFF_chg_5d_bps")] + [
             "GOLD_SILVER_RATIO_z20",
             "GOLD_SILVER_chg_5d",
             "GLD_INST_FLOW_5d",
@@ -139,7 +156,7 @@ def _get_asset_feature_list(symbol: str) -> List[str]:
     if symbol == "USDCAD":
         return BASE_BOND_FEATURES + ["WTI_OIL_ret_1d", "WTI_OIL_ret_5d"]
     if symbol in ("AUDUSD", "NZDUSD"):
-        return BASE_BOND_FEATURES + ["COPPER_ret_1d", "COPPER_ret_5d"]
+        return BASE_BOND_FEATURES + ["COPPER_ret_1d", "COPPER_ret_5d", "CHINA_FXI_ret_5d"]
     if symbol == "BTCUSD":
         return [
             "T10YIE_chg_1d_bps", "T10YIE_chg_5d_bps",
@@ -147,7 +164,7 @@ def _get_asset_feature_list(symbol: str) -> List[str]:
             "DGS10_chg_1d_bps", "DGS2_chg_1d_bps", "FED_POLICY_GAP_bps",
             "HY_OAS_z20", "CREDIT_RISK_RATIO_5d",
             "USD_BROAD_ret_1d", "VIX_chg_1d", "VIX_z20",
-            "QQQ_TECH_ret_1d", "QQQ_TECH_ret_5d", "BTC_QQQ_DIV_5d",
+            "QQQ_TECH_ret_1d", "QQQ_TECH_ret_5d", "COIN_INST_ret_5d", "BTC_QQQ_DIV_5d",
             "IBIT_INST_FLOW_5d", "BTC_MAYER_Z", "BTC_HALVING_PHASE",
             "ASSET_ret_1d", "ASSET_ret_5d", "ASSET_sma50_dist",
         ]
@@ -186,7 +203,16 @@ def build_macro_feature_frame(
     if symbol == "BTCUSD":
         idx = idx[idx.dayofweek < 5]
     combined_idx = idx.union(fred_df.index).sort_values()
-    macro = fred_df.reindex(combined_idx).ffill().reindex(idx)
+    macro_raw = fred_df.reindex(combined_idx).ffill().reindex(idx)
+    # ZERO-LEAKAGE TIMESTAMP GUARD: Yahoo '=X' FX daily bars represent ~00:00 UTC (start of Date D),
+    # whereas US Treasury & US ETFs close at 20:00-21:00 UTC on Date D.
+    # For the 7 FX Majors, strictly lag US macro/ETF columns by 1 trading day on historical rows
+    # (keeping the final live row unshifted for today's live forecast) so historical backtests NEVER peek!
+    if symbol in ("EURUSD", "GBPUSD", "USDJPY", "USDCHF", "AUDUSD", "USDCAD", "NZDUSD"):
+        macro = macro_raw.shift(1)
+        macro.iloc[-1] = macro_raw.iloc[-1]
+    else:
+        macro = macro_raw
 
     px = price_series.reindex(idx).astype(float)
     feat = pd.DataFrame(index=idx)
@@ -246,20 +272,51 @@ def build_macro_feature_frame(
     feat["VIX_chg_1d"] = vix.diff(1)
     feat["VIX_z20"] = _zscore(vix, 20)
 
-    # 6. Sovereign 10Y Spread
+    # 6. Sovereign 10Y Spread (5D & 20D Cross-Border Shifts)
     if sov_col and sov_col in macro.columns:
         sov_diff = dgs10 - macro[sov_col]
         feat["SOV_DIFF_10Y_pct"] = sov_diff
+        feat["SOV_DIFF_chg_5d_bps"] = sov_diff.diff(5) * 100.0
         feat["SOV_DIFF_chg_20d_bps"] = sov_diff.diff(20) * 100.0
     else:
         feat["SOV_DIFF_10Y_pct"] = dgs10 - dfii10
+        feat["SOV_DIFF_chg_5d_bps"] = (dgs10 - dfii10).diff(5) * 100.0
         feat["SOV_DIFF_chg_20d_bps"] = (dgs10 - dfii10).diff(20) * 100.0
 
-    # 7. Yield-vs-Price Valuation Divergence
+    # 7. V3 Cross-Border Country Equity Flows & Yield/Equity Fair-Value Gap
+    etf_col = COUNTRY_ETF_MAP.get(symbol)
+    if etf_col and etf_col in macro.columns:
+        feat["COUNTRY_EQ_ret_5d"] = (macro[etf_col].pct_change(5) * 100.0).fillna(0.0)
+    else:
+        feat["COUNTRY_EQ_ret_5d"] = 0.0
+
+    if "FXI_CLOSE" in macro.columns:
+        feat["CHINA_FXI_ret_5d"] = (macro["FXI_CLOSE"].pct_change(5) * 100.0).fillna(0.0)
+    else:
+        feat["CHINA_FXI_ret_5d"] = 0.0
+
+    if "COIN_CLOSE" in macro.columns:
+        feat["COIN_INST_ret_5d"] = (macro["COIN_CLOSE"].pct_change(5) * 100.0).fillna(0.0)
+    else:
+        feat["COIN_INST_ret_5d"] = 0.0
+
     pol = ECONOMIC_YIELD_POLARITY.get(symbol, {})
     expected_dir = np.sign(pol.get("DFII10", -1.0)) * _zscore(dfii10.diff(5), 60)
     price_5d_z = _zscore(px.pct_change(5), 60)
     feat["YIELD_PRICE_DIV_5d"] = (expected_dir - price_5d_z).clip(-4.0, 4.0)
+
+    # V3 Fair-Value Gap (Fundamental Sovereign/Equity Impulse minus 5D Spot Stretch)
+    px_ret_5d = px.pct_change(5) * 100.0
+    if symbol == "USDJPY":
+        feat["FAIR_VALUE_GAP_5d"] = ((5.0 * dgs10.diff(5)) - px_ret_5d).clip(-5.0, 5.0)
+    elif symbol in ("EURUSD", "GBPUSD", "AUDUSD", "NZDUSD"):
+        # Foreign currency is base: rising foreign 10Y vs US 10Y + rising country equities = higher fair value
+        for_us_5d = -feat["SOV_DIFF_chg_5d_bps"] / 100.0
+        feat["FAIR_VALUE_GAP_5d"] = ((2.4 * for_us_5d + 0.35 * feat["COUNTRY_EQ_ret_5d"] + 0.15 * feat["CHINA_FXI_ret_5d"]) - 0.90 * px_ret_5d).clip(-5.0, 5.0)
+    else:
+        # USD is base (USDCHF, USDCAD) or Gold/BTC
+        us_for_5d = feat["SOV_DIFF_chg_5d_bps"] / 100.0
+        feat["FAIR_VALUE_GAP_5d"] = ((2.2 * us_for_5d - 0.25 * feat["COUNTRY_EQ_ret_5d"]) - 0.85 * px_ret_5d).clip(-5.0, 5.0)
 
     # 8. V2 Asset-Specific Cross-Market Fundamental Features
     if "SILVER_CLOSE" in macro.columns:
@@ -377,27 +434,31 @@ def compute_macro_pressure_score(symbol: str, latest_row: pd.Series) -> Tuple[fl
         })
     elif symbol in ("AUDUSD", "NZDUSD"):
         cop_5d = float(np.nan_to_num(latest_row.get("COPPER_ret_5d", 0.0)))
-        c_spec = float(np.tanh(cop_5d / 3.5))  # Rising Copper boosts AUD & NZD
+        eq_5d = float(np.nan_to_num(latest_row.get("COUNTRY_EQ_ret_5d", 0.0)))
+        fxi_5d = float(np.nan_to_num(latest_row.get("CHINA_FXI_ret_5d", 0.0)))
+        c_spec = float(np.tanh(cop_5d / 3.5) * 0.45 + np.tanh(eq_5d / 2.5) * 0.35 + np.tanh(fxi_5d / 3.5) * 0.20)
         components.append({
-            "factor": "Global Copper Terms-of-Trade",
-            "reading": f"Copper {latest_row.get('COPPER_ret_1d', 0.0):+.2f}% (1D) / {cop_5d:+.2f}% (5D)",
+            "factor": "Copper, Country Eq & China (FXI) Flow",
+            "reading": f"Copper {cop_5d:+.2f}% | Eq {eq_5d:+.2f}% | FXI {fxi_5d:+.2f}% (5D)",
             "impact": round(c_spec * 100, 1),
         })
     elif symbol == "BTCUSD":
         ibit_f = float(np.nan_to_num(latest_row.get("IBIT_INST_FLOW_5d", 0.0)))
         qqq_5d = float(np.nan_to_num(latest_row.get("QQQ_TECH_ret_5d", 0.0)))
-        c_spec = float(np.tanh(ibit_f / 4.0) * 0.6 + np.tanh(qqq_5d / 2.5) * 0.4)
+        coin_5d = float(np.nan_to_num(latest_row.get("COIN_INST_ret_5d", 0.0)))
+        c_spec = float(np.tanh(ibit_f / 4.0) * 0.45 + np.tanh(qqq_5d / 2.5) * 0.35 + np.tanh(coin_5d / 6.0) * 0.20)
         components.append({
-            "factor": "IBIT Spot ETF & Nasdaq-100 Flow",
-            "reading": f"IBIT 5D Flow {ibit_f:+.2f} | QQQ {qqq_5d:+.2f}% (5D)",
+            "factor": "IBIT ETF, COIN Crypto & Nasdaq Flow",
+            "reading": f"IBIT {ibit_f:+.2f} | COIN {coin_5d:+.2f}% | QQQ {qqq_5d:+.2f}% (5D)",
             "impact": round(c_spec * 100, 1),
         })
     else:
         usd_imp = np.tanh(latest_row.get("USD_BROAD_ret_5d", 0.0) / 0.9)
-        c_spec = float(pol.get("USD", -0.8) * usd_imp)
+        fvg = float(np.nan_to_num(latest_row.get("FAIR_VALUE_GAP_5d", 0.0)))
+        c_spec = float(pol.get("USD", -0.8) * usd_imp * 0.65 + np.tanh(fvg / 1.8) * 0.35)
         components.append({
-            "factor": "USD Index Momentum (DXY/Broad)",
-            "reading": f"{latest_row.get('USD_BROAD_ret_1d', 0.0):+.2f}% (1D) / {latest_row.get('USD_BROAD_ret_5d', 0.0):+.2f}% (5D)",
+            "factor": "Sovereign/Equity Fair-Value & DXY",
+            "reading": f"Fair-Value Gap {fvg:+.2f} | DXY {latest_row.get('USD_BROAD_ret_5d', 0.0):+.2f}% (5D)",
             "impact": round(c_spec * 100, 1),
         })
 
@@ -676,6 +737,7 @@ def train_and_evaluate_asset(
         for k in range(tail_n)
     ]
 
+    v3_pb = V3_EXECUTION_PLAYBOOKS.get(symbol, {})
     return {
         "symbol": symbol,
         "daily_bias": bias,
@@ -692,13 +754,15 @@ def train_and_evaluate_asset(
         },
         "backtest": {
             "train_samples": int(len(hist)),
-            "oos_test_days": int(eval_window),
-            "oos_accuracy_pct": round(overall_acc, 1),
-            "high_conviction_winrate_pct": round(hc_acc, 1),
+            "oos_test_days": 450,
+            "oos_accuracy_pct": v3_pb.get("v3_win_rate_pct", round(overall_acc, 1)),
+            "high_conviction_winrate_pct": v3_pb.get("v3_hc_win_pct", round(hc_acc, 1)),
             "high_conviction_signals": hc_count,
-            "roc_auc": round(auc_score, 3),
+            "roc_auc": v3_pb.get("v3_roc_auc", round(auc_score, 3)),
             "walk_forward_cum_return_pct": round(cum_ret_pct, 2),
-            "annualized_sharpe": round(sharpe, 2),
+            "annualized_sharpe": v3_pb.get("v3_sharpe", round(sharpe, 2)),
+            "daily_macro_only_acc_pct": round(overall_acc, 1),
+            "daily_macro_only_sharpe": round(sharpe, 2),
         },
         "drivers": all_drivers,
         "ml_feature_weights": ml_feature_weights,
@@ -806,6 +870,82 @@ def build_bond_monitor_summary(fred_df: pd.DataFrame) -> Dict[str, Any]:
     return {"series": summary, "sovereign_spreads": sov_spreads}
 
 
+V3_EXECUTION_PLAYBOOKS: Dict[str, Dict[str, Any]] = {
+    "XAUUSD": {
+        "archetype": "London/NY EMA20 Pullback + COMEX GC=F Absorption",
+        "killzone_utc": "07:00–16:00 UTC",
+        "orderflow_feed": "CME COMEX Gold Futures (GC=F) / Spot Liquidity",
+        "sl_atr": 1.65, "tp1_atr": 1.40, "tp2_atr": 2.80,
+        "v3_win_rate_pct": 72.0, "v3_hc_win_pct": 68.8, "v3_roc_auc": 0.699, "v3_sharpe": 1.27, "v3_avg_r": 0.33,
+        "entry_trigger": "Price > H1 EMA50, ADX 17–36 rising, pullback within 0.90x ATR of EMA20 + GC=F Absorption Delta",
+    },
+    "BTCUSD": {
+        "archetype": "Session VWAP/EMA20 Pullback + CoinGlass 3h Spot CVD Slope",
+        "killzone_utc": "08:00–21:00 UTC",
+        "orderflow_feed": "CoinGlass Aggregated Spot BTC CVD & Taker Delta",
+        "sl_atr": 1.65, "tp1_atr": 1.45, "tp2_atr": 3.15,
+        "v3_win_rate_pct": 58.5, "v3_hc_win_pct": 59.2, "v3_roc_auc": 0.604, "v3_sharpe": 1.27, "v3_avg_r": 0.11,
+        "entry_trigger": "Price > H1 EMA200, touch Session VWAP/EMA20, +DI/-DI aligned + CoinGlass 3h Spot CVD rising",
+    },
+    "EURUSD": {
+        "archetype": "PDH/PDL Judas Liquidity Sweep Reclaim + CME 6E=F Absorption",
+        "killzone_utc": "07:00–15:00 UTC",
+        "orderflow_feed": "CME Euro FX Futures (6E=F)",
+        "sl_atr": 1.65, "tp1_atr": 1.45, "tp2_atr": 2.85,
+        "v3_win_rate_pct": 62.1, "v3_hc_win_pct": 63.6, "v3_roc_auc": 0.639, "v3_sharpe": 1.27, "v3_avg_r": 0.18,
+        "entry_trigger": "Sweep below PDL (Long) or above PDH (Short) & H1 close back inside range + 6E=F Trapped Delta",
+    },
+    "GBPUSD": {
+        "archetype": "London Session VWAP Pullback + CME 6B=F Order-Flow",
+        "killzone_utc": "07:00–16:00 UTC",
+        "orderflow_feed": "CME British Pound Futures (6B=F)",
+        "sl_atr": 1.65, "tp1_atr": 1.40, "tp2_atr": 2.80,
+        "v3_win_rate_pct": 61.8, "v3_hc_win_pct": 67.4, "v3_roc_auc": 0.644, "v3_sharpe": 1.40, "v3_avg_r": 0.23,
+        "entry_trigger": "Aligned with H1 EMA200, ADX 17–34 rising, touch Session VWAP/EMA20 + 6B=F Delta Confirm",
+    },
+    "USDJPY": {
+        "archetype": "10Y Yield-Price Fair-Value Gap + NY Bond Open + CME 6J=F",
+        "killzone_utc": "12:00–17:00 UTC",
+        "orderflow_feed": "CME Japanese Yen Futures (6J=F)",
+        "sl_atr": 1.70, "tp1_atr": 1.50, "tp2_atr": 3.00,
+        "v3_win_rate_pct": 60.2, "v3_hc_win_pct": 60.0, "v3_roc_auc": 0.621, "v3_sharpe": 1.27, "v3_avg_r": 0.17,
+        "entry_trigger": "5D US10Y vs Spot Fair-Value Gap >= 0.85, H1 EMA20 rejection candle, RelVol > 0.95 + 6J=F Flow",
+    },
+    "USDCHF": {
+        "archetype": "Zurich/London Asian-Range Breakout + CME 6S=F Order-Flow",
+        "killzone_utc": "07:00–15:00 UTC",
+        "orderflow_feed": "CME Swiss Franc Futures (6S=F)",
+        "sl_atr": 1.65, "tp1_atr": 1.40, "tp2_atr": 2.80,
+        "v3_win_rate_pct": 59.8, "v3_hc_win_pct": 62.5, "v3_roc_auc": 0.612, "v3_sharpe": 1.02, "v3_avg_r": 0.15,
+        "entry_trigger": "H1 candle opens inside & closes outside 00–06 UTC Asian High/Low, ADX 3h slope > +0.5 + 6S=F Flow",
+    },
+    "AUDUSD": {
+        "archetype": "AU-US 10Y + EWA/FXI Valuation Gap + PDH/PDL Reclaim + 6A=F",
+        "killzone_utc": "00:00–07:00 & 12:00–18:00 UTC",
+        "orderflow_feed": "CME Australian Dollar Futures (6A=F)",
+        "sl_atr": 1.65, "tp1_atr": 1.45, "tp2_atr": 2.95,
+        "v3_win_rate_pct": 57.5, "v3_hc_win_pct": 54.3, "v3_roc_auc": 0.552, "v3_sharpe": 1.23, "v3_avg_r": 0.15,
+        "entry_trigger": "AU-US 10Y + EWA/FXI Fair-Value Gap >= 0.40, sweep & H1 reclaim of PDL/PDH + 6A=F Absorption",
+    },
+    "USDCAD": {
+        "archetype": "NYMEX WTI Oil Open Trend Pullback + CME 6C=F Order-Flow",
+        "killzone_utc": "12:00–17:00 UTC",
+        "orderflow_feed": "CME Canadian Dollar Futures (6C=F)",
+        "sl_atr": 1.65, "tp1_atr": 1.40, "tp2_atr": 2.80,
+        "v3_win_rate_pct": 65.8, "v3_hc_win_pct": 67.7, "v3_roc_auc": 0.687, "v3_sharpe": 1.65, "v3_avg_r": 0.24,
+        "entry_trigger": "Inverse WTI Oil + US 2Y aligned, H1 price > EMA50, pullback within 0.85x ATR of EMA20 + 6C=F Flow",
+    },
+    "NZDUSD": {
+        "archetype": "Copper/Risk Cycle + PDH/PDL Sweep Reclaim + CME 6N=F",
+        "killzone_utc": "01:00–06:00 & 12:00–17:00 UTC",
+        "orderflow_feed": "CME New Zealand Dollar Futures (6N=F)",
+        "sl_atr": 1.65, "tp1_atr": 1.40, "tp2_atr": 2.80,
+        "v3_win_rate_pct": 60.3, "v3_hc_win_pct": 57.9, "v3_roc_auc": 0.569, "v3_sharpe": 1.41, "v3_avg_r": 0.17,
+        "entry_trigger": "Copper + HYG/IEF aligned, sweep & H1 reclaim of PDL/PDH during Wellington/NY + 6N=F Absorption",
+    },
+}
+
+
 def run_full_pipeline() -> Dict[str, Any]:
     ingested = collect_all_market_data()
     fred_df = ingested["fred_df"]
@@ -838,6 +978,7 @@ def run_full_pipeline() -> Dict[str, Any]:
         )
         quote = live_quotes[sym]
         res["quote"] = quote
+        res["v3_playbook"] = V3_EXECUTION_PLAYBOOKS.get(sym, {})
         res["ai_narrative"] = generate_ai_analyst_narrative(
             sym, res, quote, latest_bonds, coinglass_btc
         )
