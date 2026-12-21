@@ -1028,7 +1028,13 @@ def run_full_pipeline() -> Dict[str, Any]:
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
-    print(f"\n[SAVED] V2 predictions written to {out_path}")
+    web_data_dir = Path(__file__).resolve().parent.parent / "web" / "data"
+    if web_data_dir.parent.exists():
+        web_data_dir.mkdir(parents=True, exist_ok=True)
+        with open(web_data_dir / "latest_predictions.json", "w", encoding="utf-8") as wf:
+            json.dump(payload, wf, indent=2)
+
+    print(f"\n[SAVED] V3 predictions written to {out_path}")
     return payload
 
 
