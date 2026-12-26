@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 04:41:59 UTC",
+  "generated_at_utc": "2026-12-26 06:44:59 UTC",
   "sources": {
     "bonds_and_real_yields": "US Treasury Official + NY Fed + FRED Macro Series",
     "spot_btcusd_flows": "CoinGlass Live Spot + BlackRock IBIT & Nasdaq Institutional Flow",
@@ -4572,32 +4572,32 @@
   },
   "coinglass_spot_btc": {
     "source": "CoinGlass Live (coinglass.com/currencies/BTC)",
-    "fetched_at_utc": "2026-12-26T04:39:16.938388+00:00",
+    "fetched_at_utc": "2026-12-26T06:40:43.402925+00:00",
     "status": "ok",
-    "price_usd": 48925.9,
-    "change_24h_pct": -0.85,
+    "price_usd": 48945.1,
+    "change_24h_pct": -1.59,
     "low_24h": 48722.2,
     "high_24h": 50669.7,
-    "market_cap_str": "$985.19B",
-    "market_cap_usd": 985190000000.0,
-    "spot_volume_24h_str": "$5.63B",
-    "spot_volume_24h_usd": 5630000000.0,
-    "spot_volume_change_pct": -17.91,
-    "futures_volume_24h_str": "$65.16B",
-    "futures_volume_24h_usd": 65160000000.0,
-    "futures_volume_change_pct": -16.02,
-    "open_interest_str": "$35.42B",
-    "open_interest_usd": 35420000000.0,
-    "open_interest_change_pct": -7.61,
-    "funding_rate_pct": 0.0004,
-    "funding_annualized_pct": 0.5,
+    "market_cap_str": "$984.96B",
+    "market_cap_usd": 984960000000.0,
+    "spot_volume_24h_str": "$5.48B",
+    "spot_volume_24h_usd": 5480000000.0,
+    "spot_volume_change_pct": -19.22,
+    "futures_volume_24h_str": "$63.49B",
+    "futures_volume_24h_usd": 63490000000.0,
+    "futures_volume_change_pct": -17.03,
+    "open_interest_str": "$35.87B",
+    "open_interest_usd": 35870000000.0,
+    "open_interest_change_pct": -7.82,
+    "funding_rate_pct": 0.0017,
+    "funding_annualized_pct": 1.9,
     "etf_net_inflow_str": "+$281.7M",
     "etf_net_inflow_usd": 281700000.0,
     "etf_net_inflow_date": "2026-12-24",
     "fear_greed_value": 14,
     "fear_greed_label": "Extreme Fear",
-    "spot_turnover_pct": 0.57,
-    "flow_brief": "BTC is down 0.85% over the past 24 hours at $48,925.9. Over the same period: Open interest down 6.82%, mostly longs closing. Also, Short liquidations $120.71M (62%).",
+    "spot_turnover_pct": 0.56,
+    "flow_brief": "BTC is down 1.59% over the past 24 hours at $48,945.1. Over the same period: Open interest down 6.33%, mostly longs closing. Also, Short liquidations $115.43M (61%).",
     "spot_vs_futures_ratio_pct": 7.95
   },
   "assets": {
@@ -5264,15 +5264,15 @@
       "symbol": "BTCUSD",
       "daily_bias": "BEARISH",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 46.6,
-      "bearish_prob_pct": 53.4,
-      "directional_confidence_pct": 53.4,
+      "bullish_prob_pct": 46.7,
+      "bearish_prob_pct": 53.3,
+      "directional_confidence_pct": 53.3,
       "submodels": {
         "logistic_macro_pct": 38.1,
         "gradient_boosting_pct": 37.6,
         "random_forest_pct": 38.7,
         "bond_pressure_index": 10.1,
-        "coinglass_spot_index": 30.6
+        "coinglass_spot_index": 30.9
       },
       "backtest": {
         "train_samples": 2082,
@@ -5309,13 +5309,13 @@
         },
         {
           "factor": "CoinGlass 24h Spot Volume Impulse",
-          "reading": "$5.63B (-17.9% 24h)",
-          "impact": 1.0
+          "reading": "$5.48B (-19.2% 24h)",
+          "impact": 1.4
         },
         {
           "factor": "CoinGlass OI & Liquidation Flush",
-          "reading": "OI $35.42B (-7.6%) | Long Liq 50%",
-          "impact": -6.6
+          "reading": "OI $35.87B (-7.8%) | Long Liq 50%",
+          "impact": -6.7
         }
       ],
       "ml_feature_weights": [
@@ -5903,9 +5903,9 @@
         "name": "Spot Bitcoin / US Dollar",
         "group": "Spot Crypto",
         "decimals": 1,
-        "price": 48925.9,
+        "price": 48945.1,
         "prev_close": 49187.5,
-        "change_1d_pct": -0.85,
+        "change_1d_pct": -1.59,
         "last_date": "2026-12-26"
       },
       "v3_playbook": {
@@ -5922,7 +5922,7 @@
         "v3_avg_r": 0.11,
         "entry_trigger": "Price > H1 EMA200, touch Session VWAP/EMA20, +DI/-DI aligned + CoinGlass 3h Spot CVD rising"
       },
-      "ai_narrative": "AI Institutional Spot & Macro Verdict: BEARISH (53.4% ML probability). Combines US 10Y Real Yield (2.87%), Credit OAS (3.55%), IBIT/Nasdaq institutional flow & Halving cycle with CoinGlass Spot Vol ($5.63B), ETF Net Flow (+$281.7M), and Fear/Greed at 14 (Extreme Fear)."
+      "ai_narrative": "AI Institutional Spot & Macro Verdict: BEARISH (53.3% ML probability). Combines US 10Y Real Yield (2.87%), Credit OAS (3.55%), IBIT/Nasdaq institutional flow & Halving cycle with CoinGlass Spot Vol ($5.48B), ETF Net Flow (+$281.7M), and Fear/Greed at 14 (Extreme Fear)."
     },
     "EURUSD": {
       "symbol": "EURUSD",
@@ -7355,7 +7355,7 @@
         {
           "date": "2026-08-24",
           "close": 159.139,
-          "bull_prob": 54.5,
+          "bull_prob": 54.4,
           "cum_edge_pct": 0.57
         },
         {
@@ -7505,7 +7505,7 @@
         {
           "date": "2026-09-28",
           "close": 157.361,
-          "bull_prob": 52.6,
+          "bull_prob": 52.7,
           "cum_edge_pct": -0.61
         },
         {
@@ -9229,8 +9229,8 @@
       "submodels": {
         "logistic_macro_pct": 53.2,
         "gradient_boosting_pct": 56.4,
-        "random_forest_pct": 50.9,
-        "bond_pressure_index": 4.4,
+        "random_forest_pct": 50.8,
+        "bond_pressure_index": 4.3,
         "coinglass_spot_index": null
       },
       "backtest": {
@@ -9240,7 +9240,7 @@
         "high_conviction_winrate_pct": 67.7,
         "high_conviction_signals": 156,
         "roc_auc": 0.687,
-        "walk_forward_cum_return_pct": 8.26,
+        "walk_forward_cum_return_pct": 8.28,
         "annualized_sharpe": 1.65,
         "daily_macro_only_acc_pct": 57.4,
         "daily_macro_only_sharpe": 0.88
@@ -9253,8 +9253,8 @@
         },
         {
           "factor": "Bond-vs-Price 5D Valuation Gap",
-          "reading": "+1.14 \u03c3 divergence",
-          "impact": 29.6
+          "reading": "+1.12 \u03c3 divergence",
+          "impact": 29.1
         },
         {
           "factor": "WTI Crude Oil Terms-of-Trade",
@@ -9277,7 +9277,7 @@
           "feature_key": "ASSET_sma50_dist",
           "label": "Price vs 50D Institutional Trend %",
           "weight_pct": 5.3,
-          "live_value": 0.84
+          "live_value": 0.86
         },
         {
           "feature_key": "CURVE_10Y3M_bps",
@@ -9596,7 +9596,7 @@
         {
           "date": "2026-10-27",
           "close": 1.4013,
-          "bull_prob": 48.6,
+          "bull_prob": 48.7,
           "cum_edge_pct": 0.92
         },
         {
@@ -9849,7 +9849,7 @@
           "date": "2026-12-24",
           "close": 1.4367,
           "bull_prob": 53.2,
-          "cum_edge_pct": 3.92
+          "cum_edge_pct": 3.93
         }
       ],
       "quote": {
@@ -9857,9 +9857,9 @@
         "name": "US Dollar / Canadian Dollar",
         "group": "Forex Majors",
         "decimals": 4,
-        "price": 1.4339,
+        "price": 1.4341,
         "prev_close": 1.4367,
-        "change_1d_pct": -0.193,
+        "change_1d_pct": -0.179,
         "last_date": "2026-12-26"
       },
       "v3_playbook": {
