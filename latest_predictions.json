@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 12:40:55 UTC",
+  "generated_at_utc": "2026-12-27 14:32:18 UTC",
   "sources": {
     "bonds_and_real_yields": "US Treasury Official + NY Fed + FRED Macro Series",
     "spot_btcusd_flows": "CoinGlass Live Spot + BlackRock IBIT & Nasdaq Institutional Flow",
@@ -4572,31 +4572,31 @@
   },
   "coinglass_spot_btc": {
     "source": "CoinGlass Live (coinglass.com/currencies/BTC)",
-    "fetched_at_utc": "2026-12-27T12:38:34.144435+00:00",
+    "fetched_at_utc": "2026-12-27T14:27:52.743694+00:00",
     "status": "ok",
-    "price_usd": 49738.2,
-    "change_24h_pct": 1.03,
+    "price_usd": 49757.5,
+    "change_24h_pct": 0.83,
     "low_24h": 48924.0,
     "high_24h": 50218.7,
-    "spot_volume_24h_str": "$2.43B",
-    "spot_volume_24h_usd": 2430000000.0,
-    "spot_volume_change_pct": -42.08,
-    "futures_volume_24h_str": "$33.95B",
-    "futures_volume_24h_usd": 33950000000.000004,
-    "futures_volume_change_pct": -35.15,
-    "open_interest_str": "$36.56B",
-    "open_interest_usd": 36560000000.0,
-    "open_interest_change_pct": 3.0,
-    "funding_rate_pct": 0.0008,
-    "funding_annualized_pct": 0.9,
+    "spot_volume_24h_str": "$2.62B",
+    "spot_volume_24h_usd": 2620000000.0,
+    "spot_volume_change_pct": -31.64,
+    "futures_volume_24h_str": "$36.65B",
+    "futures_volume_24h_usd": 36650000000.0,
+    "futures_volume_change_pct": -22.21,
+    "open_interest_str": "$36.49B",
+    "open_interest_usd": 36490000000.0,
+    "open_interest_change_pct": 2.76,
+    "funding_rate_pct": -0.0003,
+    "funding_annualized_pct": -0.4,
     "etf_net_inflow_str": "+$281.7M",
     "etf_net_inflow_usd": 281700000.0,
     "etf_net_inflow_date": "2026-12-24",
     "fear_greed_value": 17,
     "fear_greed_label": "Extreme Fear",
-    "spot_turnover_pct": 0.24,
-    "flow_brief": "BTC is up 1.03% over the past 24 hours at $49,738.2. Over the same period: US spot ETFs saw net inflows of $281.70M on 2026-12-24; Open interest up 1.95%, mostly new longs.",
-    "spot_vs_futures_ratio_pct": 6.68
+    "spot_turnover_pct": 0.26,
+    "flow_brief": "BTC is up 0.83% over the past 24 hours at $49,757.5. Over the same period: US spot ETFs saw net inflows of $281.70M on 2026-12-24; Short liquidations $26.27M (61%).",
+    "spot_vs_futures_ratio_pct": 6.67
   },
   "assets": {
     "XAUUSD": {
@@ -5262,15 +5262,15 @@
       "symbol": "BTCUSD",
       "daily_bias": "NEUTRAL",
       "conviction": "NEUTRAL / RANGE",
-      "bullish_prob_pct": 49.2,
-      "bearish_prob_pct": 50.8,
-      "directional_confidence_pct": 50.8,
+      "bullish_prob_pct": 49.4,
+      "bearish_prob_pct": 50.6,
+      "directional_confidence_pct": 50.6,
       "submodels": {
         "logistic_macro_pct": 44.0,
         "gradient_boosting_pct": 44.9,
         "random_forest_pct": 44.0,
         "bond_pressure_index": 4.1,
-        "coinglass_spot_index": 29.8
+        "coinglass_spot_index": 32.0
       },
       "backtest": {
         "train_samples": 2083,
@@ -5307,13 +5307,13 @@
         },
         {
           "factor": "CoinGlass 24h Spot Volume Impulse",
-          "reading": "$2.43B (-42.1% 24h)",
-          "impact": -10.0
+          "reading": "$2.62B (-31.6% 24h)",
+          "impact": -7.4
         },
         {
           "factor": "CoinGlass OI & Liquidation Flush",
-          "reading": "OI $36.56B (+3.0%) | Long Liq 50%",
-          "impact": 6.6
+          "reading": "OI $36.49B (+2.8%) | Long Liq 50%",
+          "impact": 6.3
         }
       ],
       "ml_feature_weights": [
@@ -5901,9 +5901,9 @@
         "name": "Spot Bitcoin / US Dollar",
         "group": "Spot Crypto",
         "decimals": 1,
-        "price": 49738.2,
+        "price": 49757.5,
         "prev_close": 49297.6,
-        "change_1d_pct": 1.03,
+        "change_1d_pct": 0.83,
         "last_date": "2026-12-27"
       },
       "v3_playbook": {
@@ -5920,7 +5920,7 @@
         "v3_avg_r": 0.11,
         "entry_trigger": "Price > H1 EMA200, touch Session VWAP/EMA20, +DI/-DI aligned + CoinGlass 3h Spot CVD rising"
       },
-      "ai_narrative": "AI Institutional Spot & Macro Verdict: NEUTRAL (50.8% ML probability). Combines US 10Y Real Yield (2.87%), Credit OAS (3.55%), IBIT/Nasdaq institutional flow & Halving cycle with CoinGlass Spot Vol ($2.43B), ETF Net Flow (+$281.7M), and Fear/Greed at 17 (Extreme Fear)."
+      "ai_narrative": "AI Institutional Spot & Macro Verdict: NEUTRAL (50.6% ML probability). Combines US 10Y Real Yield (2.87%), Credit OAS (3.55%), IBIT/Nasdaq institutional flow & Halving cycle with CoinGlass Spot Vol ($2.62B), ETF Net Flow (+$281.7M), and Fear/Greed at 17 (Extreme Fear)."
     },
     "EURUSD": {
       "symbol": "EURUSD",
@@ -7353,7 +7353,7 @@
         {
           "date": "2026-08-24",
           "close": 159.139,
-          "bull_prob": 54.5,
+          "bull_prob": 54.4,
           "cum_edge_pct": 0.57
         },
         {
@@ -7503,7 +7503,7 @@
         {
           "date": "2026-09-28",
           "close": 157.361,
-          "bull_prob": 52.6,
+          "bull_prob": 52.7,
           "cum_edge_pct": -0.61
         },
         {
@@ -9594,7 +9594,7 @@
         {
           "date": "2026-10-27",
           "close": 1.4013,
-          "bull_prob": 48.6,
+          "bull_prob": 48.7,
           "cum_edge_pct": 0.92
         },
         {
